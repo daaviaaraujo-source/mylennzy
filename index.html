@@ -21,12 +21,12 @@
 <meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mylennzy 1v5 Hack · placar do desafio</title>
-<meta property="og:image" content="https://mylennzy.pages.dev/og.jpg">
+<meta property="og:image" content="https://mylennzy.pages.dev/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:description" content="Placar, ranking e campeões de todos os episódios do Mylennzy 1v5 Hack.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mylennzy.pages.dev/og.jpg">
+<meta name="twitter:image" content="https://mylennzy.pages.dev/og.jpg?v=2">
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo180.png">
@@ -185,7 +185,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .vs-r .vs-n{color:var(--cv);text-shadow:0 0 40px rgba(240,70,53,.45)}
 .vs-p{color:var(--mut2);font-size:.82rem}
 .vs-mid{display:grid;justify-items:center;gap:8px;position:relative}
-.vs-x{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:1.4rem;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:rgba(0,0,0,.4)}
+.vs-x{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:1.9rem;line-height:1;color:#fff;white-space:nowrap;letter-spacing:.04em}
 .vs-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--mut2);letter-spacing:.06em}
 .vs-live i{width:6px;height:6px;border-radius:50%;background:var(--mz);box-shadow:0 0 8px var(--mz)}
 .vs-bar{grid-column:1/-1;position:relative;height:8px;border-radius:99px;background:rgba(240,70,53,.85);margin-top:10px;overflow:visible}
@@ -194,7 +194,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 @keyframes enche{to{width:var(--w)}} @keyframes anda{to{left:var(--w)}}
 .vs-lead{grid-column:1/-1;text-align:center;margin:12px 0 0;color:#dfe6ee;font-weight:600}
 .vs-lead b{color:var(--gd)}
-@media (max-width:560px){.vs{padding:20px 14px 16px}.vs-x{width:44px;height:44px;font-size:1.05rem}}
+@media (max-width:560px){.vs{padding:20px 14px 16px}.vs-x{font-size:1.25rem}}
 .kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 @media (max-width:860px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kp div{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 12px;display:grid;gap:2px;transition:border-color .2s,transform .2s}
@@ -697,17 +697,17 @@ function viewPublic(D){
   const pM=vM*100/total;
   let h = `
   <section class="vs" aria-label="Placar geral">
-    <div class="vs-l"><span class="vs-who"><img src="${DUO}" alt="">Mylennzy</span><b class="vs-n" data-count="${vM}">${vM}</b><span class="vs-p">${pct(vM,total)} das partidas</span></div>
-    <div class="vs-mid"><span class="vs-x">VS</span><span class="vs-live"><i></i>${total} partidas</span></div>
-    <div class="vs-r"><span class="vs-who"><span class="mask">😈</span>Convidados</span><b class="vs-n" data-count="${vC}">${vC}</b><span class="vs-p">${pct(vC,total)} das partidas</span></div>
+    <div class="vs-l"><span class="vs-who"><img src="${DUO}" alt="">Mylennzy</span><b class="vs-n" data-count="${vM}">${numC(vM)}</b><span class="vs-p">${pct(vM,total)} das partidas</span></div>
+    <div class="vs-mid"><span class="vs-x" aria-label="contra">– x –</span><span class="vs-live"><i></i>${total} partidas</span></div>
+    <div class="vs-r"><span class="vs-who"><span class="mask">😈</span>Convidados</span><b class="vs-n" data-count="${vC}">${numC(vC)}</b><span class="vs-p">${pct(vC,total)} das partidas</span></div>
     <div class="vs-bar" aria-hidden="true"><i style="--w:${pM}%"></i><span style="--w:${pM}%"></span></div>
     <p class="vs-lead">${lider}</p>
   </section>
   <div class="kp">
-    <div><b data-count="${EPS.length}">${EPS.length}</b><span>episódios</span></div>
-    <div><b data-count="${total}">${total}</b><span>partidas</span></div>
-    <div><b data-count="${usados.length}">${usados.length}</b><span>campeões</span></div>
-    <div><b data-count="${convList.length}">${convList.length}</b><span>convidados</span></div>
+    <div><b data-count="${EPS.length}">${numC(EPS.length)}</b><span>episódios</span></div>
+    <div><b data-count="${total}">${numC(total)}</b><span>partidas</span></div>
+    <div><b data-count="${usados.length}">${numC(usados.length)}</b><span>campeões</span></div>
+    <div><b data-count="${convList.length}">${numC(convList.length)}</b><span>convidados</span></div>
     <div class="t"><b>${myFast?fmt(myFast.t):"—"}</b><span>vitória mais rápida${myFast?` · EP ${myFast.ep}`:""}</span></div>
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
   </div>`;
@@ -828,10 +828,23 @@ function ajustarPrev(){ const pal=document.querySelector("#prevbarra:not([hidden
 addEventListener("resize",ajustarPrev);
 
 /* números contando quando aparecem */
-let contou=false;
-function animarNumeros(){ if(contou||matchMedia("(prefers-reduced-motion: reduce)").matches) return; contou=true;
-  document.querySelectorAll("[data-count]").forEach(el=>{ const fim=+el.dataset.count, t0=performance.now(), dur=1100;
-    const passo=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=Math.round(fim*e); if(k<1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }); }
+// contagem do placar: começa em 0 e sobe até o número real, só depois que os dados do banco chegam
+const CONTA={fase:0,k:0,limite:false}; // fase 0 = esperando os dados, 1 = contando, 2 = pronto
+setTimeout(()=>{ CONTA.limite=true; if(CONTA.fase===0 && !NA_ADMIN) render(); },2500);
+function numC(v){ return CONTA.fase===2 ? v : Math.round(v*CONTA.k); }
+function animarNumeros(){
+  if(CONTA.fase!==0) return;
+  const pronto = S.fromDb || S.dbExists===false || typeof firebase==="undefined" || CONTA.limite;
+  if(!pronto) return;
+  const fim=()=>{ CONTA.fase=2; CONTA.k=1; document.querySelectorAll("[data-count]").forEach(el=>{ el.textContent=el.dataset.count; }); };
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ fim(); return; }
+  CONTA.fase=1; const t0=performance.now(), dur=1400;
+  const passo=t=>{ const k=Math.min(1,(t-t0)/dur); CONTA.k=1-Math.pow(1-k,3);
+    // pega os elementos de novo a cada quadro: se a tela for redesenhada no meio, a contagem continua
+    document.querySelectorAll("[data-count]").forEach(el=>{ el.textContent=Math.round(+el.dataset.count*CONTA.k); });
+    if(k<1) requestAnimationFrame(passo); else fim(); };
+  requestAnimationFrame(passo);
+}
 
 /* ---------- painel do admin ---------- */
 function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:""}]}; }
