@@ -281,7 +281,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .pd-c,.ep{isolation:isolate}
 .pd-c::after,.ep::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,7,10,.55),rgba(5,7,10,.92) 70%),var(--sp) center 22%/cover no-repeat;opacity:.9;transition:opacity .3s,transform .6s}
 .pd-c:hover::after,.ep:hover::after{transform:scale(1.04)}
-.ep{position:relative;overflow:hidden}
+.ep{position:relative;overflow:hidden;--sp:none}
 .ep::after{background:linear-gradient(90deg,rgba(5,7,10,.96) 35%,rgba(5,7,10,.55)),var(--sp) right 30%/cover no-repeat}
 .pd-c{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .vs{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
@@ -545,7 +545,10 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-proto-x:disabled{opacity:.5;cursor:wait}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+  // o login (Firebase Auth) só é usado no /admin: a página pública não baixa esse pedaço
+  if(NA_ADMIN) document.write('<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script>');
+</script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
@@ -735,9 +738,19 @@ function viewPublic(D){
 
   // episódios: os últimos em cartões, o resto abre embaixo
   const ult=EPS.slice().reverse();
-  const card=e=>`<article class="ep" style="--sp:url('${chSplash(epChamps(e)[0])}')"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
+  // a arte do campeão só baixa quando o cartão chega perto da tela (ligarSplashes)
+  const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
   h += `<h2 class="sx"><span>03</span>Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
   return h;
+}
+let SPLASH_IO=null;
+function ligarSplashes(){
+  const cards=document.querySelectorAll(".ep[data-sp]");
+  const pinta=el=>{ const u=el.dataset.sp; el.removeAttribute("data-sp"); if(u) el.style.setProperty("--sp",`url('${u}')`); };
+  if(!("IntersectionObserver" in window)){ cards.forEach(pinta); return; }
+  if(SPLASH_IO) SPLASH_IO.disconnect();
+  SPLASH_IO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ SPLASH_IO.unobserve(x.target); pinta(x.target); } }),{rootMargin:"300px 0px"});
+  cards.forEach(c=>SPLASH_IO.observe(c));
 }
 function faixaProtocolos(){
   const ps=S.protos; if(!ps.length) return "";
@@ -956,7 +969,7 @@ function render(){
   const mo2=document.querySelector(".pa-modal"); if(mo2) mo2.scrollTop=moTop;
   document.documentElement.classList.toggle("pa-trava",!!mo2);
   if(foco){ const q=document.getElementById("chq"); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
-  if(!NA_ADMIN){ animarNumeros(); if(!render.jaAnimou){ render.jaAnimou=true; setTimeout(()=>document.documentElement.classList.add("ja-animou"),1500); } }
+  if(!NA_ADMIN){ ligarSplashes(); animarNumeros(); if(!render.jaAnimou){ render.jaAnimou=true; setTimeout(()=>document.documentElement.classList.add("ja-animou"),1500); } }
   const bar=document.getElementById("adminbar");
   // na página normal não existe nenhum link pro painel
   bar.innerHTML = !NA_ADMIN ? ""
