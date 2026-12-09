@@ -518,6 +518,31 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .cp-ep-v{display:flex;gap:6px;flex-wrap:wrap}
 .cp-ep-v .ep-v{position:static}
 .cp-sem{color:var(--mut2);font-size:.8rem}
+
+/* protocolos: faixa correndo da direita pra esquerda */
+.pt{display:flex;align-items:stretch;margin-top:8px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.pt-l{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mz);border-right:1px solid var(--ln);background:rgba(127,227,233,.06)}
+.pt-l em{font-style:normal;font-size:.72rem;color:#05070A;background:var(--mz);border-radius:999px;padding:1px 7px;letter-spacing:0}
+.pt-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pt-t{display:flex;width:max-content;animation:pt-corre var(--dur,40s) linear infinite}
+.pt:hover .pt-t{animation-play-state:paused}
+.pt-g{display:flex;flex:none}
+.pt-i{display:flex;align-items:center;gap:14px;padding:13px 14px 13px 0;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:1rem;color:#dfe6ee}
+.pt-i::after{content:"";width:6px;height:6px;border-radius:2px;transform:rotate(45deg);background:var(--gd);opacity:.8}
+@keyframes pt-corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:560px){.pt-l{padding:0 12px;font-size:.72rem}.pt-i{font-size:.92rem;padding:11px 12px 11px 0}}
+@media (prefers-reduced-motion:reduce){.pt-t{animation:none;width:auto;flex-wrap:wrap}.pt-g+.pt-g{display:none}.pt-g{flex-wrap:wrap}.pt-v{mask-image:none;-webkit-mask-image:none}}
+/* protocolos no painel */
+.pa-proto{margin-top:28px}
+.pa-proto-add{display:flex;gap:8px}
+.pa-proto-add input{flex:1}
+.pa-proto-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pa-proto-l li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:12px;padding:6px 6px 6px 14px}
+.pa-proto-l li span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.pa-proto-l li small{color:var(--mut2);font-family:var(--display);font-size:.75rem}
+.pa-proto-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(240,70,53,.4);background:transparent;color:var(--cv);cursor:pointer;font-size:1.1rem;line-height:1}
+.pa-proto-x:hover{background:rgba(240,70,53,.12)}
+.pa-proto-x:disabled{opacity:.5;cursor:wait}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -568,7 +593,9 @@ function normEp(e){
 }
 const epChamps = e => [...new Set(e.convidados.flatMap(g=>g.campeoes).map(n=>canon(n)))];
 const epConvTxt = e => e.convidados.map(g=>g.nome).join(", ");
-const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null };
+const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, protos:[] };
+// protocolos usados nos vídeos: ficam num documento separado pra não mexer na gravação dos episódios
+const DOC_PROTOS = "torneio/protocolos";
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -681,6 +708,7 @@ function viewPublic(D){
     <div class="t"><b>${myFast?fmt(myFast.t):"—"}</b><span>vitória mais rápida${myFast?` · EP ${myFast.ep}`:""}</span></div>
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
   </div>`;
+  h += faixaProtocolos();
 
   const vencedores = convList.filter(c=>c.best).sort((a,b)=>secs(a.best)-secs(b.best)||b.v-a.v||a.nome.localeCompare(b.nome));
   const semVit = convList.filter(c=>!c.best).sort((a,b)=>b.ap-a.ap||b.v-a.v||a.nome.localeCompare(b.nome));
@@ -710,6 +738,38 @@ function viewPublic(D){
   const card=e=>`<article class="ep" style="--sp:url('${chSplash(epChamps(e)[0])}')"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
   h += `<h2 class="sx"><span>03</span>Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
   return h;
+}
+function faixaProtocolos(){
+  const ps=S.protos; if(!ps.length) return "";
+  // repete os nomes até encher a faixa, e duplica o grupo pra emendar sem pulo
+  let base=ps.slice(); while(base.length<8) base=base.concat(ps);
+  const grupo=h=>`<div class="pt-g"${h?' aria-hidden="true"':""}>${base.map(p=>`<span class="pt-i">${esc(p)}</span>`).join("")}</div>`;
+  const dur=Math.max(25, base.length*4);
+  return `<section class="pt" aria-label="Protocolos já usados: ${esc(ps.join(", "))}"><span class="pt-l">Protocolos<em>${ps.length}</em></span><div class="pt-v"><div class="pt-t" style="--dur:${dur}s">${grupo(false)}${grupo(true)}</div></div></section>`;
+}
+function adminProtocolos(){
+  const ps=S.protos;
+  return `<section class="pa-card pa-proto" aria-label="Protocolos">
+    <b class="pa-t">Protocolos</b>
+    <p class="pa-dica">${ps.length} na lista. Aparecem no site numa faixa que corre da direita pra esquerda, na ordem da lista.</p>
+    <form class="pa-proto-add" data-form="proto"><input id="fProto" maxlength="60" placeholder="Nome do protocolo" autocomplete="off" aria-label="Nome do protocolo"><button type="submit" class="hbtn pa-pri">Adicionar</button></form>
+    ${ps.length?`<ol class="pa-proto-l">${ps.map((p,i)=>`<li><small>${String(i+1).padStart(2,"0")}</small><span>${esc(p)}</span><button type="button" class="pa-proto-x" data-act="protodel" data-i="${i}" aria-label="Remover ${esc(p)}" title="Remover">×</button></li>`).join("")}</ol>`:`<p class="pa-dica">Nenhum protocolo ainda.</p>`}
+  </section>`;
+}
+async function saveProtos(lista,msg){
+  const bts=document.querySelectorAll('.pa-proto button'); bts.forEach(x=>x.disabled=true);
+  const demora=setTimeout(()=>toast("O banco de dados não respondeu. Confira a internet e tente de novo.",7000),12000);
+  try{
+    if(!S.fs) throw {code:"sem-firebase"};
+    await S.fs.doc(DOC_PROTOS).set({lista});
+    clearTimeout(demora); S.protos=lista; toast(msg); return true;
+  }catch(err){
+    clearTimeout(demora); console.error(err); const c=(err&&err.code)||"";
+    toast(c==="permission-denied" ? "O banco de dados recusou a gravação. Confira as regras do Firestore."
+      : c==="sem-firebase" ? "O Firebase não carregou. Atualize a página e tente de novo."
+      : `Não deu pra salvar o protocolo (${c||(err&&err.message)||"erro desconhecido"}).`, 8000);
+    return false;
+  }finally{ bts.forEach(x=>{ if(x.isConnected) x.disabled=false; }); }
 }
 function videosDe(e){ return [e.video,e.video2].filter(v=>/^https?:\/\//.test(v||"")); }
 function botoesVideo(e){ const vs=videosDe(e); if(!vs.length) return "";
@@ -823,6 +883,7 @@ function viewAdmin(D){
   <input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio">
   <div class="pa-eps">${listaAdmin(D)}</div>
   <datalist id="champlist">${CHAMPS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
+  h+=adminProtocolos();
   if(S.modal && S.form) h+=`<div class="pa-modal" data-act="fundo">${formHTML(S.form,S.edit!==null)}</div>`;
   return h;
 }
@@ -902,6 +963,13 @@ function render(){
     : S.isAdmin ? `<a class="acesso-link" href="/">Ver o site</a><span class="acesso-sep">·</span><button class="acesso-link" data-act="logout">Sair</button>` : "";
 }
 document.addEventListener("submit", async e => {
+  if(e.target.dataset.form!=="proto") return; e.preventDefault();
+  const i=document.getElementById("fProto"); const nome=String(i.value||"").replace(/\s+/g," ").trim().slice(0,60);
+  if(!nome){ toast("Digite o nome do protocolo."); i.focus(); return; }
+  if(S.protos.some(p=>p.toLowerCase()===nome.toLowerCase())){ toast(`"${nome}" já está na lista.`); i.select(); return; }
+  if(await saveProtos([...S.protos,nome],"Protocolo adicionado!")){ render(); const n=document.getElementById("fProto"); if(n) n.focus(); }
+});
+document.addEventListener("submit", async e => {
   if(e.target.dataset.form!=="login") return; e.preventDefault();
   const senha=document.getElementById("fSenha").value, bt=document.getElementById("bEntrar");
   if(!senha) return mostrarErro("Digite a senha.");
@@ -947,6 +1015,7 @@ document.addEventListener("click", async e => {
       const t=document.createElement("textarea"); t.value=url; t.setAttribute("readonly",""); t.style.cssText="position:fixed;opacity:0;left:-9999px"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); }
     b.textContent=ok?"Copiado!":"Não deu pra copiar"; setTimeout(()=>{ b.textContent="Copiar"; },2000); return; }
   if(act==="versenha"){ const i=document.getElementById("fSenha"); const ver=i.type==="password"; i.type=ver?"text":"password"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha"); b.innerHTML=ver?OLHO_X:OLHO; i.focus(); return; }
+  if(act==="protodel"){ const k=+b.dataset.i, nome=S.protos[k]; if(nome==null) return; if(!confirm(`Remover o protocolo "${nome}" da lista?`)) return; if(await saveProtos(S.protos.filter((_,j)=>j!==k),"Protocolo removido.")) render(); return; }
   if(act==="logout"){ firebase.auth().signOut(); S.user=null; S.isAdmin=false; S.edit=null; S.form=null; S.modal=false; render(); return; }
   if(!S.isAdmin) return;
 
@@ -993,6 +1062,11 @@ if(typeof firebase!=="undefined"){
   firebase.initializeApp(firebaseConfig);
   S.fs=firebase.firestore();
   S.fs.doc(DOC).onSnapshot(s=>{ S.dbExists=s.exists; if(s.exists && Array.isArray(s.data().eps)){ S.eps=s.data().eps.map(normEp); S.fromDb=true; } const ae=document.activeElement; if(!(S.admin && ae && ae.matches("input"))) render(); }, err=>console.error(err));
+  S.fs.doc(DOC_PROTOS).onSnapshot(s=>{
+    const l = s.exists && Array.isArray(s.data().lista) ? s.data().lista.filter(x=>typeof x==="string" && x.trim()) : [];
+    if(JSON.stringify(l)===JSON.stringify(S.protos)) return; S.protos=l;
+    const ae=document.activeElement; if(!(S.admin && ae && ae.matches("input"))) render();
+  }, err=>console.error(err));
   
   // login só é usado na página /admin
   if(NA_ADMIN) firebase.auth().onAuthStateChanged(u=>{
