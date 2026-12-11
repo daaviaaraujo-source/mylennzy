@@ -552,6 +552,10 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .aba i{width:7px;height:7px;border-radius:50%;background:var(--cv);box-shadow:0 0 8px var(--cv)}
 .aba[aria-current="page"] i{background:#05070A;box-shadow:none}
 .sx-aba{margin-top:28px}
+.aba small{font-size:.72rem;font-weight:700;letter-spacing:0;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:inherit}
+.aba[aria-current="page"] small{background:rgba(5,7,10,.15)}
+.abas-adm{margin:18px 0 22px}
+.abas-adm + .pa-proto{margin-top:0}
 @media (max-width:560px){.abas{margin-top:28px;gap:2px;padding:4px}.aba{font-size:.8rem;letter-spacing:.01em;padding:10px 4px;flex:1 1 0;min-width:0}.aba i{width:6px;height:6px}}
 /* aba indicação: votação | formulário */
 .ind2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -840,7 +844,9 @@ function abaIndicacao(){
   return `<div class="ind2"><div class="ind2-c">${secaoVotacao()}</div><div class="ind2-c">${formIndicacao()}</div></div>`;
 }
 const ABAS=[["ranking","Ranking"],["campeoes","Campeões"],["episodios","Episódios"],["indicacao","Indicação"]];
-function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)); return ABAS.some(a=>a[0]===k)?k:"ranking"; }
+const ABAS_ADM=[["episodios","Episódios"],["protocolos","Protocolos"],["indicacoes","Indicações"]];
+// no /admin as abas são outras; o endereço guarda a aba (#protocolos etc.)
+function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)), l=NA_ADMIN?ABAS_ADM:ABAS; return l.some(a=>a[0]===k)?k:l[0][0]; }
 let SPLASH_IO=null;
 function ligarSplashes(){
   const cards=document.querySelectorAll(".ep[data-sp]");
@@ -1113,14 +1119,21 @@ function viewEntrar(){
 function viewAdmin(D){
   let h=`<h2 class="pa-h">Painel do admin</h2>`;
   if(S.dbExists===false) return h+`<section class="pa-card pa-solo"><b class="pa-t">Os episódios ainda não estão no banco de dados.</b><p class="pa-dica">Toque abaixo pra salvar os ${DATA.eps.length} episódios atuais e começar a editar.</p><div class="pa-acts"><button class="hbtn pa-pri" data-act="seed">Carregar episódios</button></div></section>`;
-  h+=`<div class="pa-novo"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
+  const aba=abaAtual(), nInd=Array.isArray(S.indicacoes)?S.indicacoes.length:0;
+  const cont={episodios:D.EPS.length, protocolos:S.protos.length, indicacoes:nInd};
+  h+=`<nav class="abas abas-adm" aria-label="Seções do painel">${ABAS_ADM.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}<small>${cont[k]}</small></a>`).join("")}</nav>`;
+  if(aba==="episodios"){
+    h+=`<div class="pa-novo"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
   <p class="pa-sub">Toque num episódio pra editar ou excluir.</p>
   <input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio">
-  <div class="pa-eps">${listaAdmin(D)}</div>
-  <datalist id="champlist">${CHAMPS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
-  h+=adminProtocolos();
-  h+=adminVotacao();
-  h+=adminIndicacoes();
+  <div class="pa-eps">${listaAdmin(D)}</div>`;
+  } else if(aba==="protocolos"){
+    h+=adminProtocolos();
+  } else {
+    h+=adminVotacao();
+    h+=adminIndicacoes();
+  }
+  h+=`<datalist id="champlist">${CHAMPS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
   if(S.modal && S.form) h+=`<div class="pa-modal" data-act="fundo">${formHTML(S.form,S.edit!==null)}</div>`;
   return h;
 }
