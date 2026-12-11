@@ -543,6 +543,62 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-proto-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(240,70,53,.4);background:transparent;color:var(--cv);cursor:pointer;font-size:1.1rem;line-height:1}
 .pa-proto-x:hover{background:rgba(240,70,53,.12)}
 .pa-proto-x:disabled{opacity:.5;cursor:wait}
+/* indique um mono (formulário público) */
+.ind{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px;display:grid;gap:14px;text-align:left}
+.ind-d{margin:0;color:#c9d2dc}
+.ind-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ind-f{display:grid;gap:6px;min-width:0}
+.ind-f>span{font-family:var(--display);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:600}
+.ind input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:1rem;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none}
+.ind input:focus{border-color:var(--mz);box-shadow:0 0 0 3px rgba(127,227,233,.15)}
+.ind-at{display:flex;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--ln);border-radius:12px}
+.ind-at:focus-within{border-color:var(--mz);box-shadow:0 0 0 3px rgba(127,227,233,.15)}
+.ind-at i{font-style:normal;color:var(--mut2);padding-left:13px;font-weight:700}
+.ind-at input{border:0;background:transparent;padding-left:4px;box-shadow:none!important}
+.ind-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ind-a small{color:var(--mut2)}
+.ind-btn{background:var(--mz);color:#05070A;border-color:var(--mz);font-weight:800}
+.ind-btn:disabled{opacity:.6;cursor:wait}
+.ind-btn:hover:not(:disabled),.vt-b:hover:not(:disabled){background:#a6f3f6;border-color:#a6f3f6;color:#05070A}
+.ind-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.ind-ok{justify-items:start}
+.ind-ok b{font-family:var(--display);font-size:1.3rem;color:var(--mz)}
+.ind-ok p{margin:0;color:#c9d2dc}
+@media (max-width:720px){.ind-g{grid-template-columns:1fr}.ind{padding:16px}}
+.ind-f em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--mut2);opacity:.8}
+.ind-live{grid-column:1/-1}
+/* votação */
+.vt{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;display:grid;gap:12px;text-align:left}
+.vt-d{margin:0;color:#c9d2dc}.vt-d b{color:#fff}
+.vt-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vt-i{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:14px;padding:8px 10px}
+.vt-i.res::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:linear-gradient(90deg,rgba(127,227,233,.16),rgba(127,227,233,.06));transition:width .8s ease}
+.vt-i.meu{border-color:rgba(127,227,233,.6)}
+.vt-i>*{position:relative}
+.vt-i img{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover}
+.vt-n{flex:1;min-width:0;display:grid;gap:2px}
+.vt-n b{font-size:1.05rem;overflow-wrap:anywhere}
+.vt-n span{color:#c9d2dc;font-size:.9rem}
+.vt-n a{color:var(--mz)}
+.vt-b{background:var(--mz);color:#05070A;border-color:var(--mz);font-weight:800;flex:none}
+.vt-b:disabled{opacity:.6;cursor:wait}
+.vt-p{flex:none;text-align:right;display:grid}
+.vt-p b{font-family:var(--display);font-size:1.25rem;color:var(--mz)}
+.vt-p small{color:var(--mut2);font-size:.75rem}
+.pa-vot-b{flex:none;border-radius:999px;border:1px solid rgba(127,227,233,.4);background:transparent;color:var(--mz);font:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.pa-vot-b.on{background:rgba(127,227,233,.15)}
+.pa-vot-b:disabled{opacity:.5;cursor:wait}
+.pa-vot-n{font-family:var(--display);font-size:1.2rem;color:var(--mz);padding:0 6px}
+@media (max-width:560px){.pa-ind-l li{flex-wrap:wrap}.pa-ind-l li div{flex-basis:calc(100% - 100px)}}
+/* indicações no painel */
+.pa-ind-l{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.pa-ind-l li{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:12px;padding:6px 6px 6px 8px}
+.pa-ind-l img{width:40px;height:40px;border-radius:10px;flex:none;object-fit:cover}
+.pa-ind-l div{flex:1;min-width:0;display:grid;gap:1px}
+.pa-ind-l b{overflow-wrap:anywhere}
+.pa-ind-l span{color:#c9d2dc;font-size:.9rem;overflow-wrap:anywhere}
+.pa-ind-l a{color:var(--mz)}
+.pa-ind-l small{color:var(--mut2);font-size:.75rem}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -596,9 +652,11 @@ function normEp(e){
 }
 const epChamps = e => [...new Set(e.convidados.flatMap(g=>g.campeoes).map(n=>canon(n)))];
 const epConvTxt = e => e.convidados.map(g=>g.nome).join(", ");
-const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, protos:[] };
+const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, protos:[], ind:{nick:"",insta:"",camp:"",live:"",enviando:false,ok:false}, indicacoes:null, vot:[], votos:{}, votando:false };
 // protocolos usados nos vídeos: ficam num documento separado pra não mexer na gravação dos episódios
 const DOC_PROTOS = "torneio/protocolos";
+// votação: as opções (aprovadas no painel) e a contagem ficam em torneio/, que o público pode ler
+const DOC_VOTACAO = "torneio/votacao", DOC_VOTOS = "torneio/votos";
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -741,6 +799,8 @@ function viewPublic(D){
   // a arte do campeão só baixa quando o cartão chega perto da tela (ligarSplashes)
   const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
   h += `<h2 class="sx"><span>03</span>Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
+  h += formIndicacao();
+  h += secaoVotacao();
   return h;
 }
 let SPLASH_IO=null;
@@ -751,6 +811,116 @@ function ligarSplashes(){
   if(SPLASH_IO) SPLASH_IO.disconnect();
   SPLASH_IO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ SPLASH_IO.unobserve(x.target); pinta(x.target); } }),{rootMargin:"300px 0px"});
   cards.forEach(c=>SPLASH_IO.observe(c));
+}
+// ---------- indicações do público (monos e outros players) ----------
+// quem envia não grava no banco direto: o /api/indicar (no _worker.js) confere os dados, limita por pessoa e grava
+// aceita link ou "twitch.tv/nome" / "kick.com/nome"; devolve o link certinho ou "" (vazio) ou null (inválido)
+function limpaLive(v){
+  const t=String(v||"").trim(); if(!t) return "";
+  const m=t.replace(/^https?:\/\//i,"").replace(/^(www\.|m\.)/i,"").match(/^(twitch\.tv|kick\.com)\/([A-Za-z0-9_-]{3,25})\/?(?:[?#].*)?$/i);
+  if(!m) return null;
+  const site=m[1].toLowerCase(), u=m[2];
+  if(site==="twitch.tv" && !/^[A-Za-z0-9_]{4,25}$/.test(u)) return null;
+  return site==="twitch.tv" ? `https://www.twitch.tv/${u}` : `https://kick.com/${u}`;
+}
+const liveNome = u => /twitch\.tv/.test(u) ? "Twitch" : /kick\.com/.test(u) ? "Kick" : "Live";
+const limpaNick = v => String(v||"").split("#")[0].replace(/\s+/g," ").trim().slice(0,16);
+const limpaInsta = v => String(v||"").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@+/,"").replace(/[/?#].*$/,"").slice(0,30);
+function formIndicacao(){
+  const f=S.ind;
+  if(f.ok) return `<h2 class="sx"><span>04</span>Indique um mono</h2><section class="ind ind-ok" aria-live="polite"><b>Indicação enviada!</b><p>Valeu! O Mylennzy vai dar uma olhada. Quer indicar mais alguém?</p><button type="button" class="hbtn" data-act="indnovo">Indicar outro</button></section>`;
+  return `<h2 class="sx"><span>04</span>Indique um mono</h2>
+  <form class="ind" data-form="indicar" novalidate>
+    <p class="ind-d">Conhece um mono ou player que merece encarar o Mylennzy? Manda aí.</p>
+    <div class="ind-g">
+      <label class="ind-f"><span>Nick no LoL</span><input id="iNick" maxlength="16" autocomplete="off" placeholder="sem a #tag" value="${esc(f.nick)}" required></label>
+      <label class="ind-f"><span>Instagram</span><div class="ind-at"><i>@</i><input id="iInsta" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="usuario" value="${esc(f.insta)}" required></div></label>
+      <label class="ind-f"><span>Campeão</span><input id="iCamp" list="indchamps" maxlength="30" autocomplete="off" placeholder="o que ele deve jogar" value="${esc(f.camp)}" required></label>
+      <label class="ind-f ind-live"><span>Link da live <em>opcional</em></span><input id="iLive" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="twitch.tv/nome ou kick.com/nome" value="${esc(f.live)}"></label>
+    </div>
+    <input type="text" name="site" class="ind-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="ind-a"><button type="submit" class="hbtn ind-btn"${f.enviando?" disabled":""}>${f.enviando?"Enviando…":"Enviar indicação"}</button><small>O Mylennzy vê todas e escolhe quais vão pra votação.</small></div>
+    <datalist id="indchamps">${CHAMPS.slice().sort((a,b)=>a.localeCompare(b,"pt-BR")).map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  </form>`;
+}
+async function enviarIndicacao(form){
+  const f=S.ind; if(f.enviando) return;
+  const nick=limpaNick(f.nick), insta=limpaInsta(f.insta), campDig=String(f.camp||"").trim();
+  const camp=CHAMP_BY_KEY[champKey(campDig)]||"";
+  if(nick.length<3){ toast("Digite o nick no LoL (sem a #tag)."); document.getElementById("iNick")?.focus(); return; }
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(insta)){ toast("Confira o @ do Instagram: só letras, números, ponto e _."); document.getElementById("iInsta")?.focus(); return; }
+  if(!camp){ toast("Escolha um campeão da lista."); document.getElementById("iCamp")?.focus(); return; }
+  const live=limpaLive(f.live);
+  if(live===null){ toast("O link da live tem que ser da Twitch ou da Kick (ex.: twitch.tv/nome)."); document.getElementById("iLive")?.focus(); return; }
+  const hp=(form.querySelector(".ind-hp")||{}).value||"";
+  f.enviando=true; render();
+  let r=null, j={};
+  try{
+    r=await fetch("/api/indicar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({nick,insta,campeao:camp,live,site:hp})});
+    j=await r.json().catch(()=>({}));
+  }catch(e){}
+  f.enviando=false;
+  if(r && r.ok){ S.ind={nick:"",insta:"",camp:"",live:"",enviando:false,ok:true}; render(); return; }
+  const c=j.erro||"";
+  toast(c==="limite" ? "Você já mandou várias indicações agora há pouco. Tenta de novo mais tarde."
+    : c==="dados" ? "Confira os campos e tente de novo."
+    : !r ? "Sem conexão. Confira a internet e tente de novo."
+    : "Não deu pra enviar agora. Tenta de novo daqui a pouco.", 7000);
+  render();
+}
+function adminIndicacoes(){
+  const l=S.indicacoes;
+  const corpo = l===null ? `<p class="pa-dica">Carregando…</p>`
+    : l==="erro" ? `<p class="pa-dica">Não deu pra ler as indicações. Confira as regras do Firestore (coleção indicacoes).</p>`
+    : !l.length ? `<p class="pa-dica">Nenhuma indicação ainda.</p>`
+    : `<ol class="pa-ind-l">${l.map(x=>{ const d=x.criadoEm?new Date(x.criadoEm):null;
+        return `<li><img src="${chImg(x.campeao)}" alt="" loading="lazy" width="40" height="40" onerror="this.style.visibility='hidden'"><div><b>${esc(x.nick)}</b><span>${esc(x.campeao)} · <a href="https://instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener noreferrer">@${esc(x.insta)}</a>${x.live?` · <a href="${esc(x.live)}" target="_blank" rel="noopener noreferrer">${liveNome(x.live)}</a>`:""}</span><small>${d?d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</small></div>${(()=>{ const na=S.vot.some(o=>o.id===x.id); return `<button type="button" class="pa-vot-b${na?" on":""}" data-act="votoggle" data-id="${esc(x.id)}" aria-pressed="${na}">${na?"Na votação ✓":"Pôr na votação"}</button>`; })()}<button type="button" class="pa-proto-x" data-act="inddel" data-id="${esc(x.id)}" aria-label="Apagar indicação de ${esc(x.nick)}" title="Apagar">×</button></li>`; }).join("")}</ol>`;
+  return `<section class="pa-card pa-proto" aria-label="Indicações do público"><b class="pa-t">Indicações do público</b><p class="pa-dica">${Array.isArray(l)?`${l.length} ${l.length===1?"indicação":"indicações"}. `:""}O público manda pelo formulário no fim do site. Só você vê esta lista; quem você pôr na votação aparece no site.</p>${corpo}</section>`;
+}
+// ---------- votação (1 voto por dia) ----------
+const hojeSP = () => new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
+function jaVotouHoje(){ try{ return localStorage.getItem("mylennzy-voto")===hojeSP(); }catch(_){ return false; } }
+function marcarVoto(id){ try{ localStorage.setItem("mylennzy-voto",hojeSP()); localStorage.setItem("mylennzy-voto-em",id); }catch(_){} }
+function votoEm(){ try{ return localStorage.getItem("mylennzy-voto")===hojeSP() ? localStorage.getItem("mylennzy-voto-em") : null; }catch(_){ return null; } }
+function secaoVotacao(){
+  const ops=S.vot; if(!ops.length) return "";
+  const votou=jaVotouHoje(), meu=votoEm();
+  const n=id=>Math.max(0,+S.votos[id]||0), tot=ops.reduce((a,o)=>a+n(o.id),0);
+  const ord=votou ? ops.slice().sort((a,b)=>n(b.id)-n(a.id)) : ops;
+  return `<h2 class="sx"><span>05</span>Votação <small class="sx-c">quem encara o Mylennzy?</small></h2>
+  <section class="vt" aria-label="Votação">
+    <p class="vt-d">${votou ? `Voto registrado! Você pode votar de novo amanhã. <b>${tot}</b> ${tot===1?"voto":"votos"} até agora.` : "Escolha quem você quer ver encarando o Mylennzy. Vale <b>1 voto por dia</b>."}</p>
+    <ol class="vt-l">${ord.map(o=>{ const p=tot?Math.round(n(o.id)*100/tot):0;
+      return `<li class="vt-i${votou?" res":""}${meu===o.id?" meu":""}"${votou?` style="--p:${p}%"`:""}>
+        <img src="${chImg(o.campeao)}" alt="" loading="lazy" width="48" height="48" onerror="this.style.visibility='hidden'">
+        <div class="vt-n"><b>${esc(o.nick)}</b><span>${esc(o.campeao)}${o.live?` · <a href="${esc(o.live)}" target="_blank" rel="noopener noreferrer">${liveNome(o.live)}</a>`:""}</span></div>
+        ${votou ? `<div class="vt-p"><b>${p}%</b><small>${n(o.id)} ${n(o.id)===1?"voto":"votos"}</small></div>` : `<button type="button" class="hbtn vt-b" data-act="votar" data-id="${esc(o.id)}"${S.votando?" disabled":""}>Votar</button>`}
+      </li>`; }).join("")}</ol>
+  </section>`;
+}
+async function votar(id){
+  if(S.votando || jaVotouHoje()) return;
+  S.votando=true; render();
+  let r=null, j={};
+  try{ r=await fetch("/api/votar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id})}); j=await r.json().catch(()=>({})); }catch(e){}
+  S.votando=false;
+  if(r && r.ok){ marcarVoto(id); if(j.votos) S.votos=j.votos; render(); toast("Voto registrado! Volte amanhã pra votar de novo."); return; }
+  const c=j.erro||"";
+  if(c==="ja-votou"){ marcarVoto(j.em||""); render(); toast("Já tem um voto de hoje vindo da sua conexão. Volte amanhã!",7000); return; }
+  render();
+  toast(c==="opcao" ? "Essa opção saiu da votação. Atualize a página." : !r ? "Sem conexão. Confira a internet e tente de novo." : "Não deu pra votar agora. Tenta de novo daqui a pouco.",7000);
+}
+function adminVotacao(){
+  const ops=S.vot; const n=id=>Math.max(0,+S.votos[id]||0), tot=ops.reduce((a,o)=>a+n(o.id),0);
+  return `<section class="pa-card pa-proto" aria-label="Votação"><b class="pa-t">Votação</b>
+    <p class="pa-dica">${ops.length ? `${ops.length} na votação · ${tot} ${tot===1?"voto":"votos"}. Pra pôr ou tirar alguém, use o botão nas indicações abaixo.` : "Ninguém na votação ainda. Nas indicações abaixo, toque em “Pôr na votação”. A seção só aparece no site quando tiver alguém."}</p>
+    ${ops.length?`<ol class="pa-ind-l">${ops.slice().sort((a,b)=>n(b.id)-n(a.id)).map(o=>`<li><img src="${chImg(o.campeao)}" alt="" loading="lazy" width="40" height="40" onerror="this.style.visibility='hidden'"><div><b>${esc(o.nick)}</b><span>${esc(o.campeao)}</span></div><b class="pa-vot-n">${n(o.id)}</b><button type="button" class="pa-proto-x" data-act="votoggle" data-id="${esc(o.id)}" aria-label="Tirar ${esc(o.nick)} da votação" title="Tirar da votação">×</button></li>`).join("")}</ol>
+    <div class="pa-acts"><button type="button" class="hbtn" data-act="votzerar">Zerar votos</button></div>`:""}
+  </section>`;
+}
+async function salvarVotacao(ops,msg){
+  try{ await S.fs.doc(DOC_VOTACAO).set({opcoes:ops}); toast(msg); return true; }
+  catch(err){ console.error(err); toast("Não deu pra salvar a votação ("+((err&&err.code)||"erro")+").",7000); return false; }
 }
 function faixaProtocolos(){
   const ps=S.protos; if(!ps.length) return "";
@@ -910,6 +1080,8 @@ function viewAdmin(D){
   <div class="pa-eps">${listaAdmin(D)}</div>
   <datalist id="champlist">${CHAMPS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
   h+=adminProtocolos();
+  h+=adminVotacao();
+  h+=adminIndicacoes();
   if(S.modal && S.form) h+=`<div class="pa-modal" data-act="fundo">${formHTML(S.form,S.edit!==null)}</div>`;
   return h;
 }
@@ -976,18 +1148,21 @@ function render(){
   const D=compute();
   S.admin = NA_ADMIN && S.isAdmin;
   let h = NA_ADMIN ? (S.isAdmin ? viewAdmin(D) : viewEntrar()) : viewPublic(D);
-  const ae=document.activeElement, foco=ae&&ae.id==="chq", pos=foco?ae.selectionStart:0;
+  const ae=document.activeElement, focoId=ae&&["chq","iNick","iInsta","iCamp","iLive"].includes(ae.id)?ae.id:null, foco=!!focoId, pos=foco&&ae.selectionStart!=null?ae.selectionStart:0;
   const mo=document.querySelector(".pa-modal"), moTop=mo?mo.scrollTop:0;
   document.getElementById("app").innerHTML = h;
   const mo2=document.querySelector(".pa-modal"); if(mo2) mo2.scrollTop=moTop;
   document.documentElement.classList.toggle("pa-trava",!!mo2);
-  if(foco){ const q=document.getElementById("chq"); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
+  if(foco){ const q=document.getElementById(focoId); if(q){ q.focus({preventScroll:true}); try{ q.setSelectionRange(pos,pos); }catch(_){} } }
   if(!NA_ADMIN){ ligarSplashes(); animarNumeros(); if(!render.jaAnimou){ render.jaAnimou=true; setTimeout(()=>document.documentElement.classList.add("ja-animou"),1500); } }
   const bar=document.getElementById("adminbar");
   // na página normal não existe nenhum link pro painel
   bar.innerHTML = !NA_ADMIN ? ""
     : S.isAdmin ? `<a class="acesso-link" href="/">Ver o site</a><span class="acesso-sep">·</span><button class="acesso-link" data-act="logout">Sair</button>` : "";
 }
+document.addEventListener("submit", e => {
+  if(e.target.dataset.form!=="indicar") return; e.preventDefault(); enviarIndicacao(e.target);
+});
 document.addEventListener("submit", async e => {
   if(e.target.dataset.form!=="proto") return; e.preventDefault();
   const i=document.getElementById("fProto"); const nome=String(i.value||"").replace(/\s+/g," ").trim().slice(0,60);
@@ -1023,6 +1198,10 @@ document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=docume
 document.addEventListener("keydown", e => { if(e.key==="Escape" && S.modal){ S.edit=null; S.form=null; S.modal=false; render(); } });
 document.addEventListener("input", e => {
   if(e.target.id==="chq"){ S.chQ=e.target.value; atualizarGrade(); return; }
+  if(e.target.id==="iNick"){ S.ind.nick=e.target.value; return; }
+  if(e.target.id==="iInsta"){ S.ind.insta=e.target.value; return; }
+  if(e.target.id==="iCamp"){ S.ind.camp=e.target.value; return; }
+  if(e.target.id==="iLive"){ S.ind.live=e.target.value; return; }
   if(e.target.id==="paq"){ S.adQ=e.target.value; const l=document.querySelector(".pa-eps"); if(l) l.innerHTML=listaAdmin(compute()); return; }
   if(e.target.dataset && e.target.dataset.cc!=null){ const ci=e.target.closest(".pa-row")?.querySelector(".ci"); if(ci) ci.outerHTML=icoForm(e.target.value); }
 });
@@ -1041,6 +1220,17 @@ document.addEventListener("click", async e => {
       const t=document.createElement("textarea"); t.value=url; t.setAttribute("readonly",""); t.style.cssText="position:fixed;opacity:0;left:-9999px"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); }
     b.textContent=ok?"Copiado!":"Não deu pra copiar"; setTimeout(()=>{ b.textContent="Copiar"; },2000); return; }
   if(act==="versenha"){ const i=document.getElementById("fSenha"); const ver=i.type==="password"; i.type=ver?"text":"password"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha"); b.innerHTML=ver?OLHO_X:OLHO; i.focus(); return; }
+  if(act==="votar"){ votar(b.dataset.id); return; }
+  if(act==="votoggle"){ const id=b.dataset.id; if(!S.fs) return; const na=S.vot.some(o=>o.id===id);
+    if(na){ const o=S.vot.find(o=>o.id===id); if(!confirm(`Tirar "${o.nick}" da votação? Os votos dele continuam guardados se ele voltar.`)) return; b.disabled=true; if(await salvarVotacao(S.vot.filter(o=>o.id!==id),"Saiu da votação.")){ S.vot=S.vot.filter(o=>o.id!==id); render(); } else b.disabled=false; return; }
+    const x=(S.indicacoes||[]).find(i=>i.id===id); if(!x) return; if(S.vot.length>=20){ toast("A votação já tem 20 opções. Tire alguém antes."); return; }
+    b.disabled=true; const novo=[...S.vot,{id:x.id,nick:x.nick,campeao:x.campeao,live:x.live||""}];
+    if(await salvarVotacao(novo,`${x.nick} entrou na votação!`)){ S.vot=novo; render(); } else b.disabled=false; return; }
+  if(act==="votzerar"){ if(!confirm("Zerar todos os votos da votação? Não dá pra desfazer.")) return; b.disabled=true;
+    try{ await S.fs.doc(DOC_VOTOS).set({}); S.votos={}; toast("Votos zerados."); render(); }catch(err){ console.error(err); b.disabled=false; toast("Não deu pra zerar ("+((err&&err.code)||"erro")+").",7000); } return; }
+  if(act==="indnovo"){ S.ind.ok=false; render(); document.getElementById("iNick")?.focus(); return; }
+  if(act==="inddel"){ const id=b.dataset.id, x=(S.indicacoes||[]).find(i=>i.id===id); if(!x||!S.fs) return; if(!confirm(`Apagar a indicação de "${x.nick}"?`)) return; b.disabled=true;
+    try{ await S.fs.collection("indicacoes").doc(id).delete(); toast("Indicação apagada."); }catch(err){ console.error(err); b.disabled=false; toast("Não deu pra apagar ("+((err&&err.code)||"erro")+").",7000); } return; }
   if(act==="protodel"){ const k=+b.dataset.i, nome=S.protos[k]; if(nome==null) return; if(!confirm(`Remover o protocolo "${nome}" da lista?`)) return; if(await saveProtos(S.protos.filter((_,j)=>j!==k),"Protocolo removido.")) render(); return; }
   if(act==="logout"){ firebase.auth().signOut(); S.user=null; S.isAdmin=false; S.edit=null; S.form=null; S.modal=false; render(); return; }
   if(!S.isAdmin) return;
@@ -1088,6 +1278,15 @@ if(typeof firebase!=="undefined"){
   firebase.initializeApp(firebaseConfig);
   S.fs=firebase.firestore();
   S.fs.doc(DOC).onSnapshot(s=>{ S.dbExists=s.exists; if(s.exists && Array.isArray(s.data().eps)){ S.eps=s.data().eps.map(normEp); S.fromDb=true; } const ae=document.activeElement; if(!(S.admin && ae && ae.matches("input"))) render(); }, err=>console.error(err));
+  const redesenha=()=>{ const ae=document.activeElement; if(!(S.admin && ae && ae.matches("input"))) render(); };
+  S.fs.doc(DOC_VOTACAO).onSnapshot(s=>{
+    const l=s.exists&&Array.isArray(s.data().opcoes)?s.data().opcoes.filter(o=>o&&o.id&&o.nick).map(o=>({id:String(o.id),nick:String(o.nick),campeao:String(o.campeao||""),live:limpaLive(o.live)||""})):[];
+    if(JSON.stringify(l)===JSON.stringify(S.vot)) return; S.vot=l; redesenha();
+  }, err=>console.error(err));
+  S.fs.doc(DOC_VOTOS).onSnapshot(s=>{
+    const d=s.exists?s.data():{}; const v={}; Object.keys(d).forEach(k=>{ if(k.startsWith("v_")) v[k.slice(2)]=+d[k]||0; });
+    if(JSON.stringify(v)===JSON.stringify(S.votos)) return; S.votos=v; if(NA_ADMIN || jaVotouHoje()) redesenha();
+  }, err=>console.error(err));
   S.fs.doc(DOC_PROTOS).onSnapshot(s=>{
     const l = s.exists && Array.isArray(s.data().lista) ? s.data().lista.filter(x=>typeof x==="string" && x.trim()) : [];
     if(JSON.stringify(l)===JSON.stringify(S.protos)) return; S.protos=l;
@@ -1099,6 +1298,14 @@ if(typeof firebase!=="undefined"){
     // qualquer sessão que não seja a do painel (ex.: login antigo do Google) é encerrada
     if(u && u.uid!==ADMIN_UID){ firebase.auth().signOut(); return; }
     S.user=u; S.isAdmin=!!u;
+    // indicações do público: só o painel lê (as regras do Firestore liberam só pro admin)
+    if(u && !S.indUnsub){
+      S.indUnsub=S.fs.collection("indicacoes").orderBy("criadoEm","desc").limit(300).onSnapshot(q=>{
+        S.indicacoes=q.docs.map(d=>{ const x=d.data(); return {id:d.id, nick:String(x.nick||""), insta:String(x.insta||""), campeao:String(x.campeao||""), live:limpaLive(x.live)||"", criadoEm:x.criadoEm&&x.criadoEm.toMillis?x.criadoEm.toMillis():null}; });
+        const ae=document.activeElement; if(!(ae && ae.matches("input"))) render();
+      }, err=>{ console.error(err); S.indicacoes="erro"; render(); });
+    }
+    if(!u && S.indUnsub){ S.indUnsub(); S.indUnsub=null; S.indicacoes=null; }
     render(); });
 }
 });
