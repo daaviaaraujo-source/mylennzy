@@ -543,6 +543,23 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-proto-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(240,70,53,.4);background:transparent;color:var(--cv);cursor:pointer;font-size:1.1rem;line-height:1}
 .pa-proto-x:hover{background:rgba(240,70,53,.12)}
 .pa-proto-x:disabled{opacity:.5;cursor:wait}
+/* abas da página inicial */
+.abas{display:flex;gap:6px;margin:40px 0 4px;padding:5px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;color:var(--mut2);font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.04em;padding:11px 14px;border-radius:12px;transition:background .2s,color .2s}
+.aba:hover{color:#fff;background:rgba(255,255,255,.04)}
+.aba[aria-current="page"]{color:#05070A;background:var(--mz)}
+.aba i{width:7px;height:7px;border-radius:50%;background:var(--cv);box-shadow:0 0 8px var(--cv)}
+.aba[aria-current="page"] i{background:#05070A;box-shadow:none}
+.sx-aba{margin-top:28px}
+@media (max-width:560px){.abas{margin-top:28px;gap:2px;padding:4px}.aba{font-size:.8rem;letter-spacing:.01em;padding:10px 4px;flex:1 1 0;min-width:0}.aba i{width:6px;height:6px}}
+/* aba indicação: votação | formulário */
+.ind2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.ind2-c{min-width:0}
+.ind2 .ind-g{grid-template-columns:1fr}
+.ind2 .ind-live{grid-column:auto}
+@media (max-width:860px){.ind2{grid-template-columns:1fr;gap:0}}
+.vt-vazia .vt-d{color:var(--mut2)}
 /* indique um mono (formulário público) */
 .ind{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px;display:grid;gap:14px;text-align:left}
 .ind-d{margin:0;color:#c9d2dc}
@@ -770,11 +787,20 @@ function viewPublic(D){
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
   </div>`;
   h += faixaProtocolos();
-
+  const aba=abaAtual();
+  h += `<nav class="abas" aria-label="Seções do site">${ABAS.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}${k==="indicacao"&&S.vot.length?`<i aria-hidden="true"></i>`:""}</a>`).join("")}</nav>`;
+  if(aba==="ranking") h += abaRanking(D);
+  else if(aba==="campeoes") h += abaCampeoes(D);
+  else if(aba==="episodios") h += abaEpisodios(D);
+  else h += abaIndicacao();
+  return h;
+}
+function abaRanking(D){
+  const {convList}=D; let h="";
   const vencedores = convList.filter(c=>c.best).sort((a,b)=>secs(a.best)-secs(b.best)||b.v-a.v||a.nome.localeCompare(b.nome));
   const semVit = convList.filter(c=>!c.best).sort((a,b)=>b.ap-a.ap||b.v-a.v||a.nome.localeCompare(b.nome));
   const ord=[1,0,2];
-  h += `<h2 class="sx"><span>01</span>Ranking dos convidados</h2>`;
+  h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
   h += `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
   const resto = vencedores.slice(3);
   const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}</small></span><span class="rk-s">${c.v}V · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
@@ -784,9 +810,13 @@ function viewPublic(D){
     <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk sc">${resto.map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol></div>
   </div>`;
 
+  return h;
+}
+function abaCampeoes(D){
+  const {usados,faltam,semCampeao}=D; let h="";
   // campeões: anel de progresso + grade com filtro e busca
   const frac=usados.length/CHAMPS.length, R=54, C=2*Math.PI*R;
-  h += `<h2 class="sx"><span>02</span>Campeões</h2>
+  h += `<h2 class="sx sx-aba">Campeões</h2>
   <div class="cp">
     <div class="ring2"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${R}" class="bg"/><circle cx="64" cy="64" r="${R}" class="fg" style="stroke-dasharray:${C};--off:${C*(1-frac)}"/></svg><div><b>${usados.length}</b><span>de ${CHAMPS.length}</span></div></div>
     <div class="cp-t"><b>${pct(usados.length,CHAMPS.length)}</b> dos campeões do LoL já foram usados no hack. Faltam <b>${faltam.length}</b>.${semCampeao?` <span class="mut">${semCampeao} ${semCampeao===1?"episódio sem campeão informado":"episódios sem campeão informado"}.</span>`:""}</div>
@@ -794,15 +824,23 @@ function viewPublic(D){
   <div class="cf"><div class="tabs2">${[["todos","Todos"],["usados","Já jogados"],["faltam","Ainda faltam"]].map(([k,l])=>`<button data-act="chtab" data-k="${k}" aria-pressed="${S.chTab===k}">${l}</button>`).join("")}</div><input id="chq" type="search" placeholder="Buscar campeão" value="${esc(S.chQ)}" aria-label="Buscar campeão"></div>
   <div class="cg">${gradeCampeoes(D)}</div>`;
 
+  return h;
+}
+function abaEpisodios(D){
+  const {EPS}=D; let h="";
   // episódios: os últimos em cartões, o resto abre embaixo
   const ult=EPS.slice().reverse();
   // a arte do campeão só baixa quando o cartão chega perto da tela (ligarSplashes)
   const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
-  h += `<h2 class="sx"><span>03</span>Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
-  h += formIndicacao();
-  h += secaoVotacao();
+  h += `<h2 class="sx sx-aba">Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
   return h;
 }
+// indicação: votação à esquerda, formulário à direita (no celular, um embaixo do outro)
+function abaIndicacao(){
+  return `<div class="ind2"><div class="ind2-c">${secaoVotacao()}</div><div class="ind2-c">${formIndicacao()}</div></div>`;
+}
+const ABAS=[["ranking","Ranking"],["campeoes","Campeões"],["episodios","Episódios"],["indicacao","Indicação"]];
+function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)); return ABAS.some(a=>a[0]===k)?k:"ranking"; }
 let SPLASH_IO=null;
 function ligarSplashes(){
   const cards=document.querySelectorAll(".ep[data-sp]");
@@ -828,8 +866,8 @@ const limpaNick = v => String(v||"").split("#")[0].replace(/\s+/g," ").trim().sl
 const limpaInsta = v => String(v||"").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@+/,"").replace(/[/?#].*$/,"").slice(0,30);
 function formIndicacao(){
   const f=S.ind;
-  if(f.ok) return `<h2 class="sx"><span>04</span>Indique um mono</h2><section class="ind ind-ok" aria-live="polite"><b>Indicação enviada!</b><p>Valeu! O Mylennzy vai dar uma olhada. Quer indicar mais alguém?</p><button type="button" class="hbtn" data-act="indnovo">Indicar outro</button></section>`;
-  return `<h2 class="sx"><span>04</span>Indique um mono</h2>
+  if(f.ok) return `<h2 class="sx sx-aba">Indique um mono</h2><section class="ind ind-ok" aria-live="polite"><b>Indicação enviada!</b><p>Valeu! O Mylennzy vai dar uma olhada. Quer indicar mais alguém?</p><button type="button" class="hbtn" data-act="indnovo">Indicar outro</button></section>`;
+  return `<h2 class="sx sx-aba">Indique um mono</h2>
   <form class="ind" data-form="indicar" novalidate>
     <p class="ind-d">Conhece um mono ou player que merece encarar o Mylennzy? Manda aí.</p>
     <div class="ind-g">
@@ -883,11 +921,12 @@ function jaVotouHoje(){ try{ return localStorage.getItem("mylennzy-voto")===hoje
 function marcarVoto(id){ try{ localStorage.setItem("mylennzy-voto",hojeSP()); localStorage.setItem("mylennzy-voto-em",id); }catch(_){} }
 function votoEm(){ try{ return localStorage.getItem("mylennzy-voto")===hojeSP() ? localStorage.getItem("mylennzy-voto-em") : null; }catch(_){ return null; } }
 function secaoVotacao(){
-  const ops=S.vot; if(!ops.length) return "";
+  const ops=S.vot;
+  if(!ops.length) return `<h2 class="sx sx-aba">Votação</h2><section class="vt vt-vazia"><p class="vt-d">Nenhuma votação aberta agora. Indique alguém ao lado: o Mylennzy escolhe quem entra na próxima rodada.</p></section>`;
   const votou=jaVotouHoje(), meu=votoEm();
   const n=id=>Math.max(0,+S.votos[id]||0), tot=ops.reduce((a,o)=>a+n(o.id),0);
   const ord=votou ? ops.slice().sort((a,b)=>n(b.id)-n(a.id)) : ops;
-  return `<h2 class="sx"><span>05</span>Votação <small class="sx-c">quem encara o Mylennzy?</small></h2>
+  return `<h2 class="sx sx-aba">Votação <small class="sx-c">quem encara o Mylennzy?</small></h2>
   <section class="vt" aria-label="Votação">
     <p class="vt-d">${votou ? `Voto registrado! Você pode votar de novo amanhã. <b>${tot}</b> ${tot===1?"voto":"votos"} até agora.` : "Escolha quem você quer ver encarando o Mylennzy. Vale <b>1 voto por dia</b>."}</p>
     <ol class="vt-l">${ord.map(o=>{ const p=tot?Math.round(n(o.id)*100/tot):0;
@@ -1220,6 +1259,7 @@ document.addEventListener("click", async e => {
       const t=document.createElement("textarea"); t.value=url; t.setAttribute("readonly",""); t.style.cssText="position:fixed;opacity:0;left:-9999px"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); }
     b.textContent=ok?"Copiado!":"Não deu pra copiar"; setTimeout(()=>{ b.textContent="Copiar"; },2000); return; }
   if(act==="versenha"){ const i=document.getElementById("fSenha"); const ver=i.type==="password"; i.type=ver?"text":"password"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha"); b.innerHTML=ver?OLHO_X:OLHO; i.focus(); return; }
+  if(act==="aba"){ e.preventDefault(); const k=b.dataset.k; if(abaAtual()!==k){ history.replaceState(null,"","#"+k); render(); } const n=document.querySelector(".abas"); if(n && n.getBoundingClientRect().top<0) n.scrollIntoView({block:"start"}); return; }
   if(act==="votar"){ votar(b.dataset.id); return; }
   if(act==="votoggle"){ const id=b.dataset.id; if(!S.fs) return; const na=S.vot.some(o=>o.id===id);
     if(na){ const o=S.vot.find(o=>o.id===id); if(!confirm(`Tirar "${o.nick}" da votação? Os votos dele continuam guardados se ele voltar.`)) return; b.disabled=true; if(await salvarVotacao(S.vot.filter(o=>o.id!==id),"Saiu da votação.")){ S.vot=S.vot.filter(o=>o.id!==id); render(); } else b.disabled=false; return; }
