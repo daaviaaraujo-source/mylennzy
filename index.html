@@ -923,7 +923,7 @@ function adminIndicacoes(){
 }
 // ---------- votação (1 voto por dia) ----------
 const hojeSP = () => new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
-function jaVotouHoje(){ try{ return localStorage.getItem("mylennzy-voto")===hojeSP(); }catch(_){ return false; } }
+function jaVotouHoje(){ try{ if(localStorage.getItem("mylennzy-voto")!==hojeSP()) return false; const em=localStorage.getItem("mylennzy-voto-em"); return !em || S.vot.some(o=>o.id===em); }catch(_){ return false; } }
 function marcarVoto(id){ try{ localStorage.setItem("mylennzy-voto",hojeSP()); localStorage.setItem("mylennzy-voto-em",id); }catch(_){} }
 function votoEm(){ try{ return localStorage.getItem("mylennzy-voto")===hojeSP() ? localStorage.getItem("mylennzy-voto-em") : null; }catch(_){ return null; } }
 function secaoVotacao(){
