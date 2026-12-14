@@ -195,8 +195,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .vs-lead{grid-column:1/-1;text-align:center;margin:12px 0 0;color:#dfe6ee;font-weight:600}
 .vs-lead b{color:var(--gd)}
 @media (max-width:560px){.vs{padding:20px 14px 16px}.vs-x{font-size:1.25rem}}
-.kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-@media (max-width:860px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 7 cards: os 4 números numa linha e os 3 recordes (rápida, longa, dano) embaixo */
+.kp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.kp>div{grid-column:span 3}
+.kp>div.t{grid-column:span 4}
+@media (max-width:560px){.kp>div{grid-column:span 6}.kp>div.t{grid-column:span 4}}
 .kp div{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 12px;display:grid;gap:2px;transition:border-color .2s,transform .2s}
 .kp div:hover{border-color:rgba(127,227,233,.35);transform:translateY(-2px)}
 .kp b{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
@@ -487,7 +490,7 @@ html.pa-trava,html.pa-trava body{overflow:hidden}
 /* página /admin */
 .pa-centro{text-align:center;justify-items:center}
 .pa-centro .pa-acts{justify-content:center;border-top:0;padding-top:0}
-html.pg-admin .hx-acts{display:none}
+html:not(.pg-admin) .hx-acts{display:none}
 
 /* login por senha */
 .pa-login{max-width:420px;gap:14px}
@@ -543,6 +546,21 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-proto-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(240,70,53,.4);background:transparent;color:var(--cv);cursor:pointer;font-size:1.1rem;line-height:1}
 .pa-proto-x:hover{background:rgba(240,70,53,.12)}
 .pa-proto-x:disabled{opacity:.5;cursor:wait}
+/* dano */
+.kp .dn b{color:#ff8a6b}
+.pa-dn{display:flex;align-items:center;gap:8px;flex:1 1 100%;order:5;min-width:0;padding-top:2px}
+.pa-dn input{max-width:200px}
+.pa-dn input{flex:1;min-width:0}
+.pa-dn-v{align-self:center;white-space:nowrap;font-size:.8rem;font-weight:700;color:#ff8a6b;min-width:0}
+.pa-dn-l{align-self:center;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff8a6b}
+.pa-dn select{flex:0 1 auto;min-width:0;max-width:50%;font:inherit;color:#fff;background:rgba(0,0,0,.35);border:1px solid var(--ln);border-radius:10px;padding:8px}
+.rk-dn{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rk-dn li{display:flex;align-items:center;gap:12px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:8px 14px 8px 10px}
+.rk-dn li img{width:36px;height:36px;border-radius:10px;flex:none}
+.rk-dn .rk-n{flex:1;min-width:0}
+.rk-dn .rk-t{font-family:var(--display);font-weight:700;font-size:1.15rem;color:#ff8a6b}
+.rk-dn li.dn1{border-color:rgba(255,138,107,.55);background:linear-gradient(90deg,rgba(255,138,107,.12),var(--pn))}
+.dn-vz{margin:0}
 /* abas da página inicial */
 .abas{display:flex;gap:6px;margin:40px 0 4px;padding:5px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
 .abas::-webkit-scrollbar{display:none}
@@ -701,14 +719,38 @@ function compute(){
   const semCampeao = EPS.filter(e=>!epChamps(e).length).length;
   const conv = {};
   EPS.forEach(e => e.convidados.forEach(g => {
-    const n=g.nome; const o = conv[n] || (conv[n] = {nome:n, ap:0, part:0, v:0, best:null, bestEp:null, champs:{}});
+    const n=g.nome; const o = conv[n] || (conv[n] = {nome:n, ap:0, part:0, v:0, best:null, bestEp:null, champs:{}, dano:0, danoEp:null});
     o.ap++; o.part += e.partidas.length; o.v += e.partidas.filter(p=>p.v==="C").length;
     g.campeoes.forEach(c=>{ const k=canon(c); o.champs[k]=(o.champs[k]||0)+1; });
     e.partidas.forEach(p=>{ if(p.v==="C" && p.t && (o.best===null || secs(p.t)<secs(o.best))){ o.best=p.t; o.bestEp=e.ep; } });
   }));
+  // dano: cada partida pode ter o dano do convidado (d) e, em dupla/trio, de quem foi (dq)
+  EPS.forEach(e => e.partidas.forEach(p => {
+    const d=+p.d; if(!(d>0)) return;
+    const quem = (p.dq && e.convidados.some(g=>g.nome===p.dq)) ? p.dq : (e.convidados[0]&&e.convidados[0].nome);
+    const o=conv[quem]; if(o && d>o.dano){ o.dano=d; o.danoEp=e.ep; }
+  }));
   const convList = Object.values(conv);
-  return {EPS,partidas,vM,vC,total,comTempo,usos,usados,faltam,semCampeao,convList};
+  const topDano = convList.filter(c=>c.dano>0).sort((a,b)=>b.dano-a.dano||a.nome.localeCompare(b.nome));
+  return {EPS,partidas,vM,vC,total,comTempo,usos,usados,faltam,semCampeao,convList,topDano};
 }
+// dano: aceita "1.000.000.00", "10.000,00", "45.678" ou "45678" e mostra resumido ("45,7 mil", "1 milhão")
+function prevDano(v){ const d=parseDano(v); return d==null ? "" : (isNaN(d)||d>99999999) ? "número inválido" : `= ${fmtDano(d)}`; }
+function parseDano(v){
+  let t=String(v??"").trim(); if(!t) return null;
+  if(/[^\d.,\s]/.test(t)) return NaN;      // letra ou outro símbolo: inválido
+  t=t.replace(/[.,](\d{1,2})$/,"");          // tira os centavos do fim (".00", ",5")
+  t=t.replace(/[^\d]/g,"");                  // tira pontos, vírgulas e espaços
+  return t ? parseInt(t,10) : NaN;
+}
+function fmtDano(n){
+  n=Number(n||0);
+  const um=x=>x.toLocaleString("pt-BR",{maximumFractionDigits:1});
+  if(n>=1e6){ const m=Math.round(n/1e5)/10; return `${um(m)} ${m<2?"milhão":"milhões"}`; }
+  if(n>=1e3){ const k=Math.round(n/100)/10; return k>=1000 ? "1 milhão" : `${um(k)} mil`; }
+  return String(n);
+}
+const danoExato = n => Number(n||0).toLocaleString("pt-BR");
 const champsOf = c => { const k=Object.keys(c.champs); return k.length ? k.map(n=>c.champs[n]>1?`${n} ×${c.champs[n]}`:n).join(", ") : "Campeão não informado"; };
 
 /* ---------- página pública ---------- */
@@ -768,7 +810,7 @@ const primeiroCampeao=c=>{ const k=Object.keys(c.champs||{}); return k.sort((a,b
 const chIco=(n,cls)=>`<span class="ci ${cls||""}" title="${esc(n)}"><img src="${chImg(n)}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(String(n).slice(0,2))}</b></span>`;
 if(!S.chTab) S.chTab="todos"; if(S.chQ==null) S.chQ="";
 function viewPublic(D){
-  const {EPS,vM,vC,total,comTempo,usos,usados,faltam,semCampeao,convList}=D;
+  const {EPS,vM,vC,total,comTempo,usos,usados,faltam,semCampeao,convList,topDano}=D;
   if(!total) return `<div class="panel">Nenhum episódio cadastrado ainda.</div>`;
   const dif=Math.abs(vM-vC);
   const lider = vM>vC ? `Mylennzy na frente por <b>${dif}</b> ${dif===1?"vitória":"vitórias"}` : vC>vM ? `Convidados na frente por <b>${dif}</b>` : "Empate técnico";
@@ -789,6 +831,7 @@ function viewPublic(D){
     <div><b data-count="${convList.length}">${numC(convList.length)}</b><span>convidados</span></div>
     <div class="t"><b>${myFast?fmt(myFast.t):"—"}</b><span>vitória mais rápida${myFast?` · EP ${myFast.ep}`:""}</span></div>
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
+    <div class="t dn"><b${topDano[0]?` title="${danoExato(topDano[0].dano)} de dano"`:""}>${topDano[0]?fmtDano(topDano[0].dano):"—"}</b><span>top dano${topDano[0]?` · ${esc(topDano[0].nome)} · EP ${topDano[0].danoEp}`:" dos convidados"}</span></div>
   </div>`;
   h += faixaProtocolos();
   const aba=abaAtual();
@@ -800,19 +843,23 @@ function viewPublic(D){
   return h;
 }
 function abaRanking(D){
-  const {convList}=D; let h="";
+  const {convList,topDano}=D; let h="";
   const vencedores = convList.filter(c=>c.best).sort((a,b)=>secs(a.best)-secs(b.best)||b.v-a.v||a.nome.localeCompare(b.nome));
   const semVit = convList.filter(c=>!c.best).sort((a,b)=>b.ap-a.ap||b.v-a.v||a.nome.localeCompare(b.nome));
   const ord=[1,0,2];
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
-  h += `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
+  h += `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span>${c.dano?`<span><b>${fmtDano(c.dano)}</b>dano</span>`:""}</div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
   const resto = vencedores.slice(3);
-  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}</small></span><span class="rk-s">${c.v}V · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
-  const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
+  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v}V · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
+  const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
   h += `<div class="duas">
     <div class="col perd"><div class="col-h"><b>Ainda não venceram</b><span>${semVit.length}</span></div><ol class="rk sc">${semVit.map(linhaP).join("")||`<li class="vz">Todo mundo já venceu pelo menos uma.</li>`}</ol></div>
     <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk sc">${resto.map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol></div>
   </div>`;
+  // top dano: maior dano de cada convidado numa partida
+  h += `<h2 class="sx sx-aba">Top dano dos convidados <small class="sx-c">${topDano.length?`maior dano numa partida`:""}</small></h2>`;
+  h += topDano.length ? `<ol class="rk rk-dn">${topDano.slice(0,10).map((c,i)=>`<li${i===0?' class="dn1"':""}><span class="rk-p">${String(i+1).padStart(2,"0")}</span><img src="${chImg(primeiroCampeao(c))}" alt="" loading="lazy" width="36" height="36" onerror="this.style.visibility='hidden'"><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.danoEp}</small></span><span class="rk-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span></li>`).join("")}</ol>`
+    : `<p class="pa-dica dn-vz">O dano ainda não foi cadastrado nos episódios.</p>`;
 
   return h;
 }
@@ -1062,8 +1109,8 @@ function animarNumeros(){
 }
 
 /* ---------- painel do admin ---------- */
-function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:""}]}; }
-function toForm(e){ return {ep:e.ep,titulo:e.titulo,video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":");return {v:p.v,m:m||"",s:s||""};})}; }
+function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:"",d:"",dq:""}]}; }
+function toForm(e){ return {ep:e.ep,titulo:e.titulo,video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":");return {v:p.v,m:m||"",s:s||"",d:p.d!=null?String(p.d):"",dq:p.dq||""};})}; }
 // ícone do campeão ao lado do convidado (atualiza enquanto digita)
 function icoForm(txt){ const n=String(txt||"").split(",")[0].trim(); if(!n) return `<span class="ci pa-ci"><b>?</b></span>`; return chIco(CHAMP_BY_KEY[champKey(n)]||n,"pa-ci"); }
 function listaAdmin(D){
@@ -1097,9 +1144,10 @@ function formHTML(f,ed){
       ${f.partidas.length>1?`<span class="pa-pn">P${i+1}</span>`:""}
       <div class="pa-seg"><button data-act="pv" data-i="${i}" data-v="M" aria-pressed="${p.v==="M"}">Mylennzy venceu</button><button data-act="pv" data-i="${i}" data-v="C" aria-pressed="${p.v==="C"}">Convidado venceu</button></div>
       <div class="pa-tm"><input type="number" min="0" max="99" inputmode="numeric" data-pm="${i}" value="${esc(p.m)}" placeholder="min" aria-label="Minutos"><b>:</b><input type="number" min="0" max="59" inputmode="numeric" data-ps="${i}" value="${esc(p.s)}" placeholder="seg" aria-label="Segundos"></div>
+      <div class="pa-dn"><span class="pa-dn-l">dano</span><input type="text" inputmode="decimal" autocomplete="off" data-pd="${i}" value="${esc(p.d??"")}" placeholder="ex.: 45.678" aria-label="Dano do convidado na partida ${i+1}"><output class="pa-dn-v" data-pdv="${i}">${prevDano(p.d)}</output>${f.conv.filter(g=>g.nome.trim()).length>1?`<select data-pq="${i}" aria-label="De qual convidado é o dano">${f.conv.filter(g=>g.nome.trim()).map(g=>`<option value="${esc(g.nome.trim())}"${(p.dq||"")===g.nome.trim()?" selected":""}>${esc(g.nome.trim())}</option>`).join("")}</select>`:""}</div>
       ${f.partidas.length>1?`<button class="pa-x" data-act="prem" data-i="${i}" aria-label="Remover partida">✕</button>`:""}
     </div>`).join("")}</div>
-    <p class="pa-dica">Sem o tempo, a partida conta no placar mas fica fora do ranking. Em dupla ou trio, coloque cada convidado com o campeão dele. Pra encaixar um episódio no meio, use o número dele: os seguintes sobem uma posição sozinhos.</p>
+    <p class="pa-dica">O dano é opcional: é o dano total do convidado na partida (o número do fim de jogo). Sem o tempo, a partida conta no placar mas fica fora do ranking. Em dupla ou trio, coloque cada convidado com o campeão dele. Pra encaixar um episódio no meio, use o número dele: os seguintes sobem uma posição sozinhos.</p>
     <p class="pa-erro" id="pa-erro" role="alert" hidden></p>
     <div class="pa-acts"><button class="hbtn pa-pri" data-act="save">${ed?"Salvar alterações":"Adicionar episódio"}</button><button class="hbtn l" data-act="cancel">Cancelar</button>${ed?`<button class="hbtn pa-del" data-act="del">Excluir EP ${esc(f.ep)}</button>`:""}</div>
   </section>`;
@@ -1143,7 +1191,7 @@ function readForm(){
   if(!document.getElementById("fEp")) return;
   f.ep=v("fEp"); f.titulo=v("fTit"); f.video=v("fVid"); f.video2=v("fVid2");
   f.conv.forEach((g,i)=>{ const n=document.querySelector(`[data-cn="${i}"]`), c=document.querySelector(`[data-cc="${i}"]`); if(n) g.nome=n.value; if(c) g.ch=c.value; });
-  f.partidas.forEach((p,i)=>{ const m=document.querySelector(`[data-pm="${i}"]`), s=document.querySelector(`[data-ps="${i}"]`); if(m) p.m=m.value; if(s) p.s=s.value; });
+  f.partidas.forEach((p,i)=>{ const m=document.querySelector(`[data-pm="${i}"]`), s=document.querySelector(`[data-ps="${i}"]`), d=document.querySelector(`[data-pd="${i}"]`), q=document.querySelector(`[data-pq="${i}"]`); if(m) p.m=m.value; if(s) p.s=s.value; if(d) p.d=d.value; if(q) p.dq=q.value; });
 }
 function validate(){
   const f=S.form; const ep=parseInt(f.ep,10);
@@ -1161,7 +1209,11 @@ function validate(){
     if(m===null && s!==null) throw new Error(`Partida ${i+1}: preencha os minutos.`);
     if(m!==null && (isNaN(m)||m<0||m>99)) throw new Error(`Partida ${i+1}: minutos inválidos.`);
     const ss = s===null?0:s; if(m!==null && (isNaN(ss)||ss<0||ss>59)) throw new Error(`Partida ${i+1}: os segundos vão de 0 a 59.`);
-    return {v:p.v==="C"?"C":"M", t: m===null?null:`${m}:${String(ss).padStart(2,"0")}`};
+    const out={v:p.v==="C"?"C":"M", t: m===null?null:`${m}:${String(ss).padStart(2,"0")}`};
+    const d=parseDano(p.d);
+    if(d!==null){ if(isNaN(d)||d<0||d>99999999) throw new Error(`Partida ${i+1}: o dano não é um número válido.`); if(d>0){ out.d=d;
+      if(convidados.length>1){ const q=String(p.dq||"").trim(); const ok=convidados.find(g=>g.nome===q)||convidados[0]; out.dq=ok.nome; } } }
+    return out;
   });
   const vids=[f.video,f.video2].map(x=>String(x||"").trim()).filter(Boolean);
   vids.forEach((x,i)=>{ if(!/^https:\/\/\S+$/.test(x)) throw new Error(`O link do vídeo ${vids.length>1?i+1+" ":""}precisa começar com https://`); });
@@ -1250,6 +1302,7 @@ document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=docume
 document.addEventListener("keydown", e => { if(e.key==="Escape" && S.modal){ S.edit=null; S.form=null; S.modal=false; render(); } });
 document.addEventListener("input", e => {
   if(e.target.id==="chq"){ S.chQ=e.target.value; atualizarGrade(); return; }
+  if(e.target.dataset && e.target.dataset.pd!==undefined){ const o=document.querySelector(`[data-pdv="${e.target.dataset.pd}"]`); if(o) o.textContent=prevDano(e.target.value); return; }
   if(e.target.id==="iNick"){ S.ind.nick=e.target.value; return; }
   if(e.target.id==="iInsta"){ S.ind.insta=e.target.value; return; }
   if(e.target.id==="iCamp"){ S.ind.camp=e.target.value; return; }
@@ -1294,7 +1347,7 @@ document.addEventListener("click", async e => {
   if(act==="pv"){ readForm(); S.form.partidas[+b.dataset.i].v=b.dataset.v; render(); return; }
   if(act==="cadd"){ readForm(); S.form.conv.push({nome:"",ch:""}); render(); return; }
   if(act==="crem"){ readForm(); S.form.conv.splice(+b.dataset.i,1); render(); return; }
-  if(act==="padd"){ readForm(); S.form.partidas.push({v:"M",m:"",s:""}); render(); return; }
+  if(act==="padd"){ readForm(); S.form.partidas.push({v:"M",m:"",s:"",d:"",dq:""}); render(); return; }
   if(act==="prem"){ readForm(); S.form.partidas.splice(+b.dataset.i,1); render(); return; }
   if(act==="edit"){ const ep=+b.dataset.ep; const x=S.eps.find(e=>e.ep===ep); if(!x) return; S.edit=ep; S.form=toForm(x); S.modal=true; render(); return; }
   if(act==="cancel"){ S.edit=null; S.form=null; S.modal=false; render(); return; }
