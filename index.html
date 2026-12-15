@@ -318,6 +318,7 @@ html.so-barra .barra{width:100vw;height:100vh;font-size:min(1.333vw,10vh)}
 .b-rec{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em}
 .b-rec>div>b{display:block;font-size:1.7em;font-weight:800;line-height:1.1} .b-rec>div>span{display:block;color:#9fb0bf;font-size:.95em}
 .b-rec strong{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;font-size:3em;color:var(--gd);text-shadow:0 0 .35em rgba(255,211,106,.5)} .b-rec strong.m{color:var(--mz)}
+.b-rec strong.dn{color:#fff;text-shadow:0 0 .35em rgba(255,255,255,.25);white-space:nowrap}
 .ci.b-ci{width:3.6em;height:3.6em;border-radius:.6em;border:.12em solid rgba(255,211,106,.6)}
 .b-ch{display:flex;align-items:center;gap:1.2em}
 .b-ch>b{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;font-size:3.6em;line-height:.9;color:var(--gd)} .b-ch small{font-size:.45em;color:#9fb0bf}
@@ -1128,13 +1129,16 @@ const DUO=(document.querySelector(".hx-duo img")||{}).src||"";
 /* ---------- barra pra live: faixa horizontal com fundo transparente pro OBS ---------- */
 const BR={t:null,i:0};
 function slidesBarra(D){
-  const {vM,vC,total,usados,convList,EPS,comTempo}=D;
+  const {vM,vC,total,usados,convList,EPS,comTempo,topDano}=D;
+  const dn=topDano&&topDano[0];
   const venc=convList.filter(c=>c.best).sort((a,b)=>secs(a.best)-secs(b.best));
   const top=venc[0], ult=EPS[EPS.length-1], myFast=comTempo.find(p=>p.v==="M");
   const pM=Math.round(vM*100/Math.max(1,total));
   const s=[];
   s.push({k:"PLACAR GERAL",html:`<div class="b-vs"><img class="b-av" src="${DUO}" alt=""><b class="b-n m">${vM}</b><div class="b-bar"><i style="width:${pM}%"></i><em><span>MYLENNZY</span><span>CONVIDADOS</span></em></div><b class="b-n c">${vC}</b><span class="b-av mask">😈</span></div>`});
   if(top) s.push({k:"RECORDE · CONVIDADOS",sp:primeiroCampeao(top),html:`<div class="b-rec">${chIco(primeiroCampeao(top),"b-ci")}<div><b>${esc(top.nome)}</b><span>${esc(primeiroCampeao(top))} · EP ${top.bestEp}</span></div><strong>${fmt(top.best)}</strong></div>`});
+  // top dano: o convidado que mais deu dano numa partida
+  if(dn) s.push({k:"TOP DANO · CONVIDADOS",sp:primeiroCampeao(dn),html:`<div class="b-rec">${chIco(primeiroCampeao(dn),"b-ci")}<div><b>${esc(dn.nome)}</b><span>${esc(primeiroCampeao(dn))} · EP ${dn.danoEp}</span></div><strong class="dn">${fmtDano(dn.dano)}</strong></div>`});
   if(myFast) s.push({k:"RECORDE · MYLENNZY",sp:epChamps(myFast.e||{convidados:[]})[0],html:`<div class="b-rec"><span class="ci b-ci"><img src="${DUO}" alt=""></span><div><b>Mylennzy</b><span>EP ${myFast.ep}</span></div><strong class="m">${fmt(myFast.t)}</strong></div>`});
   s.push({k:"CAMPEÕES NO HACK",html:`<div class="b-ch"><b>${usados.length}<small>/${CHAMPS.length}</small></b><div class="b-icos">${usados.slice(0,5).map(n=>chIco(n,"b-ci")).join("")}</div></div>`});
   if(ult) s.push({k:`ÚLTIMO EP · ${ult.ep}`,sp:epChamps(ult)[0],html:`<div class="b-ep"><b>${esc(ult.titulo)}</b><div>${ult.partidas.map(p=>`<span class="${p.v}">${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div></div>`});
