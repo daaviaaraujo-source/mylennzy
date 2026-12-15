@@ -638,6 +638,58 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-ind-l span{color:#c9d2dc;font-size:.9rem;overflow-wrap:anywhere}
 .pa-ind-l a{color:var(--mz)}
 .pa-ind-l small{color:var(--mut2);font-size:.75rem}
+
+/* ===== refino visual: menos cor, menos caixa, menos brilho ===== */
+/* 1) cores: ciano = Mylennzy, vermelho = convidados, dourado só no 1º lugar; o resto em branco/cinza */
+.kp .t b,.kp .dn b{color:var(--ink,#EDEFF3)}
+.rk-dn .rk-t{color:var(--ink,#EDEFF3)!important}
+.rk-dn li.dn1 .rk-t{color:var(--gd)!important}
+.pa-dn-l,.pa-dn-v{color:var(--mut2)!important}
+/* menos brilho: fica só o do placar grande */
+.hx h1 span{text-shadow:none}
+.hbtn:hover{box-shadow:none}
+.pd1{box-shadow:0 18px 40px -30px rgba(255,211,106,.35)}
+.cgi.on .ci,.ep-h i.M,.ep-h i.C,.ep-v,.aba i{box-shadow:none!important}
+.pa-seg button[aria-pressed="true"]{box-shadow:none!important}
+/* 2) listas: linhas com divisor fino em vez de cartões dentro de cartões */
+.rk{gap:0;margin-top:0}
+.rk li{background:transparent!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding:11px 8px!important;height:auto!important}
+.rk li:last-child{border-bottom:0!important}
+.rk li:hover{background:rgba(255,255,255,.025)!important}
+.rk .rk-n{white-space:normal}
+.rk-s{color:var(--mut2);font-size:.82rem}
+.col{border-radius:16px;padding:6px 8px}
+.col-h{padding:10px 8px;margin-bottom:0}
+.dn-col{padding:4px 8px}
+.rk-dn li.dn1{background:transparent!important}
+.rk-dn li img{width:32px;height:32px;border-radius:8px}
+.ver-todos{display:block;width:100%;margin-top:6px;padding:10px;border:0;border-top:1px solid var(--ln);background:transparent;color:var(--mz);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;border-radius:0 0 12px 12px}
+.ver-todos:hover{background:rgba(127,227,233,.06)}
+.eps2+.ver-todos{border:1px solid var(--ln);border-radius:12px;margin-top:12px}
+/* 3) números numa faixa só, sem caixas, separados por traços finos */
+.kp{grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,minmax(0,1.35fr));gap:0;background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.kp>div,.kp>div.t{grid-column:auto;background:transparent;border:0;border-left:1px solid var(--ln);border-radius:0;padding:14px 10px;transform:none!important}
+.kp>div:first-child{border-left:0}
+.kp>div:hover{background:rgba(255,255,255,.02)}
+.kp b{font-size:1.45rem}
+.kp .t b{font-size:1.1rem}
+.kp span{font-size:.74rem}
+@media (max-width:860px){
+  .kp{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .kp>div{grid-column:span 3}
+  .kp>div.t{grid-column:span 4;border-top:1px solid var(--ln)}
+  .kp>div.t:nth-child(5){border-left:0}
+}
+/* protocolos mais discretos */
+.pt{background:transparent;margin-top:10px}
+.pt-l{background:transparent;color:var(--mut2);font-size:.72rem;padding:0 14px}
+.pt-l em{background:rgba(255,255,255,.1);color:var(--ink,#EDEFF3)}
+.pt-i{font-size:.92rem;font-weight:500;color:#c3cbd5;padding:10px 14px 10px 0}
+.pt-i::after{opacity:.45}
+/* 4) barra de abas presa no topo: fundo sólido, sem conteúdo vazando por trás */
+.abas{background:#0d0f13;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.9);margin-top:28px}
+/* chega mais rápido nas abas */
+.vs{margin-bottom:10px}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -691,7 +743,7 @@ function normEp(e){
 }
 const epChamps = e => [...new Set(e.convidados.flatMap(g=>g.campeoes).map(n=>canon(n)))];
 const epConvTxt = e => e.convidados.map(g=>g.nome).join(", ");
-const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, protos:[], ind:{nick:"",insta:"",camp:"",live:"",enviando:false,ok:false}, indicacoes:null, vot:[], votos:{}, votando:false };
+const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, rkTodos:{perd:false,venc:false}, epTodos:false, protos:[], ind:{nick:"",insta:"",camp:"",live:"",enviando:false,ok:false}, indicacoes:null, vot:[], votos:{}, votando:false };
 // protocolos usados nos vídeos: ficam num documento separado pra não mexer na gravação dos episódios
 const DOC_PROTOS = "torneio/protocolos";
 // votação: as opções (aprovadas no painel) e a contagem ficam em torneio/, que o público pode ler
@@ -842,6 +894,8 @@ function viewPublic(D){
   else h += abaIndicacao();
   return h;
 }
+// "ver todos" no lugar das listas com rolagem própria
+const verTodos=(k,n)=> n>10 ? `<button type="button" class="ver-todos" data-act="rktodos" data-k="${k}">${S.rkTodos[k]?"Mostrar menos":`Ver todos (${n})`}</button>` : "";
 function abaRanking(D){
   const {convList,topDano}=D; let h="";
   const vencedores = convList.filter(c=>c.best).sort((a,b)=>secs(a.best)-secs(b.best)||b.v-a.v||a.nome.localeCompare(b.nome));
@@ -850,15 +904,15 @@ function abaRanking(D){
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
   h += `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span>${c.dano?`<span><b>${fmtDano(c.dano)}</b>dano</span>`:""}</div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
   const resto = vencedores.slice(3);
-  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v}V · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
+  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v} ${c.v===1?"vitória":"vitórias"} · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
   const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
   h += `<div class="duas">
-    <div class="col perd"><div class="col-h"><b>Ainda não venceram</b><span>${semVit.length}</span></div><ol class="rk sc">${semVit.map(linhaP).join("")||`<li class="vz">Todo mundo já venceu pelo menos uma.</li>`}</ol></div>
-    <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk sc">${resto.map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol></div>
+    <div class="col perd"><div class="col-h"><b>Ainda não venceram</b><span>${semVit.length}</span></div><ol class="rk">${(S.rkTodos.perd?semVit:semVit.slice(0,10)).map(linhaP).join("")||`<li class="vz">Todo mundo já venceu pelo menos uma.</li>`}</ol>${verTodos("perd",semVit.length)}</div>
+    <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk">${(S.rkTodos.venc?resto:resto.slice(0,10)).map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol>${verTodos("venc",resto.length)}</div>
   </div>`;
   // top dano: maior dano de cada convidado numa partida
   h += `<h2 class="sx sx-aba">Top dano dos convidados <small class="sx-c">${topDano.length?`maior dano numa partida`:""}</small></h2>`;
-  h += topDano.length ? `<ol class="rk rk-dn">${topDano.slice(0,10).map((c,i)=>`<li${i===0?' class="dn1"':""}><span class="rk-p">${String(i+1).padStart(2,"0")}</span><img src="${chImg(primeiroCampeao(c))}" alt="" loading="lazy" width="36" height="36" onerror="this.style.visibility='hidden'"><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.danoEp}</small></span><span class="rk-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span></li>`).join("")}</ol>`
+  h += topDano.length ? `<div class="col dn-col"><ol class="rk rk-dn">${topDano.slice(0,10).map((c,i)=>`<li${i===0?' class="dn1"':""}><span class="rk-p">${String(i+1).padStart(2,"0")}</span><img src="${chImg(primeiroCampeao(c))}" alt="" loading="lazy" width="36" height="36" onerror="this.style.visibility='hidden'"><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.danoEp}</small></span><span class="rk-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span></li>`).join("")}</ol></div>`
     : `<p class="pa-dica dn-vz">O dano ainda não foi cadastrado nos episódios.</p>`;
 
   return h;
@@ -883,7 +937,7 @@ function abaEpisodios(D){
   const ult=EPS.slice().reverse();
   // a arte do campeão só baixa quando o cartão chega perto da tela (ligarSplashes)
   const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
-  h += `<h2 class="sx sx-aba">Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2 sc">${ult.map(card).join("")}</div>`;
+  h += `<h2 class="sx sx-aba">Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2">${(S.epTodos?ult:ult.slice(0,12)).map(card).join("")}</div>${ult.length>12?`<button type="button" class="ver-todos" data-act="eptodos">${S.epTodos?"Mostrar menos":`Ver todos os episódios (${ult.length})`}</button>`:""}`;
   return h;
 }
 // indicação: votação à esquerda, formulário à direita (no celular, um embaixo do outro)
@@ -1325,6 +1379,8 @@ document.addEventListener("click", async e => {
       const t=document.createElement("textarea"); t.value=url; t.setAttribute("readonly",""); t.style.cssText="position:fixed;opacity:0;left:-9999px"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); }
     b.textContent=ok?"Copiado!":"Não deu pra copiar"; setTimeout(()=>{ b.textContent="Copiar"; },2000); return; }
   if(act==="versenha"){ const i=document.getElementById("fSenha"); const ver=i.type==="password"; i.type=ver?"text":"password"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha"); b.innerHTML=ver?OLHO_X:OLHO; i.focus(); return; }
+  if(act==="rktodos"){ const k=b.dataset.k; S.rkTodos[k]=!S.rkTodos[k]; render(); return; }
+  if(act==="eptodos"){ S.epTodos=!S.epTodos; render(); return; }
   if(act==="aba"){ e.preventDefault(); const k=b.dataset.k; if(abaAtual()!==k){ history.replaceState(null,"","#"+k); render(); } const n=document.querySelector(".abas"); if(n && n.getBoundingClientRect().top<0) n.scrollIntoView({block:"start"}); return; }
   if(act==="votar"){ votar(b.dataset.id); return; }
   if(act==="votoggle"){ const id=b.dataset.id; if(!S.fs) return; const na=S.vot.some(o=>o.id===id);
