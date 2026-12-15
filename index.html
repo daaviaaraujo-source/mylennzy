@@ -561,6 +561,25 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .rk-dn .rk-t{font-family:var(--display);font-weight:700;font-size:1.15rem;color:#ff8a6b}
 .rk-dn li.dn1{border-color:rgba(255,138,107,.55);background:linear-gradient(90deg,rgba(255,138,107,.12),var(--pn))}
 .dn-vz{margin:0}
+/* dois pódios lado a lado: tempo (esquerda) e dano (direita) */
+.podios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:end}
+.podio{min-width:0}
+.podio-h{margin:0 0 10px;font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#EDEFF3);text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.podio-h small{font-family:var(--body,inherit);font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut2)}
+.podios .pd{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.podios .pd .pd1{order:0}
+.podios .pd-c{padding:14px 8px 12px;gap:2px;min-width:0}
+.podios .pd1{padding-top:22px}
+.podios .pd-t{font-size:1.3rem;white-space:nowrap}
+.podios .pd1 .pd-t{font-size:1.6rem}
+.podios .pd-n{font-size:.9rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podios .pd-ch{font-size:.72rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podios .pd-s{gap:8px;font-size:.66rem;margin-top:4px}
+.podios .pd-s b{font-size:.8rem}
+.podios .pd-pos{width:24px;height:24px;font-size:.72rem}
+.podios .pd-ep{top:8px;right:9px;font-size:.62rem}
+@media (max-width:860px){.podios{grid-template-columns:1fr;gap:22px}}
+@media (max-width:560px){.podios .pd-c{padding:12px 6px 10px}.podios .pd-t{font-size:1rem}.podios .pd1 .pd-t{font-size:1.2rem}.podios .pd-s{gap:5px}.podios .pd-n{font-size:.82rem}}
 /* abas da página inicial */
 .abas{display:flex;gap:6px;margin:40px 0 4px;padding:5px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
 .abas::-webkit-scrollbar{display:none}
@@ -902,7 +921,12 @@ function abaRanking(D){
   const semVit = convList.filter(c=>!c.best).sort((a,b)=>b.ap-a.ap||b.v-a.v||a.nome.localeCompare(b.nome));
   const ord=[1,0,2];
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
-  h += `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span>${c.dano?`<span><b>${fmtDano(c.dano)}</b>dano</span>`:""}</div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
+  // dois pódios: mais rápidos (esquerda) e mais dano (direita)
+  const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
+  const podDano = `<div class="pd">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
+  h += topDano.length
+    ? `<div class="podios"><section class="podio"><h3 class="podio-h">Mais rápidos <small>menor tempo de vitória</small></h3>${podTempo}</section><section class="podio"><h3 class="podio-h">Mais dano <small>maior dano numa partida</small></h3>${podDano}</section></div>`
+    : podTempo;
   const resto = vencedores.slice(3);
   const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v} ${c.v===1?"vitória":"vitórias"} · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
   const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
@@ -910,10 +934,6 @@ function abaRanking(D){
     <div class="col perd"><div class="col-h"><b>Ainda não venceram</b><span>${semVit.length}</span></div><ol class="rk">${(S.rkTodos.perd?semVit:semVit.slice(0,10)).map(linhaP).join("")||`<li class="vz">Todo mundo já venceu pelo menos uma.</li>`}</ol>${verTodos("perd",semVit.length)}</div>
     <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk">${(S.rkTodos.venc?resto:resto.slice(0,10)).map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol>${verTodos("venc",resto.length)}</div>
   </div>`;
-  // top dano: maior dano de cada convidado numa partida
-  h += `<h2 class="sx sx-aba">Top dano dos convidados <small class="sx-c">${topDano.length?`maior dano numa partida`:""}</small></h2>`;
-  h += topDano.length ? `<div class="col dn-col"><ol class="rk rk-dn">${topDano.slice(0,10).map((c,i)=>`<li${i===0?' class="dn1"':""}><span class="rk-p">${String(i+1).padStart(2,"0")}</span><img src="${chImg(primeiroCampeao(c))}" alt="" loading="lazy" width="36" height="36" onerror="this.style.visibility='hidden'"><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.danoEp}</small></span><span class="rk-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span></li>`).join("")}</ol></div>`
-    : `<p class="pa-dica dn-vz">O dano ainda não foi cadastrado nos episódios.</p>`;
 
   return h;
 }
