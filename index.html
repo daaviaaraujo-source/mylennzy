@@ -581,6 +581,36 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .podios .pd-ep{top:8px;right:9px;font-size:.62rem}
 @media (max-width:860px){.podios{grid-template-columns:1fr;gap:22px}}
 @media (max-width:560px){.podios .pd-c{padding:12px 6px 10px}.podios .pd-t{font-size:1rem}.podios .pd1 .pd-t{font-size:1.2rem}.podios .pd-s{gap:5px}.podios .pd-n{font-size:.82rem}}
+/* painel: dano por convidado */
+.pa-dn{flex-wrap:wrap;row-gap:6px}
+.pa-dg{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 210px}
+.pa-dg>span{font-size:.75rem;color:var(--mut2);max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-dg input{flex:1;min-width:0;max-width:150px}
+/* painel: lista de episódios em linhas + filtros do que falta */
+.pa-bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pa-bar .pa-busca{flex:1;margin:0!important}
+.pa-bar .hbtn{flex:none;white-space:nowrap}
+@media (max-width:560px){.pa-bar{flex-wrap:wrap}.pa-bar .hbtn{width:100%}}
+.pa-fil{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pa-fil button{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:transparent;color:var(--mut2);font:inherit;font-size:.85rem;font-weight:600;border-radius:999px;padding:6px 12px;cursor:pointer}
+.pa-fil button small{font-size:.72rem;background:rgba(255,255,255,.08);border-radius:999px;padding:0 7px;color:inherit}
+.pa-fil button[aria-pressed="true"]{color:#05070A;background:var(--mz);border-color:var(--mz)}
+.pa-fil button[aria-pressed="true"] small{background:rgba(5,7,10,.15)}
+.pa-eps{display:block!important;max-height:none!important;overflow:visible!important;padding:0!important;background:var(--pn);border:1px solid var(--ln);border-radius:16px}
+.pa-ep{display:flex!important;align-items:center;gap:12px;width:100%;background:transparent!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding:10px 14px!important;transform:none!important;box-shadow:none!important}
+.pa-ep:last-child{border-bottom:0!important}
+.pa-ep:hover{background:rgba(255,255,255,.03)!important}
+.pa-ep.on{background:rgba(127,227,233,.06)!important}
+.pa-ep-n{flex:none;width:34px;font-family:var(--display);font-weight:700;color:var(--mut2);font-size:.95rem}
+.pa-ep-m{flex:1;min-width:0;display:grid;gap:2px}
+.pa-ep-m b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;-webkit-line-clamp:unset!important}
+.pa-ep-m small{font-size:.75rem;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-ep-m i{font-style:normal;font-weight:800}
+.pa-ep-m i.M{color:var(--mz)} .pa-ep-m i.C{color:var(--cv)}
+.pa-ep-f{flex:none;display:flex;gap:4px}
+.pa-ep-f em{font-style:normal;font-size:.68rem;font-weight:700;color:#ffb38a;border:1px solid rgba(255,179,138,.35);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pa-vazio{margin:0;padding:22px;text-align:center;color:var(--mut2)}
+@media (max-width:560px){.pa-ep{flex-wrap:wrap;row-gap:4px}.pa-ep-m{flex-basis:calc(100% - 46px)}.pa-ep-f{padding-left:46px}}
 /* abas da página inicial */
 .abas{display:flex;gap:6px;margin:40px 0 4px;padding:5px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
 .abas::-webkit-scrollbar{display:none}
@@ -763,7 +793,7 @@ function normEp(e){
 }
 const epChamps = e => [...new Set(e.convidados.flatMap(g=>g.campeoes).map(n=>canon(n)))];
 const epConvTxt = e => e.convidados.map(g=>g.nome).join(", ");
-const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, rkTodos:{perd:false,venc:false}, epTodos:false, protos:[], ind:{nick:"",insta:"",camp:"",live:"",enviando:false,ok:false}, indicacoes:null, vot:[], votos:{}, votando:false };
+const S = { eps: DATA.eps.map(normEp), fromDb:false, dbExists:null, user:undefined, isAdmin:false, fs:null, verConv:false, admin:false, edit:null, form:null, rkTodos:{perd:false,venc:false}, adF:"todos", epTodos:false, protos:[], ind:{nick:"",insta:"",camp:"",live:"",enviando:false,ok:false}, indicacoes:null, vot:[], votos:{}, votando:false };
 // protocolos usados nos vídeos: ficam num documento separado pra não mexer na gravação dos episódios
 const DOC_PROTOS = "torneio/protocolos";
 // votação: as opções (aprovadas no painel) e a contagem ficam em torneio/, que o público pode ler
@@ -797,16 +827,22 @@ function compute(){
     e.partidas.forEach(p=>{ if(p.v==="C" && p.t && (o.best===null || secs(p.t)<secs(o.best))){ o.best=p.t; o.bestEp=e.ep; } });
   }));
   // dano: cada partida pode ter o dano do convidado (d) e, em dupla/trio, de quem foi (dq)
-  EPS.forEach(e => e.partidas.forEach(p => {
-    const d=+p.d; if(!(d>0)) return;
-    const quem = (p.dq && e.convidados.some(g=>g.nome===p.dq)) ? p.dq : (e.convidados[0]&&e.convidados[0].nome);
+  EPS.forEach(e => e.partidas.forEach(p => danosDaPartida(e,p).forEach(([quem,d]) => {
     const o=conv[quem]; if(o && d>o.dano){ o.dano=d; o.danoEp=e.ep; }
-  }));
+  })));
   const convList = Object.values(conv);
   const topDano = convList.filter(c=>c.dano>0).sort((a,b)=>b.dano-a.dano||a.nome.localeCompare(b.nome));
   return {EPS,partidas,vM,vC,total,comTempo,usos,usados,faltam,semCampeao,convList,topDano};
 }
 // dano: aceita "1.000.000.00", "10.000,00", "45.678" ou "45678" e mostra resumido ("45,7 mil", "1 milhão")
+// dano de cada convidado numa partida: [[nome, dano], ...]
+// formato novo: p.dd = {nome: dano}; formato antigo: p.d (+ p.dq em dupla/trio)
+function danosDaPartida(e,p){
+  if(p.dd && typeof p.dd==="object") return Object.entries(p.dd).filter(([n,d])=>+d>0 && e.convidados.some(g=>g.nome===n)).map(([n,d])=>[n,+d]);
+  const d=+p.d; if(!(d>0)) return [];
+  const quem=(p.dq && e.convidados.some(g=>g.nome===p.dq)) ? p.dq : (e.convidados[0]&&e.convidados[0].nome);
+  return quem ? [[quem,d]] : [];
+}
 function prevDano(v){ const d=parseDano(v); return d==null ? "" : (isNaN(d)||d>99999999) ? "número inválido" : `= ${fmtDano(d)}`; }
 function parseDano(v){
   let t=String(v??"").trim(); if(!t) return null;
@@ -1187,18 +1223,26 @@ function animarNumeros(){
 }
 
 /* ---------- painel do admin ---------- */
-function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:"",d:"",dq:""}]}; }
-function toForm(e){ return {ep:e.ep,titulo:e.titulo,video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":");return {v:p.v,m:m||"",s:s||"",d:p.d!=null?String(p.d):"",dq:p.dq||""};})}; }
+function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:"",dd:[""]}]}; }
+function toForm(e){ return {ep:e.ep,titulo:e.titulo,video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":"); const ds=Object.fromEntries(danosDaPartida(e,p)); return {v:p.v,m:m||"",s:s||"",dd:e.convidados.map(g=>ds[g.nome]!=null?String(ds[g.nome]):"")};})}; }
 // ícone do campeão ao lado do convidado (atualiza enquanto digita)
 function icoForm(txt){ const n=String(txt||"").split(",")[0].trim(); if(!n) return `<span class="ci pa-ci"><b>?</b></span>`; return chIco(CHAMP_BY_KEY[champKey(n)]||n,"pa-ci"); }
 function listaAdmin(D){
   const nb=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
   const q=nb(S.adQ);
-  const eps=D.EPS.slice().reverse().filter(e=>!q||(String(e.ep)===q)||nb(`${e.titulo} ${epConvTxt(e)} ${e.convidados.flatMap(g=>g.campeoes).join(" ")}`).includes(q));
-  if(!eps.length) return `<p class="mut" style="grid-column:1/-1;text-align:center">Nenhum episódio encontrado.</p>`;
-  return eps.map(e=>{ const nv=videosDe(e).length;
-    return `<button class="pa-ep${S.edit===e.ep?" on":""}" data-act="edit" data-ep="${e.ep}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><small>${esc(e.convidados.map(g=>g.nome+(g.campeoes.length?` (${g.campeoes.join(", ")})`:"")).join(", "))}</small><div class="ep-r">${e.partidas.map(p=>`<span class="${p.v}">${who(p.v)} · ${fmt(p.t)}</span>`).join("")}${nv?`<span class="pa-vd">▶ ${nv>1?"2 vídeos":"vídeo"}</span>`:""}</div></button>`; }).join("");
+  const fil=FILTROS_ADM.find(x=>x[0]===S.adF)||FILTROS_ADM[0];
+  const eps=D.EPS.slice().reverse().filter(fil[2]).filter(e=>!q||(String(e.ep)===q)||nb(`${e.titulo} ${epConvTxt(e)} ${e.convidados.flatMap(g=>g.campeoes).join(" ")}`).includes(q));
+  if(!eps.length) return `<p class="pa-vazio">${S.adF!=="todos"&&!q?"Nada faltando aqui. 👌":"Nenhum episódio encontrado."}</p>`;
+  return eps.map(e=>{ const fal=faltas(e);
+    return `<button class="pa-ep${S.edit===e.ep?" on":""}" data-act="edit" data-ep="${e.ep}"><span class="pa-ep-n">${e.ep}</span><span class="pa-ep-m"><b>${esc(e.titulo)}</b><small>${esc(epConvTxt(e))} · ${e.partidas.map(p=>`<i class="${p.v}">${p.v==="M"?"M":"C"}</i> ${fmt(p.t)}`).join(" · ")}</small></span><span class="pa-ep-f">${fal.map(x=>`<em>${x}</em>`).join("")}</span></button>`; }).join("");
 }
+// o que falta em cada episódio (pra achar rápido o que precisa arrumar)
+function faltas(e){ const f=[];
+  if(e.partidas.some(p=>!p.t)) f.push("sem tempo");
+  if(e.partidas.some(p=>!danosDaPartida(e,p).length)) f.push("sem dano");
+  if(!videosDe(e).length) f.push("sem vídeo");
+  return f; }
+const FILTROS_ADM=[["todos","Todos",()=>true],["tempo","Sem tempo",e=>e.partidas.some(p=>!p.t)],["dano","Sem dano",e=>e.partidas.some(p=>!danosDaPartida(e,p).length)],["video","Sem vídeo",e=>!videosDe(e).length]];
 function formHTML(f,ed){
   return `<section class="pa-card form" role="dialog" aria-modal="true" aria-label="${ed?`Editar EP ${esc(f.ep)}`:"Adicionar episódio"}">
     <div class="pa-top"><div><span class="pa-k">${ed?"EDITANDO":"NOVO EPISÓDIO"}</span><b class="pa-t">${ed?`EP ${esc(f.ep)}`:"Adicionar episódio"}</b></div><button class="pa-x" data-act="cancel" aria-label="Fechar">✕</button></div>
@@ -1222,10 +1266,10 @@ function formHTML(f,ed){
       ${f.partidas.length>1?`<span class="pa-pn">P${i+1}</span>`:""}
       <div class="pa-seg"><button data-act="pv" data-i="${i}" data-v="M" aria-pressed="${p.v==="M"}">Mylennzy venceu</button><button data-act="pv" data-i="${i}" data-v="C" aria-pressed="${p.v==="C"}">Convidado venceu</button></div>
       <div class="pa-tm"><input type="number" min="0" max="99" inputmode="numeric" data-pm="${i}" value="${esc(p.m)}" placeholder="min" aria-label="Minutos"><b>:</b><input type="number" min="0" max="59" inputmode="numeric" data-ps="${i}" value="${esc(p.s)}" placeholder="seg" aria-label="Segundos"></div>
-      <div class="pa-dn"><span class="pa-dn-l">dano</span><input type="text" inputmode="decimal" autocomplete="off" data-pd="${i}" value="${esc(p.d??"")}" placeholder="ex.: 45.678" aria-label="Dano do convidado na partida ${i+1}"><output class="pa-dn-v" data-pdv="${i}">${prevDano(p.d)}</output>${f.conv.filter(g=>g.nome.trim()).length>1?`<select data-pq="${i}" aria-label="De qual convidado é o dano">${f.conv.filter(g=>g.nome.trim()).map(g=>`<option value="${esc(g.nome.trim())}"${(p.dq||"")===g.nome.trim()?" selected":""}>${esc(g.nome.trim())}</option>`).join("")}</select>`:""}</div>
+      <div class="pa-dn"><span class="pa-dn-l">dano</span>${f.conv.map((g,k)=>{ const nome=(g.nome||"").trim()||(f.conv.length>1?`Convidado ${k+1}`:"Convidado"), v=(p.dd||[])[k]??""; return `<label class="pa-dg">${f.conv.length>1?`<span>${esc(nome)}</span>`:""}<input type="text" inputmode="decimal" autocomplete="off" data-pd="${i}" data-pk="${k}" value="${esc(v)}" placeholder="ex.: 45.678" aria-label="Dano de ${esc(nome)} na partida ${i+1}"><output class="pa-dn-v" data-pdv="${i}-${k}">${prevDano(v)}</output></label>`; }).join("")}</div>
       ${f.partidas.length>1?`<button class="pa-x" data-act="prem" data-i="${i}" aria-label="Remover partida">✕</button>`:""}
     </div>`).join("")}</div>
-    <p class="pa-dica">O dano é opcional: é o dano total do convidado na partida (o número do fim de jogo). Sem o tempo, a partida conta no placar mas fica fora do ranking. Em dupla ou trio, coloque cada convidado com o campeão dele. Pra encaixar um episódio no meio, use o número dele: os seguintes sobem uma posição sozinhos.</p>
+    <p class="pa-dica">Dano é opcional: o número do fim de jogo de cada convidado. Sem o tempo, a partida conta no placar mas fica fora do ranking. Pra encaixar um episódio no meio, use o número dele: os seguintes sobem sozinhos.</p>
     <p class="pa-erro" id="pa-erro" role="alert" hidden></p>
     <div class="pa-acts"><button class="hbtn pa-pri" data-act="save">${ed?"Salvar alterações":"Adicionar episódio"}</button><button class="hbtn l" data-act="cancel">Cancelar</button>${ed?`<button class="hbtn pa-del" data-act="del">Excluir EP ${esc(f.ep)}</button>`:""}</div>
   </section>`;
@@ -1249,9 +1293,8 @@ function viewAdmin(D){
   const cont={episodios:D.EPS.length, protocolos:S.protos.length, indicacoes:nInd};
   h+=`<nav class="abas abas-adm" aria-label="Seções do painel">${ABAS_ADM.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}<small>${cont[k]}</small></a>`).join("")}</nav>`;
   if(aba==="episodios"){
-    h+=`<div class="pa-novo"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
-  <p class="pa-sub">Toque num episódio pra editar ou excluir.</p>
-  <input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio">
+    h+=`<div class="pa-bar"><input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
+  <div class="pa-fil" role="group" aria-label="Filtrar episódios">${FILTROS_ADM.map(([k,l,fn])=>`<button type="button" data-act="adf" data-k="${k}" aria-pressed="${(S.adF||"todos")===k}">${l}<small>${D.EPS.filter(fn).length}</small></button>`).join("")}</div>
   <div class="pa-eps">${listaAdmin(D)}</div>`;
   } else if(aba==="protocolos"){
     h+=adminProtocolos();
@@ -1269,7 +1312,7 @@ function readForm(){
   if(!document.getElementById("fEp")) return;
   f.ep=v("fEp"); f.titulo=v("fTit"); f.video=v("fVid"); f.video2=v("fVid2");
   f.conv.forEach((g,i)=>{ const n=document.querySelector(`[data-cn="${i}"]`), c=document.querySelector(`[data-cc="${i}"]`); if(n) g.nome=n.value; if(c) g.ch=c.value; });
-  f.partidas.forEach((p,i)=>{ const m=document.querySelector(`[data-pm="${i}"]`), s=document.querySelector(`[data-ps="${i}"]`), d=document.querySelector(`[data-pd="${i}"]`), q=document.querySelector(`[data-pq="${i}"]`); if(m) p.m=m.value; if(s) p.s=s.value; if(d) p.d=d.value; if(q) p.dq=q.value; });
+  f.partidas.forEach((p,i)=>{ const m=document.querySelector(`[data-pm="${i}"]`), s=document.querySelector(`[data-ps="${i}"]`), inp=[...document.querySelectorAll(`[data-pd="${i}"]`)]; if(m) p.m=m.value; if(s) p.s=s.value; if(inp.length){ p.dd=f.conv.map((_,k)=>{ const x=inp.find(el=>+el.dataset.pk===k); return x?x.value:((p.dd||[])[k]??""); }); } });
 }
 function validate(){
   const f=S.form; const ep=parseInt(f.ep,10);
@@ -1288,9 +1331,14 @@ function validate(){
     if(m!==null && (isNaN(m)||m<0||m>99)) throw new Error(`Partida ${i+1}: minutos inválidos.`);
     const ss = s===null?0:s; if(m!==null && (isNaN(ss)||ss<0||ss>59)) throw new Error(`Partida ${i+1}: os segundos vão de 0 a 59.`);
     const out={v:p.v==="C"?"C":"M", t: m===null?null:`${m}:${String(ss).padStart(2,"0")}`};
-    const d=parseDano(p.d);
-    if(d!==null){ if(isNaN(d)||d<0||d>99999999) throw new Error(`Partida ${i+1}: o dano não é um número válido.`); if(d>0){ out.d=d;
-      if(convidados.length>1){ const q=String(p.dq||"").trim(); const ok=convidados.find(g=>g.nome===q)||convidados[0]; out.dq=ok.nome; } } }
+    // dano de cada convidado (o campo k é do convidado k do formulário)
+    const dd={};
+    f.conv.forEach((g,k)=>{ const nome=(g.nome||"").trim(); const d=parseDano((p.dd||[])[k]); if(d===null) return;
+      if(isNaN(d)||d<0||d>99999999) throw new Error(`Partida ${i+1}: o dano de ${nome||"um convidado"} não é um número válido.`);
+      if(d>0 && nome && convidados.some(c=>c.nome===nome)) dd[nome]=d; });
+    const nd=Object.keys(dd).length;
+    if(nd && convidados.length===1) out.d=dd[convidados[0].nome];
+    else if(nd) out.dd=dd;
     return out;
   });
   const vids=[f.video,f.video2].map(x=>String(x||"").trim()).filter(Boolean);
@@ -1380,7 +1428,7 @@ document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=docume
 document.addEventListener("keydown", e => { if(e.key==="Escape" && S.modal){ S.edit=null; S.form=null; S.modal=false; render(); } });
 document.addEventListener("input", e => {
   if(e.target.id==="chq"){ S.chQ=e.target.value; atualizarGrade(); return; }
-  if(e.target.dataset && e.target.dataset.pd!==undefined){ const o=document.querySelector(`[data-pdv="${e.target.dataset.pd}"]`); if(o) o.textContent=prevDano(e.target.value); return; }
+  if(e.target.dataset && e.target.dataset.pd!==undefined){ const o=document.querySelector(`[data-pdv="${e.target.dataset.pd}-${e.target.dataset.pk}"]`); if(o) o.textContent=prevDano(e.target.value); return; }
   if(e.target.id==="iNick"){ S.ind.nick=e.target.value; return; }
   if(e.target.id==="iInsta"){ S.ind.insta=e.target.value; return; }
   if(e.target.id==="iCamp"){ S.ind.camp=e.target.value; return; }
@@ -1403,6 +1451,7 @@ document.addEventListener("click", async e => {
       const t=document.createElement("textarea"); t.value=url; t.setAttribute("readonly",""); t.style.cssText="position:fixed;opacity:0;left:-9999px"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); }
     b.textContent=ok?"Copiado!":"Não deu pra copiar"; setTimeout(()=>{ b.textContent="Copiar"; },2000); return; }
   if(act==="versenha"){ const i=document.getElementById("fSenha"); const ver=i.type==="password"; i.type=ver?"text":"password"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha"); b.innerHTML=ver?OLHO_X:OLHO; i.focus(); return; }
+  if(act==="adf"){ S.adF=b.dataset.k; render(); return; }
   if(act==="rktodos"){ const k=b.dataset.k; S.rkTodos[k]=!S.rkTodos[k]; render(); return; }
   if(act==="eptodos"){ S.epTodos=!S.epTodos; render(); return; }
   if(act==="aba"){ e.preventDefault(); const k=b.dataset.k; if(abaAtual()!==k){ history.replaceState(null,"","#"+k); render(); } const n=document.querySelector(".abas"); if(n && n.getBoundingClientRect().top<0) n.scrollIntoView({block:"start"}); return; }
@@ -1425,9 +1474,9 @@ document.addEventListener("click", async e => {
   if(act==="novo"){ S.edit=null; S.form=blankForm(compute()); S.modal=true; render(); const i=document.getElementById("fTit"); if(i) i.focus(); return; }
   if(act==="seed"){ if(await saveEps(DATA.eps.map(normEp),"Episódios carregados!")) render(); return; }
   if(act==="pv"){ readForm(); S.form.partidas[+b.dataset.i].v=b.dataset.v; render(); return; }
-  if(act==="cadd"){ readForm(); S.form.conv.push({nome:"",ch:""}); render(); return; }
-  if(act==="crem"){ readForm(); S.form.conv.splice(+b.dataset.i,1); render(); return; }
-  if(act==="padd"){ readForm(); S.form.partidas.push({v:"M",m:"",s:"",d:"",dq:""}); render(); return; }
+  if(act==="cadd"){ readForm(); S.form.conv.push({nome:"",ch:""}); S.form.partidas.forEach(p=>(p.dd=p.dd||[]).push("")); render(); return; }
+  if(act==="crem"){ readForm(); const k=+b.dataset.i; S.form.conv.splice(k,1); S.form.partidas.forEach(p=>(p.dd||[]).splice(k,1)); render(); return; }
+  if(act==="padd"){ readForm(); S.form.partidas.push({v:"M",m:"",s:"",dd:S.form.conv.map(()=>"")}); render(); return; }
   if(act==="prem"){ readForm(); S.form.partidas.splice(+b.dataset.i,1); render(); return; }
   if(act==="edit"){ const ep=+b.dataset.ep; const x=S.eps.find(e=>e.ep===ep); if(!x) return; S.edit=ep; S.form=toForm(x); S.modal=true; render(); return; }
   if(act==="cancel"){ S.edit=null; S.form=null; S.modal=false; render(); return; }
