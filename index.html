@@ -748,7 +748,7 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .rt-cta b{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
 .rt-cta .rt-cta-d{color:var(--muted);font-size:.9rem;flex:1;min-width:0}
 .rt-cta .rt-cta-k{flex:0 0 auto;font-family:var(--display);font-size:.7rem;letter-spacing:.14em;color:#000;background:var(--gold);padding:3px 8px;border-radius:99px}
-.rt-cta i{font-style:normal;color:var(--gold);font-size:1.3rem}
+.rt-cta i{font-style:normal;color:var(--gold);font-size:1.3rem;margin-left:auto}
 @media (max-width:560px){.rt-cta{flex-wrap:wrap;gap:6px 10px}.rt-cta .rt-cta-d{flex-basis:100%;order:3}.rt-cta i{margin-left:auto}}
 .rt{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center}
 .rt-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;height:100dvh;justify-content:center}
@@ -970,7 +970,7 @@ function viewPublic(D){
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
     <div class="t dn"><b${topDano[0]?` title="${danoExato(topDano[0].dano)} de dano"`:""}>${topDano[0]?fmtDano(topDano[0].dano):"—"}</b><span>top dano${topDano[0]?` · ${esc(topDano[0].nome)} · EP ${topDano[0].danoEp}`:" dos convidados"}</span></div>
   </div>
-  <button type="button" class="rt-cta" data-act="retro"><span class="rt-cta-k">NOVO</span><b>Retrospectiva ${RETRO_ANO}</b><span class="rt-cta-d">o desafio em imagens, prontas pro story</span><i aria-hidden="true">→</i></button>`;
+  <button type="button" class="rt-cta" data-act="retro"><span class="rt-cta-k">NOVO</span><b>Retrospectiva ${RETRO_ANO}</b><i aria-hidden="true">→</i></button>`;
   h += faixaProtocolos();
   const aba=abaAtual();
   h += `<nav class="abas" aria-label="Seções do site">${ABAS.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}${k==="indicacao"&&S.vot.length?`<i aria-hidden="true"></i>`:""}</a>`).join("")}</nav>`;
