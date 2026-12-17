@@ -1508,8 +1508,6 @@ async function rMoldura(ctx, n, total){
   rTxt(ctx, "MYLENNZY 1v5 HACK", 172, cy-4, { tam:32, al:"left", max:600, esp:1 });
   rTxt(ctx, `RETROSPECTIVA ${RETRO_ANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
   rTxt(ctx, `${n}/${total}`, RW-80, cy+10, { tam:28, peso:600, cor:RC.mut, al:"right" });
-  ctx.fillStyle = RC.line; ctx.fillRect(80, RB-44, RW-160, 2);
-  rTxt(ctx, "mylennzy.pages.dev", RW/2, RB+6, { tam:30, peso:600, cor:RC.mut, esp:1 });
 }
 function rRotulo(ctx, s, y, cor=RC.gd){
   rFont(ctx, 700, 30, "d"); ctx.letterSpacing = "6px"; const w = ctx.measureText(s).width + 56; ctx.letterSpacing = "0px";
