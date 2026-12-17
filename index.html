@@ -1483,6 +1483,24 @@ async function rCarta(ctx, champ, x, y, w, cor){
 }
 // topo e rodapé: ficam fora das faixas que o Instagram cobre (nome do perfil em cima, campo de resposta embaixo)
 const RT = 300, RB = 1610;
+const RMED = ["#E6B94A", "#C9D3DD", "#D08A57"];
+async function rPodio(ctx, itens, cor){
+  const cw = 290, gap = 45, x0 = (RW - (cw*3 + gap*2))/2, ordem = itens.length===1 ? [0] : itens.length===2 ? [1,0] : [1,0,2];
+  const slots = itens.length===1 ? [1] : itens.length===2 ? [0.5,1.5] : [0,1,2];
+  for(let k=0; k<ordem.length; k++){
+    const i = ordem[k], it = itens[i]; if(!it) continue;
+    const x = Math.round(x0 + slots[k]*(cw+gap)), y = i===0 ? 670 : 720, med = RMED[i];
+    const h = await rCarta(ctx, it.ch, x, y, cw, i===0 ? med : null);
+    // medalha com a posição
+    ctx.beginPath(); ctx.arc(x+cw/2, y, 34, 0, Math.PI*2); ctx.fillStyle = med; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = RC.bg; ctx.stroke();
+    rTxt(ctx, i+1, x+cw/2, y+15, { tam:40, cor:"#111" });
+    const by = y + h;
+    rTxt(ctx, it.valor, x+cw/2, by+74, { tam: i===0 ? 64 : 54, cor: i===0 ? med : cor, max: cw+30 });
+    rTxt(ctx, it.nome, x+cw/2, by+126, { tam:40, max: cw+20 });
+    rTxt(ctx, `${it.ch ? it.ch+" · " : ""}EP ${it.ep}`, x+cw/2, by+168, { tam:28, peso:600, cor:RC.mut, max: cw+20 });
+  }
+}
 async function rMoldura(ctx, n, total){
   const duo = await retroImg(DUO), cy = RT;
   if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(116, cy, 36, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, 80, cy-36, 72, 72); ctx.restore();
@@ -1541,7 +1559,7 @@ function retroSlides(D){
     rTxt(ctx, "RETROSPECTIVA", RW/2, 1040, { tam:112, esp:4 });
     rTxt(ctx, String(RETRO_ANO), RW/2, 1200, { tam:170, cor:RC.gd, esp:8 });
     rTxt(ctx, "MYLENNZY 1v5 HACK", RW/2, 1276, { tam:40, peso:600, cor:RC.mut, esp:6 });
-    const st = [[EPS.length,"episódios"],[total,"partidas"],[convList.length,"convidados"]];
+    const st = [[EPS.length,"episódios"],[usados.length,"campeões"],[convList.length,"convidados"]];
     st.forEach(([n,l], i) => { const x = 80 + i*((RW-160)/3) + (RW-160)/6;
       rTxt(ctx, n, x, 1430, { tam:80 }); rTxt(ctx, l, x, 1480, { tam:30, peso:700, fam:"b", cor:RC.mut }); });
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
@@ -1563,10 +1581,9 @@ function retroSlides(D){
     rTxt(ctx, pct(vM,total), bx, 1036, { tam:34, peso:700, fam:"b", cor:RC.my, al:"left" });
     rTxt(ctx, pct(vC,total), bx+bw, 1036, { tam:34, peso:700, fam:"b", cor:RC.cv, al:"right" });
     const dif = Math.abs(vM-vC);
-    const frase = vM>vC ? ["Mylennzy fecha o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : vC>vM ? ["Os convidados fecham o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : ["Empate técnico", "depois de "+rPlural(total,"partida","partidas")];
+    const frase = vM>vC ? ["Mylennzy fecha o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : vC>vM ? ["Os convidados fecham o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : ["Empate técnico", "no placar do ano"];
     rTxt(ctx, frase[0], RW/2, 1220, { tam:64 });
     rTxt(ctx, frase[1], RW/2, 1300, { tam:64, cor: vM>vC?RC.my:vC>vM?RC.cv:RC.ink });
-    rTxt(ctx, `${rPlural(total,"partida","partidas")} em ${rPlural(EPS.length,"episódio","episódios")}`, RW/2, 1420, { tam:36, peso:600, fam:"b", cor:RC.mut });
   });
 
   // 3. vitória mais rápida do Mylennzy: carta do campeão que eles derrubaram
@@ -1592,36 +1609,26 @@ function retroSlides(D){
     }
   });
 
-  // 4. o ano dos convidados: quem mais venceu
-  const venc = convList.filter(c => c.v>0).sort((a,b) => b.v-a.v || (secs(a.best)??1e9)-(secs(b.best)??1e9) || a.nome.localeCompare(b.nome)).slice(0,3);
-  const cvFast = comTempo.find(p => p.v==="C");
-  if(venc.length) L.push(async function f(ctx){
+  // 4. top 3 dos convidados que venceram em menos tempo
+  const rapidos = convList.filter(c => c.best).sort((a,b) => secs(a.best)-secs(b.best) || b.v-a.v || a.nome.localeCompare(b.nome)).slice(0,3);
+  if(rapidos.length) L.push(async function f(ctx){
     rFundo(ctx, "cv");
+    await rSplash(ctx, rapidos[0].bestCh);
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "QUEM MAIS VENCEU", 480, RC.cv);
-    rTxt(ctx, vC, RW/2, 700, { tam:190, cor:RC.cv });
-    rTxt(ctx, `${vC===1?"vitória":"vitórias"} dos convidados`, RW/2, 776, { tam:44, peso:600, cor:RC.mut });
-    for(let i=0; i<venc.length; i++){ const c = venc[i], e = EPS.find(x => x.ep===c.bestEp) || EPS.find(x => x.convidados.some(g => g.nome===c.nome));
-      await rLinha(ctx, 850 + i*160, { pos:i+1, champ: rCampDe(e, c.nome), nome:c.nome, sub: c.best ? `melhor tempo ${rTempo(c.best)}` : rPlural(c.part,"partida","partidas"), valor: rPlural(c.v,"vitória","vitórias"), cor:RC.cv, destaque:i===0 }); }
-    if(cvFast){ const quem = rJunta(cvFast.e.convidados.map(g => g.nome));
-      rTxt(ctx, "A partida mais rápida do ano", RW/2, 1400, { tam:36, peso:600, fam:"b", cor:RC.mut });
-      rTxt(ctx, `${rTempo(cvFast.t)} · ${quem} · EP ${cvFast.ep}`, RW/2, 1470, { tam:52, cor: cvFast===comTempo[0]?RC.cv:RC.ink }); }
+    rRotulo(ctx, "MAIS RÁPIDOS", 480, RC.cv);
+    rTxt(ctx, "convidados que venceram em menos tempo", RW/2, 566, { tam:36, peso:600, fam:"b", cor:RC.mut });
+    await rPodio(ctx, rapidos.map(c => ({ valor: rTempo(c.best), nome:c.nome, ch:c.bestCh, ep:c.bestEp })), RC.cv);
   });
 
-  // 5. top dano: só quem deu mais dano, com o campeão daquela partida
+  // 5. top 3 de dano
   const dano = topDano.slice(0,3);
   if(dano.length) L.push(async function f(ctx){
-    const c = dano[0], ch = c.danoCh || rCampDe(EPS.find(x => x.ep===c.danoEp), c.nome);
     rFundo(ctx, "cv");
-    await rSplash(ctx, ch);
+    await rSplash(ctx, dano[0].danoCh);
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
     rRotulo(ctx, "TOP DANO", 480, RC.cv);
-    const cw = 330, cx0 = (RW-cw)/2, hh = await rCarta(ctx, ch, cx0, 560, cw, RC.cv);
-    const y = 560 + hh;
-    rTxt(ctx, fmtDano(c.dano), RW/2, y+150, { tam:140, cor:RC.cv });
-    rTxt(ctx, "de dano numa partida", RW/2, y+205, { tam:34, peso:600, fam:"b", cor:RC.mut });
-    rTxt(ctx, c.nome, RW/2, y+300, { tam:72 });
-    rTxt(ctx, `${ch ? ch+" · " : ""}EP ${c.danoEp}`, RW/2, y+362, { tam:42, peso:600, cor:RC.mut });
+    rTxt(ctx, "maior dano numa partida", RW/2, 566, { tam:36, peso:600, fam:"b", cor:RC.mut });
+    await rPodio(ctx, dano.map(c => ({ valor: fmtDano(c.dano), nome:c.nome, ch:c.danoCh, ep:c.danoEp })), RC.cv);
   });
 
   // 6. campeões
