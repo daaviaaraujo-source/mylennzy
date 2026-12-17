@@ -225,6 +225,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .pd-s{display:flex;gap:12px;margin-top:6px;font-size:.78rem;color:var(--mut2)}
 .pd-s b{display:block;color:#fff;font-size:.95rem}
 .pd-ep{position:absolute;top:10px;right:12px;font-size:.7rem;color:var(--mut2);letter-spacing:.06em}
+.pd-epb{display:block;margin-top:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--mut2)}
+.pd-dn .pd-ch{color:#fff;font-weight:700}
 .rk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
 .rk li{display:grid;grid-template-columns:40px 1fr auto auto;gap:12px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;transition:border-color .2s,background .2s}
 .rk li:hover{border-color:rgba(127,227,233,.3);background:rgba(127,227,233,.05)}
@@ -753,15 +755,15 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .rt{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center}
 .rt-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;height:100dvh;justify-content:center}
 .rt-frame{position:relative;height:min(calc(100dvh - 110px),860px);aspect-ratio:9/16;max-width:calc(100vw - 24px);border-radius:16px;overflow:hidden;background:#0b0c0f;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.rt-img{display:block;width:100%;height:100%;object-fit:contain}
+.rt-img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .rt-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.95rem}
 .rt-load[hidden]{display:none}
 .rt-nav{position:absolute;top:0;bottom:0;width:40%;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rt-nav:disabled{cursor:default}
 .rt-prev{left:0}.rt-next{right:0;width:60%}
 .rt-prog{display:flex;gap:4px;width:min(calc((100dvh - 110px)*9/16),480px,calc(100vw - 24px))}
-.rt-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22)}
-.rt-prog i.f{background:rgba(255,255,255,.7)}.rt-prog i.a{background:var(--gold)}
+.rt-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.rt-prog i b{display:block;height:100%;width:0;background:#fff;border-radius:2px}
 .rt-x{position:fixed;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff;font-size:1.1rem;cursor:pointer;z-index:2}
 .rt-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .rt-b{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:#16181d;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
@@ -857,7 +859,7 @@ function compute(){
   }));
   // dano: cada partida pode ter o dano do convidado (d) e, em dupla/trio, de quem foi (dq)
   EPS.forEach(e => e.partidas.forEach(p => danosDaPartida(e,p).forEach(([quem,d]) => {
-    const o=conv[quem]; if(o && d>o.dano){ o.dano=d; o.danoEp=e.ep; }
+    const o=conv[quem]; if(o && d>o.dano){ const g=e.convidados.find(x=>x.nome===quem); o.dano=d; o.danoEp=e.ep; o.danoCh=g&&g.campeoes.length?canon(g.campeoes[0]):""; }
   })));
   const convList = Object.values(conv);
   const topDano = convList.filter(c=>c.dano>0).sort((a,b)=>b.dano-a.dano||a.nome.localeCompare(b.nome));
@@ -990,7 +992,7 @@ function abaRanking(D){
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
   // dois pódios: mais rápidos (esquerda) e mais dano (direita)
   const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
-  const podDano = `<div class="pd">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
+  const podDano = `<div class="pd pd-dn">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; const ch=c.danoCh||primeiroCampeao(c); return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(ch)}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(ch||"Campeão não informado")}</span><span class="pd-epb">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
   h += topDano.length
     ? `<div class="podios"><section class="podio"><h3 class="podio-h">Mais rápidos <small>menor tempo de vitória</small></h3>${podTempo}</section><section class="podio"><h3 class="podio-h">Mais dano <small>maior dano numa partida</small></h3>${podDano}</section></div>`
     : podTempo;
@@ -1204,7 +1206,7 @@ function slidesBarra(D){
   s.push({k:"PLACAR GERAL",html:`<div class="b-vs"><img class="b-av" src="${DUO}" alt=""><b class="b-n m">${vM}</b><div class="b-bar"><i style="width:${pM}%"></i><em><span>MYLENNZY</span><span>CONVIDADOS</span></em></div><b class="b-n c">${vC}</b><span class="b-av mask">😈</span></div>`});
   if(top) s.push({k:"RECORDE · CONVIDADOS",sp:primeiroCampeao(top),html:`<div class="b-rec">${chIco(primeiroCampeao(top),"b-ci")}<div><b>${esc(top.nome)}</b><span>${esc(primeiroCampeao(top))} · EP ${top.bestEp}</span></div><strong>${fmt(top.best)}</strong></div>`});
   // top dano: o convidado que mais deu dano numa partida
-  if(dn) s.push({k:"TOP DANO · CONVIDADOS",sp:primeiroCampeao(dn),html:`<div class="b-rec">${chIco(primeiroCampeao(dn),"b-ci")}<div><b>${esc(dn.nome)}</b><span>${esc(primeiroCampeao(dn))} · EP ${dn.danoEp}</span></div><strong class="dn">${fmtDano(dn.dano)}</strong></div>`});
+  if(dn){ const dch=dn.danoCh||primeiroCampeao(dn); s.push({k:"TOP DANO · CONVIDADOS",sp:dch,html:`<div class="b-rec">${chIco(dch,"b-ci")}<div><b>${esc(dn.nome)}</b><span>${esc(dch)} · EP ${dn.danoEp}</span></div><strong class="dn">${fmtDano(dn.dano)}</strong></div>`}); }
   if(myFast) s.push({k:"RECORDE · MYLENNZY",sp:epChamps(myFast.e||{convidados:[]})[0],html:`<div class="b-rec"><span class="ci b-ci"><img src="${DUO}" alt=""></span><div><b>Mylennzy</b><span>EP ${myFast.ep}</span></div><strong class="m">${fmt(myFast.t)}</strong></div>`});
   s.push({k:"CAMPEÕES NO HACK",html:`<div class="b-ch"><b>${usados.length}<small>/${CHAMPS.length}</small></b><div class="b-icos">${usados.slice(0,5).map(n=>chIco(n,"b-ci")).join("")}</div></div>`});
   if(ult) s.push({k:`ÚLTIMO EP · ${ult.ep}`,sp:epChamps(ult)[0],html:`<div class="b-ep"><b>${esc(ult.titulo)}</b><div>${ult.partidas.map(p=>`<span class="${p.v}">${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div></div>`});
@@ -1413,7 +1415,7 @@ const RW = 1080, RH = 1920;
 const RC = { bg:"#050608", ink:"#EDEFF3", mut:"#9BA3B0", line:"rgba(255,255,255,.09)", my:"#7FE3E9", gd:"#E6B94A", cv:"#F04635" };
 const rA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
 const RF = { d:'"Chakra Petch","Arial Narrow",sans-serif', b:'"Nunito Sans",system-ui,sans-serif' };
-const R = { aberto:false, i:0, urls:[], blobs:[], n:0, slides:[] };
+const R = { aberto:false, i:0, urls:[], blobs:[], n:0, slides:[], dur:7000, el:0, last:0, pausa:false, segurou:false };
 
 function retroImg(src){
   if(!src || (retroImg.semFora && !src.startsWith("data:"))) return Promise.resolve(null);
@@ -1587,13 +1589,13 @@ function retroSlides(D){
   if(dano.length) L.push(async function f(ctx){
     rFundo(ctx, "cv");
     const e0 = EPS.find(x => x.ep===dano[0].danoEp);
-    await rSplash(ctx, rCampDe(e0, dano[0].nome));
+    await rSplash(ctx, dano[0].danoCh || rCampDe(e0, dano[0].nome));
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
     rRotulo(ctx, "TOP DANO", 430, RC.cv);
     rTxt(ctx, fmtDano(dano[0].dano), RW/2, 720, { tam:190, cor:RC.cv });
-    rTxt(ctx, `de dano numa partida · ${dano[0].nome}`, RW/2, 800, { tam:44, peso:600, cor:RC.ink });
+    rTxt(ctx, `de dano numa partida · ${dano[0].nome}${dano[0].danoCh?` de ${dano[0].danoCh}`:""}`, RW/2, 800, { tam:44, peso:600, cor:RC.ink });
     for(let i=0; i<dano.length; i++){ const c = dano[i], e = EPS.find(x => x.ep===c.danoEp);
-      await rLinha(ctx, 960 + i*175, { pos:i+1, champ: rCampDe(e, c.nome), nome:c.nome, sub:`EP ${c.danoEp}`, valor: fmtDano(c.dano), cor:RC.cv, destaque:i===0 }); }
+      await rLinha(ctx, 960 + i*175, { pos:i+1, champ: c.danoCh || rCampDe(e, c.nome), nome:c.nome, sub:`${c.danoCh?c.danoCh+" · ":""}EP ${c.danoEp}`, valor: fmtDano(c.dano), cor:RC.cv, destaque:i===0 }); }
   });
 
   // 6. campeões
@@ -1674,7 +1676,9 @@ async function abrirRetro(){
   for(let k=0; k<40 && !S.fromDb; k++) await new Promise(r => setTimeout(r, 100));
   try{ await Promise.all(["700 60px \"Chakra Petch\"","600 60px \"Chakra Petch\"","600 30px \"Nunito Sans\"","700 30px \"Nunito Sans\""].map(f => document.fonts.load(f))); }catch(_){}
   R.slides = retroSlides(compute()); R.n = R.slides.length;
-  ov.querySelector(".rt-prog").innerHTML = R.slides.map(() => "<i></i>").join("");
+  ov.querySelector(".rt-prog").innerHTML = R.slides.map(() => "<i><b></b></i>").join("");
+  R.el = 0; R.pausa = false; R.last = performance.now(); const ciclo = R.ciclo = (R.ciclo||0)+1; requestAnimationFrame(ts => retroTick(ts, ciclo));
+  retroSegurar(ov.querySelector(".rt-frame"));
   await retroDesenhar(0); if(!R.aberto) return; retroMostrar();
   for(let i=1; i<R.n && R.aberto; i++){ await retroDesenhar(i); if(i===R.i) retroMostrar(); }
 }
@@ -1682,9 +1686,28 @@ function retroMostrar(){
   const ov = document.querySelector(".rt"); if(!ov) return;
   const img = ov.querySelector(".rt-img"), ok = !!R.urls[R.i];
   ov.querySelector(".rt-load").hidden = ok; if(ok){ img.src = R.urls[R.i]; img.alt = `Retrospectiva ${RETRO_ANO}, imagem ${R.i+1} de ${R.n}`; }
-  ov.querySelectorAll(".rt-prog i").forEach((el, k) => el.className = k<R.i ? "f" : k===R.i ? "a" : "");
+  ov.querySelectorAll(".rt-prog i").forEach((el, k) => { el.className = k<R.i ? "f" : k===R.i ? "a" : ""; el.firstChild && (el.firstChild.style.width = k<R.i ? "100%" : k===R.i ? Math.min(100, R.el/R.dur*100)+"%" : "0%"); });
   ov.querySelector(".rt-prev").disabled = R.i===0; ov.querySelector(".rt-next").disabled = R.i===R.n-1;
   ov.querySelectorAll(".rt-b").forEach(b => b.disabled = !ok || (b.dataset.rt==="todas" && R.urls.filter(Boolean).length<R.n));
+}
+// anda sozinho: 7 segundos por imagem, a barrinha de cima vai enchendo
+function retroIr(i){ if(i<0 || i>=R.n) return; R.i = i; R.el = 0; retroMostrar(); }
+function retroTick(ts, ciclo){
+  if(!R.aberto || ciclo!==R.ciclo) return;
+  const pronta = !!R.urls[R.i];
+  if(pronta && !R.pausa && !document.hidden) R.el += Math.min(ts - R.last, 100);
+  R.last = ts;
+  const b = document.querySelector(".rt-prog i.a b"); if(b) b.style.width = Math.min(100, R.el/R.dur*100)+"%";
+  if(R.el >= R.dur){ if(R.i < R.n-1) retroIr(R.i+1); else R.el = R.dur; }
+  requestAnimationFrame(t => retroTick(t, ciclo));
+}
+// segurar o dedo na imagem pausa, como no Instagram
+function retroSegurar(fr){
+  let t0 = 0;
+  fr.addEventListener("pointerdown", () => { t0 = Date.now(); R.pausa = true; R.segurou = false; });
+  const solta = () => { if(!R.pausa) return; R.pausa = false; R.segurou = Date.now() - t0 > 300; setTimeout(() => R.segurou = false, 50); };
+  fr.addEventListener("pointerup", solta); fr.addEventListener("pointercancel", solta); fr.addEventListener("pointerleave", solta);
+  fr.addEventListener("contextmenu", e => e.preventDefault());
 }
 function fecharRetro(){
   const ov = document.querySelector(".rt"); if(ov) ov.remove(); R.aberto = false;
@@ -1697,8 +1720,8 @@ function retroBaixar(i){ const a = document.createElement("a"); a.href = R.urls[
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-rt]"); if(!b) return; const a = b.dataset.rt;
   if(a==="fechar") return fecharRetro();
-  if(a==="prev" && R.i>0){ R.i--; retroMostrar(); }
-  if(a==="next" && R.i<R.n-1){ R.i++; retroMostrar(); }
+  if(a==="prev"){ if(R.segurou) return; retroIr(R.i-1); }
+  if(a==="next"){ if(R.segurou) return; retroIr(R.i+1); }
   if(a==="baixar" && R.urls[R.i]) retroBaixar(R.i);
   if(a==="todas"){ for(let i=0; i<R.n; i++){ retroBaixar(i); await new Promise(r => setTimeout(r, 350)); } toast(`${R.n} imagens baixadas.`); }
   if(a==="share" && R.blobs[R.i]){
@@ -1709,8 +1732,8 @@ document.addEventListener("click", async e => {
 document.addEventListener("keydown", e => {
   if(!R.aberto) return;
   if(e.key==="Escape") fecharRetro();
-  else if(e.key==="ArrowRight" && R.i<R.n-1){ R.i++; retroMostrar(); }
-  else if(e.key==="ArrowLeft" && R.i>0){ R.i--; retroMostrar(); }
+  else if(e.key==="ArrowRight") retroIr(R.i+1);
+  else if(e.key==="ArrowLeft") retroIr(R.i-1);
 });
 
 function render(){
