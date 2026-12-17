@@ -1702,7 +1702,7 @@ async function abrirRetro(){
     <div class="rt-frame"><img class="rt-img" alt=""><div class="rt-load">Montando a retrospectiva…</div>
       <button type="button" class="rt-nav rt-prev" data-rt="prev" aria-label="Anterior"></button><button type="button" class="rt-nav rt-next" data-rt="next" aria-label="Próxima"></button></div>
     <button type="button" class="rt-x" data-rt="fechar" aria-label="Fechar">✕</button>
-    <div class="rt-acts"><button type="button" class="rt-b rt-share" data-rt="share">Compartilhar no story</button><button type="button" class="rt-b" data-rt="baixar">Baixar esta</button><button type="button" class="rt-b" data-rt="todas">Baixar todas</button></div></div>`;
+    <div class="rt-acts"><button type="button" class="rt-b rt-share" data-rt="share">Compartilhar</button><button type="button" class="rt-b" data-rt="baixar">Baixar esta</button><button type="button" class="rt-b" data-rt="todas">Baixar todas</button></div></div>`;
   document.body.appendChild(ov); document.documentElement.classList.add("pa-trava");
   if(!(navigator.canShare && navigator.canShare({ files:[new File([new Blob()],"a.jpg",{type:"image/jpeg"})] }))) ov.querySelector(".rt-share").remove();
   ov.querySelector(".rt-x").focus();
