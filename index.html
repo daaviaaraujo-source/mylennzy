@@ -224,7 +224,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .pd-ch{color:var(--mut2);font-size:.82rem}
 .pd-s{display:flex;gap:12px;margin-top:6px;font-size:.78rem;color:var(--mut2)}
 .pd-s b{display:block;color:#fff;font-size:.95rem}
-.pd-ep{position:absolute;top:10px;right:12px;font-size:.7rem;color:var(--mut2);letter-spacing:.06em}
+.pd-ep{position:absolute;top:10px;left:14px;font-size:.7rem;color:var(--mut2);letter-spacing:.06em}
 .pd-epb{display:block;margin-top:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--mut2)}
 .pd-dn .pd-ch{color:#fff;font-weight:700}
 .rk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
@@ -289,6 +289,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .ep{position:relative;overflow:hidden;--sp:none}
 .ep::after{background:linear-gradient(90deg,rgba(5,7,10,.96) 35%,rgba(5,7,10,.55)),var(--sp) right 30%/cover no-repeat}
 .pd-c{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.pd-c::after{background:linear-gradient(180deg,rgba(5,7,10,.42),rgba(5,7,10,.6) 40%,rgba(5,7,10,.93) 82%),var(--sp) center 14%/cover no-repeat;opacity:1}
+.pd-c .pd-t,.pd-c .pd-n,.pd-c .pd-ch,.pd-c .pd-ep,.pd-c .pd-epb{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.pd-c .pd-ep{color:#cfd5dd;font-weight:700}
 .vs{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
 /* prévia da barra */
 #prevbarra{position:fixed;inset:0;z-index:90;background:rgba(3,5,10,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
@@ -517,7 +520,7 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .ci.cp-ci{width:52px;height:52px;border-color:rgba(255,211,106,.55)}
 .cp-lista{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(127,227,233,.45) transparent}
 .cp-ep{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
-.cp-ep::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,13,18,.97) 45%,rgba(10,13,18,.6)),var(--sp) right 25%/cover no-repeat}
+.cp-ep::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,13,18,.97) 45%,rgba(10,13,18,.6)),var(--sp) right 18%/cover no-repeat}
 .cp-ep-t{display:grid;gap:5px;flex:1 1 260px;min-width:0}
 .cp-ep-n{font-family:var(--display);font-size:.78rem;color:var(--mz);letter-spacing:.08em}
 .cp-ep-t b{font-size:.95rem;line-height:1.3}
@@ -565,7 +568,7 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .rk-dn li.dn1{border-color:rgba(255,138,107,.55);background:linear-gradient(90deg,rgba(255,138,107,.12),var(--pn))}
 .dn-vz{margin:0}
 /* dois pódios lado a lado: tempo (esquerda) e dano (direita) */
-.podios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:end}
+.podios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .podio{min-width:0}
 .podio-h{margin:0 0 10px;font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#EDEFF3);text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .podio-h small{font-family:var(--body,inherit);font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut2)}
@@ -577,10 +580,11 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .podios .pd1 .pd-t{font-size:1.6rem}
 .podios .pd-n{font-size:.9rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .podios .pd-ch{font-size:.72rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.podios .pd-s{gap:8px;font-size:.66rem;margin-top:4px}
+.podios .pd-s{gap:8px;font-size:.66rem;margin-top:4px;height:34px;align-items:flex-end}
+.podios .pd-dn .pd-epb{height:34px;margin-top:4px;display:flex;align-items:flex-end;justify-content:center}
 .podios .pd-s b{font-size:.8rem}
 .podios .pd-pos{width:24px;height:24px;font-size:.72rem}
-.podios .pd-ep{top:8px;right:9px;font-size:.62rem}
+.podios .pd-ep{top:8px;right:auto;left:10px;font-size:.62rem}
 @media (max-width:860px){.podios{grid-template-columns:1fr;gap:22px}}
 @media (max-width:560px){.podios .pd-c{padding:12px 6px 10px}.podios .pd-t{font-size:1rem}.podios .pd1 .pd-t{font-size:1.2rem}.podios .pd-s{gap:5px}.podios .pd-n{font-size:.82rem}}
 /* painel: dano por convidado */
@@ -855,7 +859,7 @@ function compute(){
     const n=g.nome; const o = conv[n] || (conv[n] = {nome:n, ap:0, part:0, v:0, best:null, bestEp:null, champs:{}, dano:0, danoEp:null});
     o.ap++; o.part += e.partidas.length; o.v += e.partidas.filter(p=>p.v==="C").length;
     g.campeoes.forEach(c=>{ const k=canon(c); o.champs[k]=(o.champs[k]||0)+1; });
-    e.partidas.forEach(p=>{ if(p.v==="C" && p.t && (o.best===null || secs(p.t)<secs(o.best))){ o.best=p.t; o.bestEp=e.ep; } });
+    e.partidas.forEach(p=>{ if(p.v==="C" && p.t && (o.best===null || secs(p.t)<secs(o.best))){ o.best=p.t; o.bestEp=e.ep; o.bestCh=g.campeoes.length?canon(g.campeoes[0]):""; } });
   }));
   // dano: cada partida pode ter o dano do convidado (d) e, em dupla/trio, de quem foi (dq)
   EPS.forEach(e => e.partidas.forEach(p => danosDaPartida(e,p).forEach(([quem,d]) => {
@@ -901,6 +905,8 @@ const ddId=n=>DD.ids[nk(n)]||CHK[n]||DD.ids[nk(CHK[n]||"")]||String(n).replace(/
 function canon(n){ const id=ddId(n); return DD.nm[id]||n; }
 const chImg=n=>`https://ddragon.leagueoflegends.com/cdn/${DD.v}/img/champion/${ddId(n)}.png`;
 const chSplash=n=>n?`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${ddId(n)}_0.jpg`:"";
+// arte do campeão em pé (tela de carregamento, 308x560): enquadra bem em cards estreitos e na retrospectiva
+const chLoad=n=>n?`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${ddId(n)}_0.jpg`:"";
 // pergunta pra Riot qual a versão mais nova e quais campeões existem (guarda por 12h)
 async function carregarDD(){
   let d=null; try{ const c=JSON.parse(localStorage.getItem("mz-dd2")||"null"); if(c&&Date.now()-c.t<432e5) d=c.d; }catch(e){}
@@ -991,8 +997,8 @@ function abaRanking(D){
   const ord=[1,0,2];
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
   // dois pódios: mais rápidos (esquerda) e mais dano (direita)
-  const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
-  const podDano = `<div class="pd pd-dn">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; const ch=c.danoCh||primeiroCampeao(c); return `<div class="pd-c pd${i+1}" style="--sp:url('${chSplash(ch)}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(ch||"Campeão não informado")}</span><span class="pd-epb">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
+  const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(c.bestCh||primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
+  const podDano = `<div class="pd pd-dn">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; const ch=c.danoCh||primeiroCampeao(c); return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(ch)}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(ch||"Campeão não informado")}</span><span class="pd-epb">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
   h += topDano.length
     ? `<div class="podios"><section class="podio"><h3 class="podio-h">Mais rápidos <small>menor tempo de vitória</small></h3>${podTempo}</section><section class="podio"><h3 class="podio-h">Mais dano <small>maior dano numa partida</small></h3>${podDano}</section></div>`
     : podTempo;
@@ -1453,25 +1459,39 @@ function rFundo(ctx, tom){
   for(let x=0; x<=RW; x+=90){ ctx.beginPath(); ctx.moveTo(x+.5, 0); ctx.lineTo(x+.5, RH); ctx.stroke(); }
   for(let y=0; y<=RH; y+=90){ ctx.beginPath(); ctx.moveTo(0, y+.5); ctx.lineTo(RW, y+.5); ctx.stroke(); }
 }
-// splash do campeão no fundo, escurecido
+// splash do campeão no fundo, desfocado e escurecido (só clima, sem esticar a arte)
 async function rSplash(ctx, champ){
   const im = await retroImg(champ ? chSplash(champ) : ""); if(!im) return false;
-  ctx.save(); ctx.globalAlpha = .55; rCover(ctx, im, 0, 0, RW, RH, .5, .3); ctx.restore();
+  ctx.save(); ctx.globalAlpha = .45; ctx.filter = "blur(10px)"; rCover(ctx, im, -40, -40, RW+80, RH+80, .5, .3); ctx.restore();
   const g = ctx.createLinearGradient(0, 0, 0, RH);
-  g.addColorStop(0, "rgba(5,6,8,.55)"); g.addColorStop(.45, "rgba(5,6,8,.35)"); g.addColorStop(.72, "rgba(5,6,8,.92)"); g.addColorStop(1, "rgba(5,6,8,1)");
+  g.addColorStop(0, "rgba(5,6,8,.7)"); g.addColorStop(.4, "rgba(5,6,8,.45)"); g.addColorStop(.75, "rgba(5,6,8,.9)"); g.addColorStop(1, "rgba(5,6,8,1)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
   return true;
 }
-// topo e rodapé iguais em todas (fora da área que o Instagram cobre)
+// carta do campeão em pé, com borda e sombra
+async function rCarta(ctx, champ, x, y, w, cor){
+  const h = Math.round(w*560/308), im = await retroImg(chLoad(champ));
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+  rRound(ctx, x, y, w, h, 26); ctx.fillStyle = "#14161b"; ctx.fill(); ctx.restore();
+  ctx.save(); rRound(ctx, x, y, w, h, 26); ctx.clip();
+  if(im) ctx.drawImage(im, x, y, w, h);
+  else { const ic = await retroImg(champ ? chImg(champ) : ""); if(ic) rCover(ctx, ic, x, y, w, h); }
+  const g = ctx.createLinearGradient(0, y+h*.7, 0, y+h); g.addColorStop(0, "rgba(5,6,8,0)"); g.addColorStop(1, "rgba(5,6,8,.55)");
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore();
+  rRound(ctx, x, y, w, h, 26); ctx.strokeStyle = cor || "rgba(255,255,255,.16)"; ctx.lineWidth = cor ? 4 : 2; ctx.stroke();
+  return h;
+}
+// topo e rodapé: ficam fora das faixas que o Instagram cobre (nome do perfil em cima, campo de resposta embaixo)
+const RT = 300, RB = 1610;
 async function rMoldura(ctx, n, total){
-  const duo = await retroImg(DUO);
-  if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(120, 196, 40, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, 80, 156, 80, 80); ctx.restore();
-    ctx.strokeStyle = RC.gd; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(120, 196, 41, 0, Math.PI*2); ctx.stroke(); }
-  rTxt(ctx, "MYLENNZY 1v5 HACK", 180, 190, { tam:34, al:"left", max:560, esp:1 });
-  rTxt(ctx, `RETROSPECTIVA ${RETRO_ANO}`, 180, 228, { tam:24, peso:600, cor:RC.gd, al:"left", max:560, esp:3 });
-  rTxt(ctx, `${n}/${total}`, RW-80, 206, { tam:28, peso:600, cor:RC.mut, al:"right" });
-  ctx.fillStyle = RC.line; ctx.fillRect(80, 1716, RW-160, 2);
-  rTxt(ctx, "mylennzy.pages.dev", RW/2, 1776, { tam:32, peso:600, cor:RC.mut, esp:1 });
+  const duo = await retroImg(DUO), cy = RT;
+  if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(116, cy, 36, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, 80, cy-36, 72, 72); ctx.restore();
+    ctx.strokeStyle = RC.gd; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(116, cy, 37, 0, Math.PI*2); ctx.stroke(); }
+  rTxt(ctx, "MYLENNZY 1v5 HACK", 172, cy-4, { tam:32, al:"left", max:600, esp:1 });
+  rTxt(ctx, `RETROSPECTIVA ${RETRO_ANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
+  rTxt(ctx, `${n}/${total}`, RW-80, cy+10, { tam:28, peso:600, cor:RC.mut, al:"right" });
+  ctx.fillStyle = RC.line; ctx.fillRect(80, RB-44, RW-160, 2);
+  rTxt(ctx, "mylennzy.pages.dev", RW/2, RB+6, { tam:30, peso:600, cor:RC.mut, esp:1 });
 }
 function rRotulo(ctx, s, y, cor=RC.gd){
   rFont(ctx, 700, 30, "d"); ctx.letterSpacing = "6px"; const w = ctx.measureText(s).width + 56; ctx.letterSpacing = "0px";
@@ -1487,84 +1507,88 @@ async function rIcone(ctx, champ, x, y, tam, cor){
 }
 // linha de lista: posição, ícone, nome, valor
 async function rLinha(ctx, y, { pos, champ, nome, sub, valor, cor=RC.ink, destaque=false }){
-  rRound(ctx, 80, y, RW-160, 150, 28); ctx.fillStyle = destaque ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.035)"; ctx.fill();
+  rRound(ctx, 80, y, RW-160, 140, 28); ctx.fillStyle = destaque ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.035)"; ctx.fill();
   if(destaque){ ctx.strokeStyle = cor; ctx.globalAlpha = .45; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1; }
-  rTxt(ctx, pos, 140, y+96, { tam:44, cor: destaque?cor:RC.mut });
-  await rIcone(ctx, champ, 190, y+25, 100, destaque?cor:null);
-  const vw = valor ? (rFont(ctx, 700, 52, "d"), Math.min(ctx.measureText(valor).width, 330)) : 0;
-  rTxt(ctx, nome, 320, sub ? y+76 : y+92, { tam:44, al:"left", max: RW-160-260-vw-60 });
-  if(sub) rTxt(ctx, sub, 320, y+118, { tam:28, peso:600, fam:"b", cor:RC.mut, al:"left", max: RW-160-260-vw-60 });
-  if(valor) rTxt(ctx, valor, RW-120, y+94, { tam:52, cor, al:"right", max:330 });
+  rTxt(ctx, pos, 140, y+90, { tam:44, cor: destaque?cor:RC.mut });
+  await rIcone(ctx, champ, 190, y+22, 96, destaque?cor:null);
+  const vw = valor ? (rFont(ctx, 700, 50, "d"), Math.min(ctx.measureText(valor).width, 330)) : 0;
+  rTxt(ctx, nome, 316, sub ? y+72 : y+86, { tam:44, al:"left", max: RW-160-256-vw-60 });
+  if(sub) rTxt(ctx, sub, 316, y+112, { tam:28, peso:600, fam:"b", cor:RC.mut, al:"left", max: RW-160-256-vw-60 });
+  if(valor) rTxt(ctx, valor, RW-120, y+88, { tam:50, cor, al:"right", max:330 });
 }
 const rPlural = (n, um, varios) => `${n} ${n===1?um:varios}`;
 const rTempo = t => { const [m,s] = String(t).split(":"); return `${+m}:${s}`; };
 const rCampDe = (e, nome) => { const g = e && e.convidados.find(x => x.nome===nome); return g && g.campeoes[0] ? canon(g.campeoes[0]) : ""; };
 const rJunta = l => l.length<2 ? (l[0]||"") : l.slice(0,-1).join(", ")+" e "+l[l.length-1];
 
-// cada slide é uma função que desenha no canvas
+// cada slide é uma função que desenha no canvas (área útil: y 390 a 1540)
 function retroSlides(D){
   const { EPS, vM, vC, total, comTempo, usos, usados, faltam, convList, topDano } = D;
   const L = [];
   const banner = (document.querySelector(".hx-banner img")||{}).src || "";
 
   // 1. capa
-  L.push(async ctx => {
+  L.push(async function f(ctx){
     rFundo(ctx, "gd");
     const im = await retroImg(banner);
-    if(im){ ctx.save(); rRound(ctx, 60, 320, RW-120, 380, 36); ctx.clip(); rCover(ctx, im, 60, 320, RW-120, 380, .5, .5);
-      const g = ctx.createLinearGradient(0, 320, 0, 700); g.addColorStop(0, "rgba(5,6,8,0)"); g.addColorStop(.6, "rgba(5,6,8,.1)"); g.addColorStop(1, "rgba(5,6,8,.75)");
-      ctx.fillStyle = g; ctx.fillRect(60, 320, RW-120, 380); ctx.restore(); }
-    const duo = await retroImg(DUO);
-    if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(RW/2, 720, 130, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, RW/2-130, 590, 260, 260); ctx.restore();
-      ctx.lineWidth = 10; ctx.strokeStyle = RC.bg; ctx.beginPath(); ctx.arc(RW/2, 720, 138, 0, Math.PI*2); ctx.stroke();
-      ctx.lineWidth = 5; ctx.strokeStyle = RC.gd; ctx.beginPath(); ctx.arc(RW/2, 720, 134, 0, Math.PI*2); ctx.stroke(); }
-    rTxt(ctx, "RETROSPECTIVA", RW/2, 1040, { tam:120, esp:4 });
-    rTxt(ctx, String(RETRO_ANO), RW/2, 1220, { tam:200, cor:RC.gd, esp:8 });
-    rTxt(ctx, "MYLENNZY 1v5 HACK", RW/2, 1310, { tam:46, peso:600, cor:RC.mut, esp:6 });
+    const bw = RW-120, bh = im ? Math.round(bw*im.height/im.width) : 0, by = 420;
+    if(im){ ctx.save(); rRound(ctx, 60, by, bw, bh, 30); ctx.clip(); ctx.drawImage(im, 60, by, bw, bh); ctx.restore();
+      rRound(ctx, 60, by, bw, bh, 30); ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.stroke(); }
+    const duo = await retroImg(DUO), ay = by + bh + 175;
+    if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(RW/2, ay, 150, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, RW/2-150, ay-150, 300, 300); ctx.restore();
+      ctx.lineWidth = 12; ctx.strokeStyle = RC.bg; ctx.beginPath(); ctx.arc(RW/2, ay, 160, 0, Math.PI*2); ctx.stroke();
+      ctx.lineWidth = 6; ctx.strokeStyle = RC.gd; ctx.beginPath(); ctx.arc(RW/2, ay, 155, 0, Math.PI*2); ctx.stroke(); }
+    rTxt(ctx, "RETROSPECTIVA", RW/2, 1040, { tam:112, esp:4 });
+    rTxt(ctx, String(RETRO_ANO), RW/2, 1200, { tam:170, cor:RC.gd, esp:8 });
+    rTxt(ctx, "MYLENNZY 1v5 HACK", RW/2, 1276, { tam:40, peso:600, cor:RC.mut, esp:6 });
     const st = [[EPS.length,"episódios"],[total,"partidas"],[convList.length,"convidados"]];
     st.forEach(([n,l], i) => { const x = 80 + i*((RW-160)/3) + (RW-160)/6;
-      rTxt(ctx, n, x, 1500, { tam:80 }); rTxt(ctx, l, x, 1550, { tam:30, peso:700, fam:"b", cor:RC.mut }); });
-    await rMoldura(ctx, 1, L.length);
+      rTxt(ctx, n, x, 1430, { tam:80 }); rTxt(ctx, l, x, 1480, { tam:30, peso:700, fam:"b", cor:RC.mut }); });
+    await rMoldura(ctx, L.indexOf(f)+1, L.length);
   });
 
   // 2. placar
-  L.push(async ctx => {
+  L.push(async function f(ctx){
     rFundo(ctx);
-    await rMoldura(ctx, 2, L.length);
-    rRotulo(ctx, "O PLACAR", 430);
-    rTxt(ctx, "MYLENNZY", 290, 620, { tam:40, cor:RC.my, esp:3 });
-    rTxt(ctx, "CONVIDADOS", 790, 620, { tam:40, cor:RC.cv, esp:3 });
-    rTxt(ctx, vM, 290, 860, { tam:240, cor:RC.my });
-    rTxt(ctx, vC, 790, 860, { tam:240, cor:RC.cv });
-    rTxt(ctx, "x", RW/2, 800, { tam:70, cor:RC.mut });
+    await rMoldura(ctx, L.indexOf(f)+1, L.length);
+    rRotulo(ctx, "O PLACAR", 480);
+    rTxt(ctx, "MYLENNZY", 290, 640, { tam:40, cor:RC.my, esp:3 });
+    rTxt(ctx, "CONVIDADOS", 790, 640, { tam:40, cor:RC.cv, esp:3 });
+    rTxt(ctx, vM, 290, 870, { tam:240, cor:RC.my, max:440 });
+    rTxt(ctx, vC, 790, 870, { tam:240, cor:RC.cv, max:440 });
+    rTxt(ctx, "x", RW/2, 810, { tam:70, cor:RC.mut });
     const pM = total ? vM/total : .5, bx = 80, bw = RW-160;
     rRound(ctx, bx, 960, bw, 22, 11); ctx.fillStyle = RC.cv; ctx.fill();
-    rRound(ctx, bx, 960, bw*pM, 22, 11); ctx.fillStyle = RC.my; ctx.fill();
-    rTxt(ctx, pct(vM,total), bx, 1040, { tam:34, peso:700, fam:"b", cor:RC.my, al:"left" });
-    rTxt(ctx, pct(vC,total), bx+bw, 1040, { tam:34, peso:700, fam:"b", cor:RC.cv, al:"right" });
+    rRound(ctx, bx, 960, Math.max(22, bw*pM), 22, 11); ctx.fillStyle = RC.my; ctx.fill();
+    rTxt(ctx, pct(vM,total), bx, 1036, { tam:34, peso:700, fam:"b", cor:RC.my, al:"left" });
+    rTxt(ctx, pct(vC,total), bx+bw, 1036, { tam:34, peso:700, fam:"b", cor:RC.cv, al:"right" });
     const dif = Math.abs(vM-vC);
     const frase = vM>vC ? ["Mylennzy fecha o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : vC>vM ? ["Os convidados fecham o ano", `na frente por ${rPlural(dif,"vitória","vitórias")}`] : ["Empate técnico", "depois de "+rPlural(total,"partida","partidas")];
-    rTxt(ctx, frase[0], RW/2, 1260, { tam:64 });
-    rTxt(ctx, frase[1], RW/2, 1340, { tam:64, cor: vM>vC?RC.my:vC>vM?RC.cv:RC.ink });
-    rTxt(ctx, `${rPlural(total,"partida","partidas")} em ${rPlural(EPS.length,"episódio","episódios")}`, RW/2, 1460, { tam:36, peso:600, fam:"b", cor:RC.mut });
+    rTxt(ctx, frase[0], RW/2, 1220, { tam:64 });
+    rTxt(ctx, frase[1], RW/2, 1300, { tam:64, cor: vM>vC?RC.my:vC>vM?RC.cv:RC.ink });
+    rTxt(ctx, `${rPlural(total,"partida","partidas")} em ${rPlural(EPS.length,"episódio","episódios")}`, RW/2, 1420, { tam:36, peso:600, fam:"b", cor:RC.mut });
   });
 
-  // 3. vitória mais rápida do Mylennzy
+  // 3. vitória mais rápida do Mylennzy: carta do campeão que eles derrubaram
   const myFast = comTempo.find(p => p.v==="M"), longa = comTempo[comTempo.length-1];
   if(myFast) L.push(async function f(ctx){
     rFundo(ctx, "my");
     const conv = myFast.e.convidados.map(g => g.nome), champ = epChamps(myFast.e)[0] || "";
     await rSplash(ctx, champ);
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "VITÓRIA MAIS RÁPIDA", 430, RC.my);
-    rTxt(ctx, rTempo(myFast.t), RW/2, 900, { tam:300, cor:RC.my });
-    rTxt(ctx, "MINUTOS", RW/2, 975, { tam:40, peso:600, cor:RC.mut, esp:10 });
-    rTxt(ctx, `Mylennzy venceu ${rJunta(conv)}`, RW/2, 1160, { tam:56 });
-    rTxt(ctx, `${champ ? champ+" · " : ""}EP ${myFast.ep}`, RW/2, 1235, { tam:44, peso:600, cor:RC.mut });
+    rRotulo(ctx, "VITÓRIA MAIS RÁPIDA", 480, RC.my);
+    const cw = 300, ch = await rCarta(ctx, champ, 80, 560, cw, RC.my);
+    const tx = 80 + cw + 50, tw = RW - tx - 80, cx = tx + tw/2;
+    rTxt(ctx, rTempo(myFast.t), cx, 760, { tam:170, cor:RC.my, max:tw });
+    rTxt(ctx, "MINUTOS", cx, 830, { tam:34, peso:600, cor:RC.mut, esp:10, max:tw });
+    rTxt(ctx, "contra", cx, 940, { tam:32, peso:600, fam:"b", cor:RC.mut, max:tw });
+    rTxt(ctx, rJunta(conv), cx, 1005, { tam:56, max:tw });
+    rTxt(ctx, `${champ ? champ+" · " : ""}EP ${myFast.ep}`, cx, 1062, { tam:38, peso:600, cor:RC.mut, max:tw });
     if(longa && longa!==myFast){
-      rRound(ctx, 140, 1400, RW-280, 200, 30); ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fill();
-      rTxt(ctx, "A PARTIDA MAIS LONGA", RW/2, 1462, { tam:28, peso:600, cor:RC.mut, esp:5 });
-      rTxt(ctx, `${rTempo(longa.t)} min · EP ${longa.ep}`, RW/2, 1550, { tam:64, cor: longa.v==="M"?RC.my:RC.cv });
+      const y = Math.max(560 + ch + 70, 1220);
+      rRound(ctx, 140, y, RW-280, 190, 30); ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fill();
+      rTxt(ctx, "A PARTIDA MAIS LONGA", RW/2, y+60, { tam:28, peso:600, cor:RC.mut, esp:5 });
+      rTxt(ctx, `${rTempo(longa.t)} min · EP ${longa.ep}`, RW/2, y+145, { tam:64, cor: longa.v==="M"?RC.my:RC.cv });
     }
   });
 
@@ -1574,44 +1598,47 @@ function retroSlides(D){
   if(venc.length) L.push(async function f(ctx){
     rFundo(ctx, "cv");
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "QUEM MAIS VENCEU", 430, RC.cv);
-    rTxt(ctx, vC, RW/2, 680, { tam:200, cor:RC.cv });
-    rTxt(ctx, `${vC===1?"vitória":"vitórias"} dos convidados`, RW/2, 760, { tam:44, peso:600, cor:RC.mut });
+    rRotulo(ctx, "QUEM MAIS VENCEU", 480, RC.cv);
+    rTxt(ctx, vC, RW/2, 700, { tam:190, cor:RC.cv });
+    rTxt(ctx, `${vC===1?"vitória":"vitórias"} dos convidados`, RW/2, 776, { tam:44, peso:600, cor:RC.mut });
     for(let i=0; i<venc.length; i++){ const c = venc[i], e = EPS.find(x => x.ep===c.bestEp) || EPS.find(x => x.convidados.some(g => g.nome===c.nome));
-      await rLinha(ctx, 860 + i*175, { pos:i+1, champ: rCampDe(e, c.nome), nome:c.nome, sub: c.best ? `melhor tempo ${rTempo(c.best)}` : rPlural(c.part,"partida","partidas"), valor: rPlural(c.v,"vitória","vitórias"), cor:RC.cv, destaque:i===0 }); }
+      await rLinha(ctx, 850 + i*160, { pos:i+1, champ: rCampDe(e, c.nome), nome:c.nome, sub: c.best ? `melhor tempo ${rTempo(c.best)}` : rPlural(c.part,"partida","partidas"), valor: rPlural(c.v,"vitória","vitórias"), cor:RC.cv, destaque:i===0 }); }
     if(cvFast){ const quem = rJunta(cvFast.e.convidados.map(g => g.nome));
-      rTxt(ctx, "A partida mais rápida do ano", RW/2, 1500, { tam:36, peso:600, fam:"b", cor:RC.mut });
-      rTxt(ctx, `${rTempo(cvFast.t)} · ${quem} · EP ${cvFast.ep}`, RW/2, 1570, { tam:52, cor: cvFast===comTempo[0]?RC.cv:RC.ink }); }
+      rTxt(ctx, "A partida mais rápida do ano", RW/2, 1400, { tam:36, peso:600, fam:"b", cor:RC.mut });
+      rTxt(ctx, `${rTempo(cvFast.t)} · ${quem} · EP ${cvFast.ep}`, RW/2, 1470, { tam:52, cor: cvFast===comTempo[0]?RC.cv:RC.ink }); }
   });
 
-  // 5. top dano
+  // 5. top dano: só quem deu mais dano, com o campeão daquela partida
   const dano = topDano.slice(0,3);
   if(dano.length) L.push(async function f(ctx){
+    const c = dano[0], ch = c.danoCh || rCampDe(EPS.find(x => x.ep===c.danoEp), c.nome);
     rFundo(ctx, "cv");
-    const e0 = EPS.find(x => x.ep===dano[0].danoEp);
-    await rSplash(ctx, dano[0].danoCh || rCampDe(e0, dano[0].nome));
+    await rSplash(ctx, ch);
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "TOP DANO", 430, RC.cv);
-    rTxt(ctx, fmtDano(dano[0].dano), RW/2, 720, { tam:190, cor:RC.cv });
-    rTxt(ctx, `de dano numa partida · ${dano[0].nome}${dano[0].danoCh?` de ${dano[0].danoCh}`:""}`, RW/2, 800, { tam:44, peso:600, cor:RC.ink });
-    for(let i=0; i<dano.length; i++){ const c = dano[i], e = EPS.find(x => x.ep===c.danoEp);
-      await rLinha(ctx, 960 + i*175, { pos:i+1, champ: c.danoCh || rCampDe(e, c.nome), nome:c.nome, sub:`${c.danoCh?c.danoCh+" · ":""}EP ${c.danoEp}`, valor: fmtDano(c.dano), cor:RC.cv, destaque:i===0 }); }
+    rRotulo(ctx, "TOP DANO", 480, RC.cv);
+    const cw = 330, cx0 = (RW-cw)/2, hh = await rCarta(ctx, ch, cx0, 560, cw, RC.cv);
+    const y = 560 + hh;
+    rTxt(ctx, fmtDano(c.dano), RW/2, y+150, { tam:140, cor:RC.cv });
+    rTxt(ctx, "de dano numa partida", RW/2, y+205, { tam:34, peso:600, fam:"b", cor:RC.mut });
+    rTxt(ctx, c.nome, RW/2, y+300, { tam:72 });
+    rTxt(ctx, `${ch ? ch+" · " : ""}EP ${c.danoEp}`, RW/2, y+362, { tam:42, peso:600, cor:RC.mut });
   });
 
   // 6. campeões
   if(usados.length) L.push(async function f(ctx){
     rFundo(ctx, "gd");
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "CAMPEÕES", 430);
-    rTxt(ctx, usados.length, RW/2, 700, { tam:240, cor:RC.gd });
-    rTxt(ctx, "campeões diferentes de hack", RW/2, 780, { tam:46, peso:600 });
+    rRotulo(ctx, "CAMPEÕES", 480);
+    rTxt(ctx, usados.length, RW/2, 700, { tam:200, cor:RC.gd });
+    rTxt(ctx, "campeões diferentes de hack", RW/2, 772, { tam:44, peso:600 });
     const top = usados.slice(0,3), maxU = usos[top[0]];
-    rTxt(ctx, maxU>1 ? "os mais escolhidos" : "alguns dos escolhidos", RW/2, 920, { tam:34, peso:600, fam:"b", cor:RC.mut });
-    for(let i=0; i<top.length; i++){ const x = 120 + i*290;
-      await rIcone(ctx, top[i], x, 960, 240, i===0?RC.gd:null);
-      rTxt(ctx, top[i], x+120, 1270, { tam:40, max:270 });
-      rTxt(ctx, `${usos[top[i]]}×`, x+120, 1325, { tam:36, peso:600, cor:RC.gd }); }
-    if(faltam.length) { rTxt(ctx, `faltam ${faltam.length} pra fechar o LoL inteiro`, RW/2, 1520, { tam:44, peso:600, cor:RC.mut }); }
+    rTxt(ctx, maxU>1 ? "os mais escolhidos" : "alguns dos escolhidos", RW/2, 850, { tam:32, peso:600, fam:"b", cor:RC.mut });
+    const cw = 270, gap = Math.round((RW-160-cw*top.length)/Math.max(1,top.length-1)), x0 = top.length===3 ? 80 : (RW-(cw*top.length+40*(top.length-1)))/2;
+    for(let i=0; i<top.length; i++){ const x = top.length===3 ? x0 + i*(cw+gap) : x0 + i*(cw+40);
+      const hh = await rCarta(ctx, top[i], x, 885, cw, i===0?RC.gd:null);
+      rTxt(ctx, top[i], x+cw/2, 885+hh+56, { tam:40, max:cw+20 });
+      rTxt(ctx, `${usos[top[i]]}×`, x+cw/2, 885+hh+102, { tam:34, peso:600, cor:RC.gd }); }
+    if(faltam.length) rTxt(ctx, `faltam ${faltam.length} pra fechar o LoL inteiro`, RW/2, 1532, { tam:36, peso:600, fam:"b", cor:RC.mut });
   });
 
   // 7. convidados
@@ -1619,14 +1646,14 @@ function retroSlides(D){
   L.push(async function f(ctx){
     rFundo(ctx, "cv");
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rRotulo(ctx, "CONVIDADOS", 430, RC.cv);
-    rTxt(ctx, convList.length, RW/2, 700, { tam:240, cor:RC.cv });
-    rTxt(ctx, "convidados encararam o desafio", RW/2, 780, { tam:46, peso:600 });
+    rRotulo(ctx, "CONVIDADOS", 480, RC.cv);
+    rTxt(ctx, convList.length, RW/2, 700, { tam:200, cor:RC.cv });
+    rTxt(ctx, "convidados encararam o desafio", RW/2, 772, { tam:44, peso:600 });
     if(voltas.length){
-      rTxt(ctx, "quem mais voltou", RW/2, 920, { tam:34, peso:600, fam:"b", cor:RC.mut });
+      rTxt(ctx, "quem mais voltou", RW/2, 850, { tam:32, peso:600, fam:"b", cor:RC.mut });
       const l = voltas.slice(0,4);
       for(let i=0; i<l.length; i++){ const c = l[i], e = EPS.find(x => x.convidados.some(g => g.nome===c.nome));
-        await rLinha(ctx, 960 + i*170, { pos:i+1, champ: Object.keys(c.champs)[0] || rCampDe(e, c.nome), nome:c.nome, sub: rPlural(c.v,"vitória","vitórias"), valor: `${c.ap} EPs`, cor:RC.cv, destaque: c.ap===l[0].ap }); }
+        await rLinha(ctx, 885 + i*155, { pos:i+1, champ: Object.keys(c.champs)[0] || rCampDe(e, c.nome), nome:c.nome, sub: rPlural(c.v,"vitória","vitórias"), valor: `${c.ap} EPs`, cor:RC.cv, destaque: i===0 }); }
     }
   });
 
@@ -1634,15 +1661,15 @@ function retroSlides(D){
   L.push(async function f(ctx){
     rFundo(ctx, "gd");
     const duo = await retroImg(DUO);
-    if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(RW/2, 640, 190, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, RW/2-190, 450, 380, 380); ctx.restore();
-      ctx.strokeStyle = RC.gd; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(RW/2, 640, 196, 0, Math.PI*2); ctx.stroke(); }
+    if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(RW/2, 660, 160, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, RW/2-160, 500, 320, 320); ctx.restore();
+      ctx.strokeStyle = RC.gd; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(RW/2, 660, 166, 0, Math.PI*2); ctx.stroke(); }
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rTxt(ctx, `VALEU, ${RETRO_ANO}!`, RW/2, 1020, { tam:130, cor:RC.gd, esp:3 });
-    rTxt(ctx, `Obrigado aos ${convList.length} convidados`, RW/2, 1130, { tam:50, peso:600 });
-    rTxt(ctx, "e a todo mundo que assistiu", RW/2, 1195, { tam:50, peso:600 });
-    rRound(ctx, 140, 1360, RW-280, 170, 85); ctx.fillStyle = rA(RC.gd,.12); ctx.fill(); ctx.strokeStyle = rA(RC.gd,.5); ctx.lineWidth = 2; ctx.stroke();
-    rTxt(ctx, "placar completo em", RW/2, 1428, { tam:30, peso:600, fam:"b", cor:RC.mut });
-    rTxt(ctx, "mylennzy.pages.dev", RW/2, 1492, { tam:54, cor:RC.ink });
+    rTxt(ctx, `VALEU, ${RETRO_ANO}!`, RW/2, 990, { tam:130, cor:RC.gd, esp:3 });
+    rTxt(ctx, `Obrigado aos ${convList.length} convidados`, RW/2, 1090, { tam:50, peso:600 });
+    rTxt(ctx, "e a todo mundo que assistiu", RW/2, 1155, { tam:50, peso:600 });
+    rRound(ctx, 140, 1270, RW-280, 170, 85); ctx.fillStyle = rA(RC.gd,.12); ctx.fill(); ctx.strokeStyle = rA(RC.gd,.5); ctx.lineWidth = 2; ctx.stroke();
+    rTxt(ctx, "placar completo em", RW/2, 1338, { tam:30, peso:600, fam:"b", cor:RC.mut });
+    rTxt(ctx, "mylennzy.pages.dev", RW/2, 1402, { tam:54, cor:RC.ink });
   });
   return L;
 }
