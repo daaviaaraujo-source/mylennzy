@@ -830,6 +830,25 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .pa-g1{grid-template-columns:110px 1fr 170px}
 @media (max-width:640px){.pa-g1{grid-template-columns:100px 1fr}.pa-g1 .pa-dt{grid-column:1/-1}}
 .pa-ord{border-color:rgba(255,179,138,.5);color:#ffb38a}.pa-ord small{opacity:.8;font-weight:600;margin-left:4px}
+
+/* layout centralizado: topo, títulos e espaços iguais entre os blocos */
+.hx-row{margin:-46px 0 0 0;flex-direction:column;align-items:center;text-align:center;gap:10px}
+@media (max-width:640px){.hx-row{margin-top:-34px}}
+.hx-t{padding-bottom:0}
+.hx h1{margin:4px 0 10px}
+.hx-acts{justify-content:center}
+.sx{justify-content:center;text-align:center}
+.sx::before{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--ln),transparent)}
+.podio-h{justify-content:center;text-align:center}
+.vs{margin-bottom:0}
+main > .ult-f, main > .kp, main > .rt-cta-w, main > .pt{margin-top:14px}
+.ult-f{margin-bottom:0}
+.rt-cta-w{display:flex;gap:10px;align-items:stretch}
+.rt-cta-w .rt-cta{margin:0;flex:1}
+.rt-ano{flex:0 0 auto;padding:0 18px;border-radius:16px;border:1px solid rgba(230,185,74,.35);background:rgba(230,185,74,.06);color:var(--gold);font:inherit;font-family:var(--display);font-weight:700;letter-spacing:.02em;cursor:pointer;transition:border-color .2s,background .2s}
+.rt-ano:hover{border-color:rgba(230,185,74,.7);background:rgba(230,185,74,.12)}
+.rt-ano:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){.rt-cta-w{flex-direction:column}.rt-ano{min-height:46px}}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -1034,7 +1053,7 @@ function viewPublic(D){
     <div class="t"><b>${longa?fmt(longa.t):"—"}</b><span>partida mais longa${longa?` · EP ${longa.ep}`:""}</span></div>
     <div class="t dn"><b${topDano[0]?` title="${danoExato(topDano[0].dano)} de dano"`:""}>${topDano[0]?fmtDano(topDano[0].dano):"—"}</b><span>top dano${topDano[0]?` · ${esc(topDano[0].nome)} · EP ${topDano[0].danoEp}`:" dos convidados"}</span></div>
   </div>
-  <button type="button" class="rt-cta" data-act="retro"><span class="rt-cta-k">NOVO</span><b>Retrospectiva ${RETRO_ANO}</b><i aria-hidden="true">→</i></button>`;
+  ${(()=>{ const an=anosRetro(); return `<div class="rt-cta-w"><button type="button" class="rt-cta" data-act="retro" data-ano="${an[0]}"><span class="rt-cta-k">NOVO</span><b>Retrospectiva ${an[0]}</b><i aria-hidden="true">→</i></button>${an.slice(1).map(a=>`<button type="button" class="rt-ano" data-act="retro" data-ano="${a}">Retrospectiva ${a}</button>`).join("")}</div>`; })()}`;
   h += faixaProtocolos();
   const aba=abaAtual();
   h += `<nav class="abas" aria-label="Seções do site">${ABAS.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}${k==="indicacao"&&S.vot.length?`<i aria-hidden="true"></i>`:""}</a>`).join("")}</nav>`;
@@ -1333,7 +1352,9 @@ function faixaRecente(D){
   return `<div class="ult-f"><span>Último episódio <b>EP ${ult.ep}</b> · ${quandoFoi(diasDesde(ult.data))}</span>${doMes.length?`<span>Placar de ${nomeMes} <b class="M">${m}</b> x <b class="C">${c}</b></span>`:`<span>Nenhum episódio em ${nomeMes} ainda</span>`}</div>`;
 }
 // a retrospectiva usa só os episódios do ano dela (os sem data entram também)
-function retroEps(){ const l=S.eps.filter(e=>!dataOk(e.data)||e.data.startsWith(String(RETRO_ANO))); return l.length?l:S.eps; }
+// anos que têm episódio com data (o mais recente primeiro); a retrospectiva de cada ano usa só os episódios daquele ano
+function anosRetro(){ const a=[...new Set(S.eps.filter(e=>dataOk(e.data)).map(e=>+e.data.slice(0,4)))].sort((x,y)=>y-x); return a.length?a:[RETRO_ANO]; }
+function retroEps(ano){ const l=S.eps.filter(e=>dataOk(e.data)&&e.data.startsWith(String(ano))); return l.length?l:S.eps; }
 
 // renumera pelos dias: os episódios com data ficam em ordem de data; os sem data não saem do lugar
 function ordemPorData(eps){
@@ -1686,6 +1707,7 @@ async function saveEps(eps,msg){
 /* ---------- retrospectiva (imagens 1080x1920 pra story) ---------- */
 // tudo é desenhado na hora com os dados do banco, então a retrospectiva sempre acompanha o placar
 const RETRO_ANO = 2026;
+let RANO = RETRO_ANO; // ano da retrospectiva aberta
 const RW = 1080, RH = 1920;
 const RC = { bg:"#050608", ink:"#EDEFF3", mut:"#9BA3B0", line:"rgba(255,255,255,.09)", my:"#7FE3E9", gd:"#E6B94A", cv:"#F04635" };
 const rA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
@@ -1775,7 +1797,7 @@ async function rMoldura(ctx, n, total, sub){
   if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(116, cy, 36, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, 80, cy-36, 72, 72); ctx.restore();
     ctx.strokeStyle = RC.gd; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(116, cy, 37, 0, Math.PI*2); ctx.stroke(); }
   rTxt(ctx, "MYLENNZY 1v5 HACK", 172, cy-4, { tam:32, al:"left", max:600, esp:1 });
-  rTxt(ctx, sub || `RETROSPECTIVA ${RETRO_ANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
+  rTxt(ctx, sub || `RETROSPECTIVA ${RANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
   if(total>1) rTxt(ctx, `${n}/${total}`, RW-80, cy+10, { tam:28, peso:600, cor:RC.mut, al:"right" });
 }
 function rRotulo(ctx, s, y, cor=RC.gd){
@@ -1807,7 +1829,8 @@ const rCampDe = (e, nome) => { const g = e && e.convidados.find(x => x.nome===no
 const rJunta = l => l.length<2 ? (l[0]||"") : l.slice(0,-1).join(", ")+" e "+l[l.length-1];
 
 // cada slide é uma função que desenha no canvas (área útil: y 390 a 1540)
-function retroSlides(D){
+function retroSlides(D, op){
+  op = op || {}; const Dg = op.Dg || D;
   const { EPS, vM, vC, total, comTempo, usos, usados, faltam, convList, topDano } = D;
   const L = [];
   const banner = (document.querySelector(".hx-banner img")||{}).src || "";
@@ -1824,7 +1847,7 @@ function retroSlides(D){
       ctx.lineWidth = 12; ctx.strokeStyle = RC.bg; ctx.beginPath(); ctx.arc(RW/2, ay, 160, 0, Math.PI*2); ctx.stroke();
       ctx.lineWidth = 6; ctx.strokeStyle = RC.gd; ctx.beginPath(); ctx.arc(RW/2, ay, 155, 0, Math.PI*2); ctx.stroke(); }
     rTxt(ctx, "RETROSPECTIVA", RW/2, 1040, { tam:112, esp:4 });
-    rTxt(ctx, String(RETRO_ANO), RW/2, 1200, { tam:170, cor:RC.gd, esp:8 });
+    rTxt(ctx, String(RANO), RW/2, 1200, { tam:170, cor:RC.gd, esp:8 });
     rTxt(ctx, "MYLENNZY 1v5 HACK", RW/2, 1276, { tam:40, peso:600, cor:RC.mut, esp:6 });
     const st = [[EPS.length,"episódios"],[usados.length,"campeões"],[convList.length,"convidados"]];
     st.forEach(([n,l], i) => { const x = 80 + i*((RW-160)/3) + (RW-160)/6;
@@ -1912,7 +1935,7 @@ function retroSlides(D){
       const hh = await rCarta(ctx, top[i], x, 885, cw, i===0?RC.gd:null);
       rTxt(ctx, top[i], x+cw/2, 885+hh+56, { tam:40, max:cw+20 });
       rTxt(ctx, `${usos[top[i]]}×`, x+cw/2, 885+hh+102, { tam:34, peso:600, cor:RC.gd }); }
-    if(faltam.length) rTxt(ctx, `faltam ${faltam.length} pra fechar o LoL inteiro`, RW/2, 1532, { tam:36, peso:600, fam:"b", cor:RC.mut });
+    rTxt(ctx, `no geral, ${Dg.usados.length} de ${Dg.usados.length+Dg.faltam.length} campeões já foram de hack`, RW/2, 1532, { tam:36, peso:600, fam:"b", cor:RC.mut });
   });
 
   // 7. convidados
@@ -1931,20 +1954,63 @@ function retroSlides(D){
     }
   });
 
-  // 8. encerramento
-  L.push(async function f(ctx){
+  // 8. encerramento do ano (no ano mais recente, quem fecha é o placar geral)
+  if(!op.geral) L.push(async function f(ctx){
     rFundo(ctx, "gd");
     const duo = await retroImg(DUO);
     if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(RW/2, 660, 160, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, RW/2-160, 500, 320, 320); ctx.restore();
       ctx.strokeStyle = RC.gd; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(RW/2, 660, 166, 0, Math.PI*2); ctx.stroke(); }
     await rMoldura(ctx, L.indexOf(f)+1, L.length);
-    rTxt(ctx, `VALEU, ${RETRO_ANO}!`, RW/2, 990, { tam:130, cor:RC.gd, esp:3 });
+    rTxt(ctx, `VALEU, ${RANO}!`, RW/2, 990, { tam:130, cor:RC.gd, esp:3 });
     rTxt(ctx, `Obrigado aos ${convList.length} convidados`, RW/2, 1090, { tam:50, peso:600 });
     rTxt(ctx, "e a todo mundo que assistiu", RW/2, 1155, { tam:50, peso:600 });
     rRound(ctx, 140, 1270, RW-280, 170, 85); ctx.fillStyle = rA(RC.gd,.12); ctx.fill(); ctx.strokeStyle = rA(RC.gd,.5); ctx.lineWidth = 2; ctx.stroke();
     rTxt(ctx, "placar completo em", RW/2, 1338, { tam:30, peso:600, fam:"b", cor:RC.mut });
     rTxt(ctx, "mylennzy.pages.dev", RW/2, 1402, { tam:54, cor:RC.ink });
   });
+
+  // apuração geral (só na retrospectiva do ano mais recente): pódios de todas as temporadas e o placar de tudo
+  if(op.geral){
+    const rapG = Dg.convList.filter(c => c.best).sort((a,b) => secs(a.best)-secs(b.best) || b.v-a.v || a.nome.localeCompare(b.nome)).slice(0,3);
+    if(rapG.length) L.push(async function f(ctx){
+      rFundo(ctx, "cv"); await rSplash(ctx, rapG[0].bestCh);
+      await rMoldura(ctx, L.indexOf(f)+1, L.length);
+      rRotulo(ctx, "GERAL · MAIS RÁPIDOS", 480, RC.gd);
+      rTxt(ctx, "todas as temporadas, desde o EP 1", RW/2, 566, { tam:36, peso:600, fam:"b", cor:RC.mut });
+      await rPodio(ctx, rapG.map(c => ({ valor: rTempo(c.best), nome:c.nome, ch:c.bestCh, ep:c.bestEp })), RC.cv);
+    });
+    const danG = Dg.topDano.slice(0,3);
+    if(danG.length) L.push(async function f(ctx){
+      rFundo(ctx, "cv"); await rSplash(ctx, danG[0].danoCh);
+      await rMoldura(ctx, L.indexOf(f)+1, L.length);
+      rRotulo(ctx, "GERAL · TOP DANO", 480, RC.gd);
+      rTxt(ctx, "todas as temporadas, desde o EP 1", RW/2, 566, { tam:36, peso:600, fam:"b", cor:RC.mut });
+      await rPodio(ctx, danG.map(c => ({ valor: fmtDano(c.dano), nome:c.nome, ch:c.danoCh, ep:c.danoEp })), RC.cv);
+    });
+    L.push(async function f(ctx){
+      const { vM:gm, vC:gc, total:gt, EPS:ge, convList:gcv } = Dg;
+      rFundo(ctx);
+      await rMoldura(ctx, L.indexOf(f)+1, L.length);
+      rRotulo(ctx, "PLACAR GERAL", 480);
+      const anos = ge.filter(e=>dataOk(e.data)).map(e=>+e.data.slice(0,4));
+      rTxt(ctx, anos.length && Math.min(...anos)!==RANO ? `de ${Math.min(...anos)} até hoje · ${rPlural(ge.length,"episódio","episódios")}` : `${rPlural(ge.length,"episódio","episódios")} até hoje`, RW/2, 566, { tam:36, peso:600, fam:"b", cor:RC.mut });
+      rTxt(ctx, "MYLENNZY", 290, 690, { tam:40, cor:RC.my, esp:3 });
+      rTxt(ctx, "CONVIDADOS", 790, 690, { tam:40, cor:RC.cv, esp:3 });
+      rTxt(ctx, gm, 290, 920, { tam:250, cor:RC.my, max:440 });
+      rTxt(ctx, gc, 790, 920, { tam:250, cor:RC.cv, max:440 });
+      rTxt(ctx, "x", RW/2, 860, { tam:70, cor:RC.mut });
+      const pM = gt ? gm/gt : .5, bx = 80, bw = RW-160;
+      rRound(ctx, bx, 1000, bw, 22, 11); ctx.fillStyle = RC.cv; ctx.fill();
+      rRound(ctx, bx, 1000, Math.max(22, bw*pM), 22, 11); ctx.fillStyle = RC.my; ctx.fill();
+      rTxt(ctx, pct(gm,gt), bx, 1076, { tam:34, peso:700, fam:"b", cor:RC.my, al:"left" });
+      rTxt(ctx, pct(gc,gt), bx+bw, 1076, { tam:34, peso:700, fam:"b", cor:RC.cv, al:"right" });
+      const dif = Math.abs(gm-gc);
+      rTxt(ctx, gm>gc ? `Mylennzy na frente por ${rPlural(dif,"vitória","vitórias")}` : gc>gm ? `Convidados na frente por ${rPlural(dif,"vitória","vitórias")}` : "Empate no placar geral", RW/2, 1200, { tam:56, cor: gm>gc?RC.my:gc>gm?RC.cv:RC.ink });
+      ctx.fillStyle = RC.line; ctx.fillRect(240, 1290, RW-480, 2);
+      rTxt(ctx, `VALEU, ${RANO}!`, RW/2, 1420, { tam:100, cor:RC.gd, esp:3 });
+      rTxt(ctx, `Obrigado aos ${gcv.length} convidados e a todo mundo que assistiu`, RW/2, 1492, { tam:36, peso:600, fam:"b", cor:RC.ink });
+    });
+  }
   return L;
 }
 
@@ -1961,11 +2027,11 @@ async function retroDesenhar(i){
   }
   R.blobs[i] = blob; R.urls[i] = URL.createObjectURL(blob);
 }
-async function abrirRetro(fab, nome, rotulo){
+async function abrirRetro(fab, nome, rotulo, ano){
   if(R.aberto) return;
-  fab = typeof fab==="function" ? fab : null; R.nome = nome || `mylennzy-retrospectiva-${RETRO_ANO}`;
+  fab = typeof fab==="function" ? fab : null; RANO = ano || anosRetro()[0]; R.nome = nome || `mylennzy-retrospectiva-${RANO}`;
   R.aberto = true; R.i = 0; R.urls.forEach(u => URL.revokeObjectURL(u)); R.urls = []; R.blobs = [];
-  const ov = document.createElement("div"); ov.className = "rt"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",rotulo||`Retrospectiva ${RETRO_ANO}`);
+  const ov = document.createElement("div"); ov.className = "rt"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",rotulo||`Retrospectiva ${RANO}`);
   ov.innerHTML = `<div class="rt-box"><div class="rt-prog"></div>
     <div class="rt-frame"><img class="rt-img" alt=""><div class="rt-load">Montando as imagens…</div>
       <button type="button" class="rt-nav rt-prev" data-rt="prev" aria-label="Anterior"></button><button type="button" class="rt-nav rt-next" data-rt="next" aria-label="Próxima"></button></div>
@@ -1977,7 +2043,7 @@ async function abrirRetro(fab, nome, rotulo){
   // espera os dados do banco e as fontes
   for(let k=0; k<40 && !S.fromDb; k++) await new Promise(r => setTimeout(r, 100));
   try{ await Promise.all(["700 60px \"Chakra Petch\"","600 60px \"Chakra Petch\"","600 30px \"Nunito Sans\"","700 30px \"Nunito Sans\""].map(f => document.fonts.load(f))); }catch(_){}
-  R.slides = fab ? fab() : retroSlides(compute(retroEps())); R.n = R.slides.length;
+  R.slides = fab ? fab() : retroSlides(compute(retroEps(RANO)), { geral: RANO===anosRetro()[0] && S.eps.some(e=>dataOk(e.data)), Dg: compute() }); R.n = R.slides.length;
   if(R.n===1){ const t=ov.querySelector('[data-rt="todas"]'); if(t) t.remove(); const bb=ov.querySelector('[data-rt="baixar"]'); if(bb) bb.textContent="Baixar"; }
   ov.querySelector(".rt-prog").innerHTML = R.slides.map(() => "<i><b></b></i>").join("");
   R.el = 0; R.pausa = false; R.last = performance.now(); const ciclo = R.ciclo = (R.ciclo||0)+1; requestAnimationFrame(ts => retroTick(ts, ciclo));
@@ -1988,7 +2054,7 @@ async function abrirRetro(fab, nome, rotulo){
 function retroMostrar(){
   const ov = document.querySelector(".rt"); if(!ov) return;
   const img = ov.querySelector(".rt-img"), ok = !!R.urls[R.i];
-  ov.querySelector(".rt-load").hidden = ok; if(ok){ img.src = R.urls[R.i]; img.alt = `Retrospectiva ${RETRO_ANO}, imagem ${R.i+1} de ${R.n}`; }
+  ov.querySelector(".rt-load").hidden = ok; if(ok){ img.src = R.urls[R.i]; img.alt = `Retrospectiva ${RANO}, imagem ${R.i+1} de ${R.n}`; }
   ov.querySelectorAll(".rt-prog i").forEach((el, k) => { el.className = k<R.i ? "f" : k===R.i ? "a" : ""; el.firstChild && (el.firstChild.style.width = k<R.i ? "100%" : k===R.i ? Math.min(100, R.el/R.dur*100)+"%" : "0%"); });
   ov.querySelector(".rt-prev").disabled = R.i===0; ov.querySelector(".rt-next").disabled = R.i===R.n-1;
   ov.querySelectorAll(".rt-b").forEach(b => b.disabled = !ok || (b.dataset.rt==="todas" && R.urls.filter(Boolean).length<R.n));
@@ -2015,7 +2081,7 @@ function retroSegurar(fr){
 function fecharRetro(){
   const ov = document.querySelector(".rt"); if(ov) ov.remove(); R.aberto = false;
   if(!document.querySelector(".pa-modal") && !(document.getElementById("champpop")||{hidden:true}).hidden===false) document.documentElement.classList.remove("pa-trava");
-  if(location.hash==="#retrospectiva") history.replaceState(null, "", location.pathname + location.search);
+  if(/^#retrospectiva/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   const b = document.querySelector('[data-act="retro"]'); if(b) b.focus({preventScroll:true});
 }
 const retroNome = i => R.n===1 ? `${R.nome}.jpg` : `${R.nome}-${i+1}.jpg`;
@@ -2116,7 +2182,7 @@ document.addEventListener("click", async e => {
   if(act==="conv"){ S.verConv=!S.verConv; render(); return; }
   if(act==="chtab"){ S.chTab=b.dataset.k; atualizarGrade(); return; }
   if(act==="barra"){ abrirPrevBarra(); return; }
-  if(act==="retro"){ abrirRetro(); return; }
+  if(act==="retro"){ abrirRetro(null,null,null,+b.dataset.ano||undefined); return; }
   if(act==="convp"){ abrirConvidado(b.dataset.n); return; }
   if(act==="ordenar"){ const mud=foraDeOrdem(S.eps); if(!mud.length) return;
     const ex=mud.slice(0,6).map(e=>`EP ${e.antes} → EP ${e.ep} (${fmtData(e.data)})`).join("\n");
@@ -2197,8 +2263,9 @@ document.addEventListener("click", async e => {
 // a página (e a barra do OBS) aparece na hora com os dados embutidos, sem esperar o Firebase
 render();
 carregarDD().then(ok=>{ if(ok) render(); });
-addEventListener("hashchange",()=>{ if(location.hash==="#retrospectiva"){ if(!NA_ADMIN) abrirRetro(); return; } const cv=convDoHash(); if(cv && !NA_ADMIN){ abrirConvidado(cv,true); return; } render(); });
-if(!NA_ADMIN && location.hash==="#retrospectiva") setTimeout(abrirRetro, 300);
+const anoDoHash = () => { const m=location.hash.match(/^#retrospectiva(?:-(\d{4}))?$/); return m ? (+m[1]||anosRetro()[0]) : 0; };
+addEventListener("hashchange",()=>{ if(anoDoHash()){ if(!NA_ADMIN) abrirRetro(null,null,null,anoDoHash()); return; } const cv=convDoHash(); if(cv && !NA_ADMIN){ abrirConvidado(cv,true); return; } render(); });
+if(!NA_ADMIN && anoDoHash()) setTimeout(()=>abrirRetro(null,null,null,anoDoHash()), 300);
 // link de convidado: abre quando os dados do banco chegarem (ou com os embutidos, se o banco demorar)
 if(!NA_ADMIN && convDoHash()){ const cv=convDoHash(); let feito=false; const tenta=()=>{ if(feito) return; feito=true; abrirConvidado(cv,true) || toast("Convidado não encontrado."); };
   const t0=Date.now(), espera=setInterval(()=>{ if(S.fromDb || Date.now()-t0>4000){ clearInterval(espera); tenta(); } },150); }
