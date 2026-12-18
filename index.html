@@ -775,6 +775,60 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .rt-b:disabled{opacity:.45;cursor:default}
 .rt-share{background:var(--gold);color:#000;border-color:var(--gold)}
 @media (max-width:560px){.rt-box{padding:8px 6px}.rt-frame{height:min(calc(100dvh - 104px),calc((100vw - 12px)*16/9))}.rt-b{padding:0 12px;font-size:.85rem}}
+
+/* último EP e placar do mês */
+.ult-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:12px 0 0;font-size:.86rem;color:var(--mut2)}
+.ult-f span{background:rgba(255,255,255,.035);border:1px solid var(--ln);border-radius:999px;padding:6px 14px}
+.ult-f b{color:var(--ink)}.ult-f b.M{color:var(--mz)}.ult-f b.C{color:var(--cv)}
+.ep-d{display:block;font-family:var(--body,inherit);font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--mut2);margin-top:2px}
+/* gráfico do placar */
+.gpl{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:14px 16px 10px;margin:0 0 16px}
+.gpl-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:6px}
+.gpl-h b{font-family:var(--display);font-size:.95rem}.gpl-h span{font-size:.82rem;color:var(--mut2)}
+.gpl svg{display:block;width:100%;height:auto;overflow:visible}
+.gpl-g{stroke:rgba(255,255,255,.07);stroke-width:1}
+.gpl-t{fill:var(--mut2);font-size:13px;font-family:var(--body,inherit)}
+.gpl-l{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.gpl-l.M{stroke:var(--mz)}.gpl-l.C{stroke:var(--cv)}
+.gpl-d.M{fill:var(--mz)}.gpl-d.C{fill:var(--cv)}
+.gpl-v{font-family:var(--display);font-weight:700;font-size:20px}.gpl-v.M{fill:var(--mz)}.gpl-v.C{fill:var(--cv)}
+.gpl-hv rect{fill:transparent}.gpl-hv rect:hover{fill:rgba(255,255,255,.05)}
+.gpl-lg{display:flex;gap:16px;font-size:.8rem;color:var(--mut2);margin-top:4px}
+.gpl-lg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.gpl-lg .M::before{background:var(--mz)}.gpl-lg .C::before{background:var(--cv)}
+/* nome do convidado clicável */
+.cv-lk{all:unset;cursor:pointer;border-radius:4px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.22);text-underline-offset:3px;transition:text-decoration-color .2s,color .2s}
+.cv-lk:hover{text-decoration-color:currentColor;color:#fff}
+.cv-lk:focus-visible{outline:2px solid var(--mz);outline-offset:2px}
+.pd-n .cv-lk{text-decoration:none}
+/* janela do convidado */
+.cv-box{grid-template-rows:auto auto auto 1fr;position:relative;isolation:isolate}
+.cv-box::before{content:"";position:absolute;inset:0 0 auto 0;height:210px;z-index:-1;border-radius:20px 20px 0 0;background:linear-gradient(180deg,rgba(10,13,18,.55),#0A0D12),var(--sp) center 18%/cover no-repeat;opacity:.9}
+.cv-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cv-st div{background:rgba(10,13,18,.75);border:1px solid var(--ln);border-radius:12px;padding:8px 6px;text-align:center;display:grid;gap:2px}
+.cv-st b{font-family:var(--display);font-size:1.05rem;white-space:nowrap}.cv-st span{font-size:.68rem;color:var(--mut2)}
+.cv-acts{display:flex;justify-content:flex-end}
+.cp-ep .ep-r .dn{color:#ffb38a}
+@media (max-width:560px){.cv-st{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* AO VIVO no topo */
+.hx-tag.vivo{color:#fff;background:rgba(240,70,53,.16);border:1px solid rgba(240,70,53,.55);border-radius:999px;padding:5px 12px 5px 10px;letter-spacing:.12em}
+.hx-tag.vivo a{color:#fff;text-decoration:underline;text-underline-offset:3px;letter-spacing:.06em}
+/* votação pelo chat */
+.vt-num{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-right:7px;border-radius:6px;background:rgba(127,227,233,.14);color:var(--mz);font-family:var(--display);font-size:.78rem;vertical-align:1px}
+.vt-chat{display:block;margin-top:6px;font-size:.85rem;color:var(--mut2)}
+/* painel: live e backup */
+.lv-l{display:grid;gap:8px;margin:10px 0}
+.lv-r{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:8px;align-items:end}
+@media (max-width:640px){.lv-r{grid-template-columns:1fr 1fr}.lv-r .pa-f:first-child{grid-column:1/-1}}
+.lv-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.lv-st div{background:rgba(255,255,255,.035);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.lv-s{font-size:.8rem;color:var(--mut2)}.lv-s.ok{color:#7be38f}.lv-s.no{color:#ffb38a}
+.bk-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.bk-l li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.035);border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 14px}
+.bk-l li div{display:grid;gap:2px;min-width:0}.bk-l li span{font-size:.8rem;color:var(--mut2)}
+.bk-up{cursor:pointer}
+.pa-g1{grid-template-columns:110px 1fr 170px}
+@media (max-width:640px){.pa-g1{grid-template-columns:100px 1fr}.pa-g1 .pa-dt{grid-column:1/-1}}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -820,7 +874,7 @@ const DOC = "torneio/mylennzy";
 
 // Formato: convidados = [{nome, campeoes:[...]}]. Aceita o formato antigo (listas separadas).
 function normEp(e){
-  const x={ep:e.ep,titulo:e.titulo||"",partidas:e.partidas||[],video:e.video||"",video2:e.video2||""};
+  const x={ep:e.ep,titulo:e.titulo||"",partidas:e.partidas||[],video:e.video||"",video2:e.video2||"",data:/^\d{4}-\d{2}-\d{2}$/.test(e.data||"")?e.data:""};
   const cv=e.convidados||[];
   if(cv.length && typeof cv[0]==="object") x.convidados=cv.map(g=>({nome:g.nome,campeoes:g.campeoes||[]}));
   else { const ch=e.campeoes||[]; x.convidados = cv.length===ch.length ? cv.map((n,i)=>({nome:n,campeoes:[ch[i]]})) : cv.map(n=>({nome:n,campeoes:cv.length===1?ch:[]})); }
@@ -845,8 +899,8 @@ const champKey = s => String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
 const CHAMP_BY_KEY = Object.fromEntries(CHAMPS.map(c=>[champKey(c),c]));
 
 /* ---------- estatísticas ---------- */
-function compute(){
-  const EPS = S.eps.slice().sort((a,b)=>a.ep-b.ep);
+function compute(lista){
+  const EPS = (lista||S.eps).slice().sort((a,b)=>a.ep-b.ep);
   const partidas = EPS.flatMap(e => e.partidas.map((p,i) => ({...p, ep:e.ep, n:i+1, multi:e.partidas.length>1, e})));
   const vM = partidas.filter(p=>p.v==="M").length, vC = partidas.filter(p=>p.v==="C").length, total = partidas.length;
   const comTempo = partidas.filter(p=>p.t).sort((a,b)=>secs(a.t)-secs(b.t));
@@ -969,6 +1023,7 @@ function viewPublic(D){
     <div class="vs-bar" aria-hidden="true"><i style="--w:${pM}%"></i><span style="--w:${pM}%"></span></div>
     <p class="vs-lead">${lider}</p>
   </section>
+  ${faixaRecente(D)}
   <div class="kp">
     <div><b data-count="${EPS.length}">${numC(EPS.length)}</b><span>episódios</span></div>
     <div><b data-count="${total}">${numC(total)}</b><span>partidas</span></div>
@@ -997,14 +1052,14 @@ function abaRanking(D){
   const ord=[1,0,2];
   h += `<h2 class="sx sx-aba">Ranking dos convidados</h2>`;
   // dois pódios: mais rápidos (esquerda) e mais dano (direita)
-  const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(c.bestCh||primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
-  const podDano = `<div class="pd pd-dn">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; const ch=c.danoCh||primeiroCampeao(c); return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(ch)}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${esc(c.nome)}</span><span class="pd-ch">${esc(ch||"Campeão não informado")}</span><span class="pd-epb">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
+  const podTempo = `<div class="pd">` + ord.map(i=>{ const c=vencedores[i]; if(!c) return ""; return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(c.bestCh||primeiroCampeao(c))}')"><span class="pd-pos">${i+1}</span><span class="pd-t">${fmt(c.best)}</span><span class="pd-n">${linkConv(c.nome)}</span><span class="pd-ch">${esc(champsOf(c))}</span><div class="pd-s"><span><b>${c.v}</b>vit.</span><span><b>${c.ap}</b>ep.</span><span><b>${pct(c.v,c.part)}</b>wr</span></div><span class="pd-ep">EP ${c.bestEp}</span></div>`; }).join("") + `</div>`;
+  const podDano = `<div class="pd pd-dn">` + ord.map(i=>{ const c=topDano[i]; if(!c) return ""; const ch=c.danoCh||primeiroCampeao(c); return `<div class="pd-c pd${i+1}" style="--sp:url('${chLoad(ch)}')"><span class="pd-pos">${i+1}</span><span class="pd-t" title="${danoExato(c.dano)} de dano">${fmtDano(c.dano)}</span><span class="pd-n">${linkConv(c.nome)}</span><span class="pd-ch">${esc(ch||"Campeão não informado")}</span><span class="pd-epb">EP ${c.danoEp}</span></div>`; }).join("") + `</div>`;
   h += topDano.length
     ? `<div class="podios"><section class="podio"><h3 class="podio-h">Mais rápidos <small>menor tempo de vitória</small></h3>${podTempo}</section><section class="podio"><h3 class="podio-h">Mais dano <small>maior dano numa partida</small></h3>${podDano}</section></div>`
     : podTempo;
   const resto = vencedores.slice(3);
-  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v} ${c.v===1?"vitória":"vitórias"} · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
-  const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${esc(c.nome)}<small>${esc(champsOf(c))}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
+  const linhaV=(c,i)=>`<li><span class="rk-p">${String(i+4).padStart(2,"0")}</span><span class="rk-n">${linkConv(c.nome)}<small>${esc(champsOf(c))} · EP ${c.bestEp}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s">${c.v} ${c.v===1?"vitória":"vitórias"} · ${pct(c.v,c.part)}</span><span class="rk-t">${fmt(c.best)}</span></li>`;
+  const linhaP=c=>`<li><span class="rk-p">✕</span><span class="rk-n">${linkConv(c.nome)}<small>${esc(champsOf(c))}${c.dano?` · ${fmtDano(c.dano)} de dano`:""}</small></span><span class="rk-s"></span><span class="rk-t">${c.ap} ${c.ap===1?"ep.":"eps."}</span></li>`;
   h += `<div class="duas">
     <div class="col perd"><div class="col-h"><b>Ainda não venceram</b><span>${semVit.length}</span></div><ol class="rk">${(S.rkTodos.perd?semVit:semVit.slice(0,10)).map(linhaP).join("")||`<li class="vz">Todo mundo já venceu pelo menos uma.</li>`}</ol>${verTodos("perd",semVit.length)}</div>
     <div class="col venc"><div class="col-h"><b>Vencedores</b><span>${resto.length}</span></div><ol class="rk">${(S.rkTodos.venc?resto:resto.slice(0,10)).map(linhaV).join("")||`<li class="vz">Só o pódio venceu até agora.</li>`}</ol>${verTodos("venc",resto.length)}</div>
@@ -1031,8 +1086,8 @@ function abaEpisodios(D){
   // episódios: os últimos em cartões, o resto abre embaixo
   const ult=EPS.slice().reverse();
   // a arte do campeão só baixa quando o cartão chega perto da tela (ligarSplashes)
-  const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
-  h += `<h2 class="sx sx-aba">Episódios <small class="sx-c">${ult.length}</small></h2><div class="eps2">${(S.epTodos?ult:ult.slice(0,12)).map(card).join("")}</div>${ult.length>12?`<button type="button" class="ver-todos" data-act="eptodos">${S.epTodos?"Mostrar menos":`Ver todos os episódios (${ult.length})`}</button>`:""}`;
+  const card=e=>`<article class="ep" data-sp="${esc(chSplash(epChamps(e)[0]))}"><div class="ep-h"><span>EP ${e.ep}${dataOk(e.data)?`<small class="ep-d">${fmtData(e.data)}</small>`:""}</span>${e.partidas.map(p=>`<i class="${p.v}" title="${who(p.v)}"></i>`).join("")}</div><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}</div>${botoesVideo(e)}</article>`;
+  h += `<h2 class="sx sx-aba">Episódios <small class="sx-c">${ult.length}</small></h2>${graficoPlacar(EPS)}<div class="eps2">${(S.epTodos?ult:ult.slice(0,12)).map(card).join("")}</div>${ult.length>12?`<button type="button" class="ver-todos" data-act="eptodos">${S.epTodos?"Mostrar menos":`Ver todos os episódios (${ult.length})`}</button>`:""}`;
   return h;
 }
 // indicação: votação à esquerda, formulário à direita (no celular, um embaixo do outro)
@@ -1040,9 +1095,9 @@ function abaIndicacao(){
   return `<div class="ind2"><div class="ind2-c">${secaoVotacao()}</div><div class="ind2-c">${formIndicacao()}</div></div>`;
 }
 const ABAS=[["ranking","Ranking"],["campeoes","Campeões"],["episodios","Episódios"],["indicacao","Indicação"]];
-const ABAS_ADM=[["episodios","Episódios"],["protocolos","Protocolos"],["indicacoes","Indicações"]];
+const ABAS_ADM=[["episodios","Episódios"],["protocolos","Protocolos"],["indicacoes","Indicações"],["backup","Backup"]];
 // no /admin as abas são outras; o endereço guarda a aba (#protocolos etc.)
-function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)), l=NA_ADMIN?ABAS_ADM:ABAS; return l.some(a=>a[0]===k)?k:l[0][0]; }
+function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)), l=NA_ADMIN?ABAS_ADM:ABAS; if(l.some(a=>a[0]===k)){ S.ultAba=k; return k; } return S.ultAba&&l.some(a=>a[0]===S.ultAba)?S.ultAba:l[0][0]; }
 let SPLASH_IO=null;
 function ligarSplashes(){
   const cards=document.querySelectorAll(".ep[data-sp]");
@@ -1130,11 +1185,11 @@ function secaoVotacao(){
   const ord=votou ? ops.slice().sort((a,b)=>n(b.id)-n(a.id)) : ops;
   return `<h2 class="sx sx-aba">Votação <small class="sx-c">quem encara o Mylennzy?</small></h2>
   <section class="vt" aria-label="Votação">
-    <p class="vt-d">${votou ? `Voto registrado! Você pode votar de novo amanhã. <b>${tot}</b> ${tot===1?"voto":"votos"} até agora.` : "Escolha quem você quer ver encarando o Mylennzy. Vale <b>1 voto por dia</b>."}</p>
+    <p class="vt-d">${votou ? `Voto registrado! Você pode votar de novo amanhã. <b>${tot}</b> ${tot===1?"voto":"votos"} até agora.` : "Escolha quem você quer ver encarando o Mylennzy. Vale <b>1 voto por dia</b>."}${chatLigado()?` <span class="vt-chat">Na live, dá pra votar pelo chat: <b>!voto 1</b>, <b>!voto 2</b>…</span>`:""}</p>
     <ol class="vt-l">${ord.map(o=>{ const p=tot?Math.round(n(o.id)*100/tot):0;
       return `<li class="vt-i${votou?" res":""}${meu===o.id?" meu":""}"${votou?` style="--p:${p}%"`:""}>
         <img src="${chImg(o.campeao)}" alt="" loading="lazy" width="48" height="48" onerror="this.style.visibility='hidden'">
-        <div class="vt-n"><b>${esc(o.nick)}</b><span>${esc(o.campeao)}${o.live?` · <a href="${esc(o.live)}" target="_blank" rel="noopener noreferrer">${liveNome(o.live)}</a>`:""}</span></div>
+        <div class="vt-n"><b>${chatLigado()?`<span class="vt-num">${ops.indexOf(o)+1}</span>`:""}${esc(o.nick)}</b><span>${esc(o.campeao)}${o.live?` · <a href="${esc(o.live)}" target="_blank" rel="noopener noreferrer">${liveNome(o.live)}</a>`:""}</span></div>
         ${votou ? `<div class="vt-p"><b>${p}%</b><small>${n(o.id)} ${n(o.id)===1?"voto":"votos"}</small></div>` : `<button type="button" class="hbtn vt-b" data-act="votar" data-id="${esc(o.id)}"${S.votando?" disabled":""}>Votar</button>`}
       </li>`; }).join("")}</ol>
   </section>`;
@@ -1260,9 +1315,207 @@ function animarNumeros(){
   requestAnimationFrame(passo);
 }
 
+/* ---------- datas dos episódios ---------- */
+const DOC_HIST = "torneio/historico", DOC_CANAIS = "torneio/canais", DOC_CHAT = "torneio/chatvoto";
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const dataOk = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
+function fmtData(s){ if(!dataOk(s)) return ""; const [a,m,d]=s.split("-").map(Number); return `${d} ${MESES[m-1].slice(0,3)} ${a}`; }
+function fmtDataLonga(s){ if(!dataOk(s)) return ""; const [a,m,d]=s.split("-").map(Number); return `${d} de ${MESES[m-1]} de ${a}`; }
+function diasDesde(s){ if(!dataOk(s)) return null; return Math.round((Date.parse(hojeSP()+"T12:00:00Z")-Date.parse(s+"T12:00:00Z"))/864e5); }
+const quandoFoi = n => n===null ? "" : n<=0 ? "hoje" : n===1 ? "ontem" : n<30 ? `há ${n} dias` : n<60 ? "há 1 mês" : n<365 ? `há ${Math.floor(n/30)} meses` : n<730 ? "há 1 ano" : `há ${Math.floor(n/365)} anos`;
+// último episódio e placar do mês (só aparece quando os episódios têm data)
+function faixaRecente(D){
+  const comData=D.EPS.filter(e=>dataOk(e.data)); if(!comData.length) return "";
+  const ult=comData.slice().sort((a,b)=>b.data.localeCompare(a.data)||b.ep-a.ep)[0];
+  const mes=hojeSP().slice(0,7), doMes=comData.filter(e=>e.data.startsWith(mes)).flatMap(e=>e.partidas);
+  const m=doMes.filter(p=>p.v==="M").length, c=doMes.filter(p=>p.v==="C").length, nomeMes=MESES[+mes.slice(5)-1];
+  return `<div class="ult-f"><span>Último episódio <b>EP ${ult.ep}</b> · ${quandoFoi(diasDesde(ult.data))}</span>${doMes.length?`<span>Placar de ${nomeMes} <b class="M">${m}</b> x <b class="C">${c}</b></span>`:`<span>Nenhum episódio em ${nomeMes} ainda</span>`}</div>`;
+}
+// a retrospectiva usa só os episódios do ano dela (os sem data entram também)
+function retroEps(){ const l=S.eps.filter(e=>!dataOk(e.data)||e.data.startsWith(String(RETRO_ANO))); return l.length?l:S.eps; }
+
+/* ---------- gráfico da evolução do placar ---------- */
+function graficoPlacar(EPS){
+  const pts=[]; let m=0,c=0;
+  EPS.forEach(e=>e.partidas.forEach(p=>{ if(p.v==="M") m++; else c++; pts.push({ep:e.ep,m,c}); }));
+  if(pts.length<2) return "";
+  const W=1000,H=250,L=44,Rr=70,T=14,B=30, max=Math.max(m,c,1), n=pts.length;
+  const x=i=>L+(W-L-Rr)*i/(n-1), y=v=>T+(H-T-B)*(1-v/max);
+  const linha=k=>"M"+pts.map((p,i)=>`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("L");
+  const passo=max>40?10:max>16?5:2, grades=[]; for(let v=0; v<=max; v+=passo) grades.push(v);
+  // quem estava na frente e desde quando
+  let virada=null, lado=0; pts.forEach(p=>{ const s=Math.sign(p.m-p.c); if(s && s!==lado){ lado=s; virada=p; } });
+  const ticks=[...new Set([0,Math.round((n-1)/4),Math.round((n-1)/2),Math.round(3*(n-1)/4),n-1])];
+  // faixa invisível por episódio pra mostrar o placar ao passar o dedo/mouse
+  const porEp=[]; pts.forEach((p,i)=>{ const u=porEp[porEp.length-1]; if(u&&u.ep===p.ep){ u.f=i; u.p=p; } else porEp.push({ep:p.ep,i,f:i,p}); });
+  const lider = !virada ? "Placar empatado" : virada.m>virada.c ? `Mylennzy na frente desde o EP ${virada.ep}` : `Convidados na frente desde o EP ${virada.ep}`;
+  return `<section class="gpl" aria-label="Evolução do placar">
+    <div class="gpl-h"><b>Evolução do placar</b><span>${lider}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vitórias acumuladas por episódio: Mylennzy ${m}, convidados ${c}">
+      ${grades.map(v=>`<line class="gpl-g" x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="gpl-t" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("")}
+      ${ticks.map(i=>`<text class="gpl-t" x="${x(i)}" y="${H-8}" text-anchor="middle">EP ${pts[i].ep}</text>`).join("")}
+      <path class="gpl-l C" d="${linha("c")}"/><path class="gpl-l M" d="${linha("m")}"/>
+      <circle class="gpl-d M" cx="${x(n-1)}" cy="${y(m)}" r="5"/><circle class="gpl-d C" cx="${x(n-1)}" cy="${y(c)}" r="5"/>
+      <text class="gpl-v M" x="${x(n-1)+12}" y="${y(m)+(m>=c?-2:12)}">${m}</text><text class="gpl-v C" x="${x(n-1)+12}" y="${y(c)+(c>m?-2:12)}">${c}</text>
+      <g class="gpl-hv">${porEp.map(q=>{ const x0=q.i===0?L:(x(q.i-1)+x(q.i))/2, x1=q.f===n-1?W-Rr:(x(q.f)+x(q.f+1))/2;
+        return `<rect x="${x0.toFixed(1)}" y="${T}" width="${Math.max(1,x1-x0).toFixed(1)}" height="${H-T-B}"><title>EP ${q.ep}: Mylennzy ${q.p.m} x ${q.p.c} Convidados</title></rect>`; }).join("")}</g>
+    </svg>
+    <div class="gpl-lg"><span class="M">Mylennzy</span><span class="C">Convidados</span></div>
+  </section>`;
+}
+
+/* ---------- página de cada convidado ---------- */
+const nomeIgual=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
+const linkConv = n => `<button type="button" class="cv-lk" data-act="convp" data-n="${esc(n)}">${esc(n)}</button>`;
+function abrirConvidado(nome, semHistorico){
+  const D=compute(), c=D.convList.find(x=>nomeIgual(x.nome,nome)); if(!c) return false;
+  const eps=D.EPS.filter(e=>e.convidados.some(g=>nomeIgual(g.nome,c.nome)));
+  const chs=Object.keys(c.champs||{}), ch0=c.bestCh||c.danoCh||chs[0]||"";
+  let m=document.getElementById("champpop"); if(!m){ m=document.createElement("div"); m.id="champpop"; m.dataset.act="chfundo"; document.body.appendChild(m); }
+  const st=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  const linha=e=>{ const vs=videosDe(e), g=e.convidados.find(x=>nomeIgual(x.nome,c.nome)), chE=g&&g.campeoes[0]?canon(g.campeoes[0]):"";
+    const dn=Math.max(0,...e.partidas.map(p=>{ const d=danosDaPartida(e,p).find(([n])=>nomeIgual(n,c.nome)); return d?d[1]:0; }));
+    return `<li class="cp-ep" style="--sp:url('${chSplash(chE)}')"><div class="cp-ep-t"><span class="cp-ep-n">EP ${e.ep}${dataOk(e.data)?` · ${fmtData(e.data)}`:""}</span><b>${esc(e.titulo)}</b><div class="ep-r">${e.partidas.map((p,i)=>`<span class="${p.v}">${e.partidas.length>1?`P${i+1} · `:""}${who(p.v)} · ${fmt(p.t)}</span>`).join("")}${dn?`<span class="dn">${fmtDano(dn)} de dano</span>`:""}</div></div>
+      <div class="cp-ep-v">${vs.length?vs.map((v,i)=>`<a class="ep-v" href="${esc(v)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>${vs.length>1?`Assistir ${i+1}`:"Assistir"}</a>`).join(""):`<span class="cp-sem">Vídeo ainda não cadastrado</span>`}</div></li>`; };
+  m.innerHTML=`<div class="cp-box cv-box" role="dialog" aria-modal="true" aria-label="${esc(c.nome)}" style="--sp:url('${chLoad(ch0)}')">
+    <div class="cp-h">${chIco(ch0,"cp-ci")}<div><b>${esc(c.nome)}</b><span>${chs.length?esc(chs.join(", ")):"convidado"}</span></div><button class="pa-x" data-act="chfechar" aria-label="Fechar">✕</button></div>
+    <div class="cv-st">${st(c.ap,c.ap===1?"episódio":"episódios")}${st(c.v,c.v===1?"vitória":"vitórias")}${st(pct(c.v,c.part),"de vitórias")}${st(c.best?fmt(c.best):"—","melhor tempo")}${st(c.dano?fmtDano(c.dano):"—","maior dano")}</div>
+    <div class="cv-acts"><button type="button" class="hbtn l" data-act="convlink" data-n="${esc(c.nome)}">Compartilhar link</button></div>
+    <ul class="cp-lista">${eps.slice().reverse().map(linha).join("")}</ul></div>`;
+  m.hidden=false; document.documentElement.classList.add("pa-trava");
+  if(!semHistorico) history.replaceState(null,"","#convidado/"+encodeURIComponent(c.nome));
+  const x=m.querySelector('[data-act="chfechar"]'); if(x) x.focus();
+  return true;
+}
+async function compartilharConvidado(nome){
+  const url=location.origin+"/#convidado/"+encodeURIComponent(nome);
+  try{ if(navigator.share){ await navigator.share({title:`${nome} no Mylennzy 1v5 Hack`,url}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); toast("Link copiado!"); }catch(e){ prompt("Copie o link:",url); }
+}
+function convDoHash(){ const h=decodeURIComponent(location.hash.slice(1)); return h.startsWith("convidado/")?h.slice(10):""; }
+
+/* ---------- story de um episódio (mesmo visual da retrospectiva) ---------- */
+function rQuebra(ctx, texto, max, tam, maxL){
+  const pal=String(texto).split(/\s+/).filter(Boolean);
+  for(let t=tam; t>=34; t-=4){ rFont(ctx,700,t,"d"); const ls=[]; let at="";
+    for(const p of pal){ const tst=at?at+" "+p:p; if(ctx.measureText(tst).width<=max) at=tst; else { if(at) ls.push(at); at=p; } }
+    if(at) ls.push(at);
+    if(ls.length<=maxL || t<=34){ if(ls.length>maxL){ ls.length=maxL; ls[maxL-1]=ls[maxL-1].replace(/\s*\S*$/,"")+"…"; } return {ls,t}; } }
+}
+function slidesEpisodio(e){
+  return [async function f(ctx){
+    const soC=e.partidas.every(p=>p.v==="C"), cor=soC?RC.cv:RC.my;
+    const gs=e.convidados.slice(0,3), chs=gs.map(g=>g.campeoes[0]?canon(g.campeoes[0]):"");
+    rFundo(ctx, soC?"cv":"my");
+    await rSplash(ctx, chs[0]);
+    await rMoldura(ctx, 1, 1, dataOk(e.data)?fmtDataLonga(e.data).toUpperCase():"NOVO EPISÓDIO");
+    rRotulo(ctx, `EP ${e.ep}`, 480, cor);
+    const q=rQuebra(ctx, e.titulo, RW-180, 56, 3), lh=Math.round(q.t*1.18);
+    q.ls.forEach((l,i)=>rTxt(ctx,l,RW/2,600+i*lh,{tam:q.t}));
+    const n=gs.length||1, cw=n===1?280:n===2?260:240, gap=50, x0=(RW-(cw*n+gap*(n-1)))/2, cy=600+(q.ls.length-1)*lh+60;
+    let hh=0;
+    for(let i=0;i<gs.length;i++){ const x=x0+i*(cw+gap), g=gs[i];
+      hh=await rCarta(ctx, chs[i], x, cy, cw, null);
+      const dn=Math.max(0,...e.partidas.map(p=>{ const d=danosDaPartida(e,p).find(([nm])=>nm===g.nome); return d?d[1]:0; }));
+      rTxt(ctx, g.nome, x+cw/2, cy+hh+52, {tam:40, max:cw+30});
+      rTxt(ctx, [chs[i], dn?fmtDano(dn)+" de dano":""].filter(Boolean).join(" · "), x+cw/2, cy+hh+94, {tam:27, peso:600, cor:RC.mut, max:cw+40}); }
+    if(e.convidados.length>3) rTxt(ctx, `+${e.convidados.length-3} convidados`, RW/2, cy+hh+136, {tam:28, peso:600, fam:"b", cor:RC.mut});
+    const y0=Math.max(cy+hh+150, 1380);
+    if(e.partidas.length===1){ const p=e.partidas[0];
+      rTxt(ctx, p.v==="M"?"MYLENNZY VENCEU":"CONVIDADO VENCEU", RW/2, y0+40, {tam:64, cor:p.v==="M"?RC.my:RC.cv, esp:2});
+      if(p.t) rTxt(ctx, `em ${fmt(p.t)}`, RW/2, y0+100, {tam:42, peso:600, cor:RC.ink});
+    } else e.partidas.slice(0,3).forEach((p,i)=>rTxt(ctx, `P${i+1} · ${p.v==="M"?"Mylennzy venceu":"Convidado venceu"}${p.t?` · ${fmt(p.t)}`:""}`, RW/2, y0+30+i*54, {tam:40, cor:p.v==="M"?RC.my:RC.cv}));
+  }];
+}
+
+/* ---------- AO VIVO (Twitch e Kick) ---------- */
+async function buscarAoVivo(){
+  try{ const r=await fetch("/api/aovivo"); if(!r.ok) return; const j=await r.json(); S.live=j; if(NA_ADMIN){ if(abaAtual()==="live") render(); } else mostrarAoVivo(); }catch(e){}
+}
+function mostrarAoVivo(){
+  const tag=document.querySelector(".hx-tag"); if(!tag || NA_ADMIN) return;
+  const ls=(S.live&&S.live.lives)||[];
+  if(!ls.length){ if(tag.dataset.vivo){ tag.innerHTML=tag.dataset.orig; tag.classList.remove("vivo"); delete tag.dataset.vivo; } return; }
+  if(!tag.dataset.orig) tag.dataset.orig=tag.innerHTML;
+  const pl=p=>p==="kick"?"Kick":"Twitch";
+  tag.dataset.vivo="1"; tag.classList.add("vivo");
+  tag.innerHTML=`<i></i>AO VIVO · `+ls.slice(0,2).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.titulo||"")}">${esc(l.nome)} na ${pl(l.plataforma)}</a>`).join(" · ");
+}
+const chatLigado = () => Object.keys(S.chat||{}).length>0;
+
+/* ---------- painel: live (canais e voto pelo chat) ---------- */
+const CANAIS_PADRAO=[{nome:"Kennzy",twitch:"kennzy",kick:"kennzy"},{nome:"Mylon",twitch:"",kick:""}];
+function adminLive(){
+  const cs=S.canais||CANAIS_PADRAO, l=S.live, con=Object.entries(S.chat||{});
+  const chave=(ok,txt)=>ok===undefined?`<span class="lv-s">conferindo…</span>`:ok?`<span class="lv-s ok">chave configurada</span>`:`<span class="lv-s no">${txt}</span>`;
+  return `<h2 class="sx sx-aba">Live</h2>
+  <section class="pa-card">
+    <span class="pa-k">CANAIS</span>
+    <p class="pa-dica">Os canais que o site acompanha. Quando um deles estiver em live, aparece o selo AO VIVO no topo do site. Use só o nome do canal (o que vem depois de twitch.tv/ ou kick.com/).</p>
+    <div class="lv-l">${cs.map((c,i)=>`<div class="lv-r"><label class="pa-f"><span>Nome</span><input type="text" data-lvn="${i}" value="${esc(c.nome)}" placeholder="Ex.: Mylon"></label><label class="pa-f"><span>Twitch</span><input type="text" data-lvt="${i}" value="${esc(c.twitch)}" placeholder="canal"></label><label class="pa-f"><span>Kick</span><input type="text" data-lvk="${i}" value="${esc(c.kick)}" placeholder="canal"></label>${cs.length>1?`<button class="pa-x" data-act="lvrem" data-i="${i}" aria-label="Remover canal">✕</button>`:""}</div>`).join("")}</div>
+    <div class="pa-acts">${cs.length<6?`<button class="hbtn l" data-act="lvadd">+ canal</button>`:""}<button class="hbtn pa-pri" data-act="lvsalvar">Salvar canais</button></div>
+  </section>
+  <section class="pa-card">
+    <span class="pa-k">VOTO PELO CHAT</span>
+    <p class="pa-dica">Com o canal conectado, quem estiver na live vota digitando no chat <b>!voto 1</b> (o número da opção, na ordem da votação) ou <b>!voto nick</b>. Vale 1 voto por dia por pessoa, igual ao site, e os votos somam na mesma votação. Quem conecta é o dono do canal, entrando com a conta dele.</p>
+    <div class="lv-st"><div><b>Twitch</b>${chave(l?l.twitch:undefined,"falta a chave TWITCH_SECRET no Cloudflare")}</div><div><b>Kick</b>${chave(l?l.kick:undefined,"faltam as chaves KICK_ID e KICK_SECRET no Cloudflare")}</div></div>
+    <div class="pa-acts"><a class="hbtn" href="/api/twitch/conectar">Conectar canal da Twitch</a><a class="hbtn" href="/api/kick/conectar">Conectar canal da Kick</a></div>
+    <p class="pa-dica">${con.length?`Conectados: ${con.map(([k,v])=>`<b>${esc(k.replace("_"," · "))}</b>${v&&v.em?` (desde ${new Date(v.em).toLocaleDateString("pt-BR")})`:""}`).join(", ")}.`:"Nenhum canal conectado ainda."} ${S.votosChat&&(S.votosChat.twitch||S.votosChat.kick)?`Votos que vieram do chat: ${S.votosChat.twitch||0} da Twitch e ${S.votosChat.kick||0} da Kick.`:""}</p>
+  </section>`;
+}
+function lerCanais(){ const cs=(S.canais||CANAIS_PADRAO).map(c=>({...c}));
+  cs.forEach((c,i)=>{ const n=document.querySelector(`[data-lvn="${i}"]`), t=document.querySelector(`[data-lvt="${i}"]`), k=document.querySelector(`[data-lvk="${i}"]`); if(n) c.nome=n.value; if(t) c.twitch=t.value; if(k) c.kick=k.value; });
+  return cs; }
+const limpaCanal = s => String(s||"").trim().toLowerCase().replace(/^@/,"").replace(/^https?:\/\/(www\.)?(twitch\.tv|kick\.com)\//,"").replace(/[/?#].*$/,"");
+async function salvarCanais(cs){
+  const lista=cs.map(c=>({nome:String(c.nome||"").trim().slice(0,30),twitch:limpaCanal(c.twitch).slice(0,25),kick:limpaCanal(c.kick).slice(0,25)})).filter(c=>c.nome);
+  if(lista.some(c=>(c.twitch&&!/^[a-z0-9_]{3,25}$/.test(c.twitch))||(c.kick&&!/^[a-z0-9_-]{3,25}$/.test(c.kick)))){ toast("Tem um nome de canal estranho. Use só o nome, tipo kennzy."); return false; }
+  try{ await S.fs.doc(DOC_CANAIS).set({lista}); S.canais=lista; toast("Canais salvos!"); return true; }catch(e){ console.error(e); toast("Não deu pra salvar os canais."); return false; }
+}
+const MSG_CONEXAO={ "twitch-ok":"Twitch conectada! O voto pelo chat já vale nesse canal.", "kick-ok":"Kick conectada! O voto pelo chat já vale nesse canal.",
+  "twitch-sem-chave":"Falta a chave TWITCH_SECRET no Cloudflare.", "kick-sem-chave":"Faltam as chaves KICK_ID e KICK_SECRET no Cloudflare.",
+  "twitch-canal-nao-cadastrado":"Esse canal da Twitch não está na lista de canais. Cadastre e conecte de novo.", "kick-canal-nao-cadastrado":"Esse canal da Kick não está na lista de canais. Cadastre e conecte de novo.",
+  "twitch-cancelado":"Conexão com a Twitch cancelada.", "kick-cancelado":"Conexão com a Kick cancelada." };
+function avisoConexao(){
+  const h=decodeURIComponent(location.hash.slice(1)); if(!h.startsWith("conexao=")) return;
+  const [k,canal]=h.slice(8).split(":"); toast((MSG_CONEXAO[k]||"Não deu pra conectar. Tente de novo.")+(canal&&k.endsWith("-ok")?` (${canal})`:""),8000);
+  history.replaceState(null,"","#live");
+}
+
+/* ---------- painel: backup ---------- */
+function adminBackup(){
+  const vs=(S.hist||[]).slice().reverse();
+  return `<h2 class="sx sx-aba">Backup</h2>
+  <section class="pa-card">
+    <span class="pa-k">BAIXAR</span>
+    <p class="pa-dica">Baixa um arquivo com tudo do site: episódios, protocolos, votação e canais. Guarde no computador ou no Drive.</p>
+    <div class="pa-acts"><button class="hbtn pa-pri" data-act="bkbaixar">Baixar backup agora</button><label class="hbtn l bk-up">Restaurar de um arquivo<input type="file" accept="application/json,.json" id="bkArq" hidden></label></div>
+  </section>
+  <section class="pa-card">
+    <span class="pa-k">VERSÕES ANTERIORES</span>
+    <p class="pa-dica">Antes de cada salvamento, o painel guarda sozinho como os episódios estavam (as últimas 15 vezes). Se algo der errado, é só restaurar.</p>
+    ${S.hist===undefined?`<p class="pa-dica">Carregando…</p>`:vs.length?`<ul class="bk-l">${vs.map((v,i)=>`<li><div><b>${new Date(v.em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</b><span>antes de: ${esc(v.msg||"alteração")} · ${(v.eps||[]).length} episódios</span></div><button class="hbtn l" data-act="bkrest" data-i="${vs.length-1-i}">Restaurar</button></li>`).join("")}</ul>`:`<p class="pa-dica">Ainda não tem versões guardadas. A primeira aparece no próximo salvamento.</p>`}
+  </section>`;
+}
+async function baixarBackup(){
+  const g=async p=>{ try{ const s=await S.fs.doc(p).get(); return s.exists?s.data():null; }catch(e){ return null; } };
+  const dados={ geradoEm:new Date().toISOString(), site:"mylennzy.pages.dev", episodios:S.eps, protocolos:await g(DOC_PROTOS), votacao:await g(DOC_VOTACAO), votos:await g(DOC_VOTOS), canais:await g(DOC_CANAIS) };
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(dados,null,1)],{type:"application/json"}));
+  a.download=`mylennzy-backup-${hojeSP()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast("Backup baixado!");
+}
+function epsValidos(l){ return Array.isArray(l) && l.length && l.every(e=>e && Number.isInteger(+e.ep) && typeof e.titulo==="string" && Array.isArray(e.partidas)); }
+// guarda como os episódios estão antes de gravar por cima (últimas 15 versões)
+async function guardarVersao(batch, msg){
+  let vs=[]; try{ const s=await S.fs.doc(DOC_HIST).get(); if(s.exists&&Array.isArray(s.data().versoes)) vs=s.data().versoes; }catch(e){ console.error(e); }
+  vs=[...vs,{em:new Date().toISOString(),msg:String(msg||"").slice(0,80),eps:S.eps.map(e=>{ const o={...e}; if(!o.video) delete o.video; if(!o.video2) delete o.video2; if(!o.data) delete o.data; return o; })}].slice(-15);
+  while(vs.length>1 && JSON.stringify(vs).length>800000) vs.shift();
+  batch.set(S.fs.doc(DOC_HIST),{versoes:vs});
+}
+
 /* ---------- painel do admin ---------- */
-function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:"",dd:[""]}]}; }
-function toForm(e){ return {ep:e.ep,titulo:e.titulo,video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":"); const ds=Object.fromEntries(danosDaPartida(e,p)); return {v:p.v,m:m||"",s:s||"",dd:e.convidados.map(g=>ds[g.nome]!=null?String(ds[g.nome]):"")};})}; }
+function blankForm(D){ const next=(D.EPS.length?Math.max(...D.EPS.map(e=>e.ep)):0)+1; return {ep:next,titulo:"",data:hojeSP(),video:"",video2:"",conv:[{nome:"",ch:""}],partidas:[{v:"M",m:"",s:"",dd:[""]}]}; }
+function toForm(e){ return {ep:e.ep,titulo:e.titulo,data:e.data||"",video:e.video||"",video2:e.video2||"",conv:e.convidados.map(g=>({nome:g.nome,ch:g.campeoes.join(", ")})),partidas:e.partidas.map(p=>{const [m,s]=(p.t||":").split(":"); const ds=Object.fromEntries(danosDaPartida(e,p)); return {v:p.v,m:m||"",s:s||"",dd:e.convidados.map(g=>ds[g.nome]!=null?String(ds[g.nome]):"")};})}; }
 // ícone do campeão ao lado do convidado (atualiza enquanto digita)
 function icoForm(txt){ const n=String(txt||"").split(",")[0].trim(); if(!n) return `<span class="ci pa-ci"><b>?</b></span>`; return chIco(CHAMP_BY_KEY[champKey(n)]||n,"pa-ci"); }
 function listaAdmin(D){
@@ -1272,7 +1525,7 @@ function listaAdmin(D){
   const eps=D.EPS.slice().reverse().filter(fil[2]).filter(e=>!q||(String(e.ep)===q)||nb(`${e.titulo} ${epConvTxt(e)} ${e.convidados.flatMap(g=>g.campeoes).join(" ")}`).includes(q));
   if(!eps.length) return `<p class="pa-vazio">${S.adF!=="todos"&&!q?"Nada faltando aqui. 👌":"Nenhum episódio encontrado."}</p>`;
   return eps.map(e=>{ const fal=faltas(e);
-    return `<button class="pa-ep${S.edit===e.ep?" on":""}" data-act="edit" data-ep="${e.ep}"><span class="pa-ep-n">${e.ep}</span><span class="pa-ep-m"><b>${esc(e.titulo)}</b><small>${esc(epConvTxt(e))} · ${e.partidas.map(p=>`<i class="${p.v}">${p.v==="M"?"M":"C"}</i> ${fmt(p.t)}`).join(" · ")}</small></span><span class="pa-ep-f">${fal.map(x=>`<em>${x}</em>`).join("")}</span></button>`; }).join("");
+    return `<button class="pa-ep${S.edit===e.ep?" on":""}" data-act="edit" data-ep="${e.ep}"><span class="pa-ep-n">${e.ep}</span><span class="pa-ep-m"><b>${esc(e.titulo)}</b><small>${dataOk(e.data)?fmtData(e.data)+" · ":""}${esc(epConvTxt(e))} · ${e.partidas.map(p=>`<i class="${p.v}">${p.v==="M"?"M":"C"}</i> ${fmt(p.t)}`).join(" · ")}</small></span><span class="pa-ep-f">${fal.map(x=>`<em>${x}</em>`).join("")}</span></button>`; }).join("");
 }
 // o que falta em cada episódio (pra achar rápido o que precisa arrumar)
 // dupla/trio em que só parte dos convidados tem dano em alguma partida
@@ -1282,14 +1535,16 @@ function faltas(e){ const f=[];
   if(e.partidas.some(p=>!danosDaPartida(e,p).length)) f.push("sem dano");
   else if(danoIncompleto(e)) f.push("dano incompleto");
   if(!videosDe(e).length) f.push("sem vídeo");
+  if(!dataOk(e.data)) f.push("sem data");
   return f; }
-const FILTROS_ADM=[["todos","Todos",()=>true],["tempo","Sem tempo",e=>e.partidas.some(p=>!p.t)],["dano","Sem dano",e=>e.partidas.some(p=>!danosDaPartida(e,p).length)],["dano2","Dano incompleto",danoIncompleto],["video","Sem vídeo",e=>!videosDe(e).length]];
+const FILTROS_ADM=[["todos","Todos",()=>true],["tempo","Sem tempo",e=>e.partidas.some(p=>!p.t)],["dano","Sem dano",e=>e.partidas.some(p=>!danosDaPartida(e,p).length)],["dano2","Dano incompleto",danoIncompleto],["video","Sem vídeo",e=>!videosDe(e).length],["data","Sem data",e=>!dataOk(e.data)]];
 function formHTML(f,ed){
   return `<section class="pa-card form" role="dialog" aria-modal="true" aria-label="${ed?`Editar EP ${esc(f.ep)}`:"Adicionar episódio"}">
     <div class="pa-top"><div><span class="pa-k">${ed?"EDITANDO":"NOVO EPISÓDIO"}</span><b class="pa-t">${ed?`EP ${esc(f.ep)}`:"Adicionar episódio"}</b></div><button class="pa-x" data-act="cancel" aria-label="Fechar">✕</button></div>
     <div class="pa-g pa-g1">
       <label class="pa-f"><span>Nº do EP</span><input type="number" min="1" inputmode="numeric" id="fEp" value="${esc(f.ep)}"></label>
       <label class="pa-f"><span>Título</span><input type="text" id="fTit" value="${esc(f.titulo)}" placeholder="Ex.: ORNN DO TEPEU DE HACK vs 5 HIGH ELO!"></label>
+      <label class="pa-f pa-dt"><span>Data <i>do vídeo</i></span><input type="date" id="fData" value="${esc(f.data||"")}" max="${hojeSP()}"></label>
     </div>
     <div class="pa-g pa-g2">
       <label class="pa-f"><span>Vídeo 1 <i>opcional</i></span><input type="url" id="fVid" value="${esc(f.video||"")}" placeholder="https://www.youtube.com/watch?v=..."></label>
@@ -1312,7 +1567,7 @@ function formHTML(f,ed){
     </div>`).join("")}</div>
     <p class="pa-dica">Dano é opcional: o número do fim de jogo de cada convidado. Sem o tempo, a partida conta no placar mas fica fora do ranking. Pra encaixar um episódio no meio, use o número dele: os seguintes sobem sozinhos.</p>
     <p class="pa-erro" id="pa-erro" role="alert" hidden></p>
-    <div class="pa-acts"><button class="hbtn pa-pri" data-act="save">${ed?"Salvar alterações":"Adicionar episódio"}</button><button class="hbtn l" data-act="cancel">Cancelar</button>${ed?`<button class="hbtn pa-del" data-act="del">Excluir EP ${esc(f.ep)}</button>`:""}</div>
+    <div class="pa-acts"><button class="hbtn pa-pri" data-act="save">${ed?"Salvar alterações":"Adicionar episódio"}</button><button class="hbtn l" data-act="cancel">Cancelar</button>${ed?`<button class="hbtn l" data-act="storyep">Story do EP</button><button class="hbtn pa-del" data-act="del">Excluir EP ${esc(f.ep)}</button>`:""}</div>
   </section>`;
 }
 function viewEntrar(){
@@ -1331,14 +1586,18 @@ function viewAdmin(D){
   let h=`<h2 class="pa-h">Painel do admin</h2>`;
   if(S.dbExists===false) return h+`<section class="pa-card pa-solo"><b class="pa-t">Os episódios ainda não estão no banco de dados.</b><p class="pa-dica">Toque abaixo pra salvar os ${DATA.eps.length} episódios atuais e começar a editar.</p><div class="pa-acts"><button class="hbtn pa-pri" data-act="seed">Carregar episódios</button></div></section>`;
   const aba=abaAtual(), nInd=Array.isArray(S.indicacoes)?S.indicacoes.length:0;
-  const cont={episodios:D.EPS.length, protocolos:S.protos.length, indicacoes:nInd};
-  h+=`<nav class="abas abas-adm" aria-label="Seções do painel">${ABAS_ADM.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}<small>${cont[k]}</small></a>`).join("")}</nav>`;
+  const cont={episodios:D.EPS.length, protocolos:S.protos.length, indicacoes:nInd, live:Object.keys(S.chat||{}).length||"", backup:(S.hist||[]).length||""};
+  h+=`<nav class="abas abas-adm" aria-label="Seções do painel">${ABAS_ADM.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}${cont[k]!==""&&cont[k]!==undefined?`<small>${cont[k]}</small>`:""}</a>`).join("")}</nav>`;
   if(aba==="episodios"){
     h+=`<div class="pa-bar"><input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
   <div class="pa-fil" role="group" aria-label="Filtrar episódios">${FILTROS_ADM.map(([k,l,fn])=>`<button type="button" data-act="adf" data-k="${k}" aria-pressed="${(S.adF||"todos")===k}">${l}<small>${D.EPS.filter(fn).length}</small></button>`).join("")}</div>
   <div class="pa-eps">${listaAdmin(D)}</div>`;
   } else if(aba==="protocolos"){
     h+=adminProtocolos();
+  } else if(aba==="live"){
+    h+=adminLive();
+  } else if(aba==="backup"){
+    h+=adminBackup();
   } else {
     h+=adminVotacao();
     h+=adminIndicacoes();
@@ -1351,7 +1610,7 @@ function readForm(){
   const f=S.form; if(!f) return;
   const v=id=>document.getElementById(id)?.value ?? "";
   if(!document.getElementById("fEp")) return;
-  f.ep=v("fEp"); f.titulo=v("fTit"); f.video=v("fVid"); f.video2=v("fVid2");
+  f.ep=v("fEp"); f.titulo=v("fTit"); f.data=v("fData"); f.video=v("fVid"); f.video2=v("fVid2");
   f.conv.forEach((g,i)=>{ const n=document.querySelector(`[data-cn="${i}"]`), c=document.querySelector(`[data-cc="${i}"]`); if(n) g.nome=n.value; if(c) g.ch=c.value; });
   f.partidas.forEach((p,i)=>{ const m=document.querySelector(`[data-pm="${i}"]`), s=document.querySelector(`[data-ps="${i}"]`), inp=[...document.querySelectorAll(`[data-pd="${i}"]`)]; if(m) p.m=m.value; if(s) p.s=s.value; if(inp.length){ p.dd=f.conv.map((_,k)=>{ const x=inp.find(el=>+el.dataset.pk===k); return x?x.value:((p.dd||[])[k]??""); }); } });
 }
@@ -1384,20 +1643,21 @@ function validate(){
   });
   const vids=[f.video,f.video2].map(x=>String(x||"").trim()).filter(Boolean);
   vids.forEach((x,i)=>{ if(!/^https:\/\/\S+$/.test(x)) throw new Error(`O link do vídeo ${vids.length>1?i+1+" ":""}precisa começar com https://`); });
-  const out={ep,titulo,convidados,partidas}; if(vids[0]) out.video=vids[0].slice(0,300); if(vids[1]) out.video2=vids[1].slice(0,300);
+  const out={ep,titulo,convidados,partidas}; if(f.data){ if(!dataOk(f.data)) throw new Error("A data está estranha. Use o calendário."); out.data=f.data; } if(vids[0]) out.video=vids[0].slice(0,300); if(vids[1]) out.video2=vids[1].slice(0,300);
   return out;
 }
 function mostrarErro(m){ toast(m,8000); const el=document.getElementById("pa-erro"); if(el){ el.textContent=m; el.hidden=false; } }
 async function saveEps(eps,msg){
   // não grava campos de vídeo vazios
-  const limpo=eps.map(e=>{ const o={...e}; if(!o.video) delete o.video; if(!o.video2) delete o.video2; return o; });
+  const limpo=eps.map(e=>{ const o={...e}; if(!o.video) delete o.video; if(!o.video2) delete o.video2; if(!o.data) delete o.data; return o; });
   const bt=document.querySelector('[data-act="save"],[data-act="del"]'); const txt0=bt&&bt.textContent;
   document.querySelectorAll('[data-act="save"],[data-act="del"]').forEach(x=>{ x.disabled=true; }); if(bt) bt.textContent="Salvando…";
   // se o banco não responder em 12s, avisa (sem internet o Firebase fica esperando pra sempre)
   const demora=setTimeout(()=>toast("O banco de dados não respondeu. Confira a internet e tente de novo.",7000),12000);
   try{
     if(!S.fs) throw {code:"sem-firebase"};
-    await S.fs.doc(DOC).set({eps:limpo.sort((a,b)=>a.ep-b.ep)});
+    const lote=S.fs.batch(); if(S.dbExists) await guardarVersao(lote, msg);
+    lote.set(S.fs.doc(DOC),{eps:limpo.sort((a,b)=>a.ep-b.ep)}); await lote.commit();
     clearTimeout(demora); toast(msg); return true;
   }catch(err){
     clearTimeout(demora); console.error(err);
@@ -1501,13 +1761,13 @@ async function rPodio(ctx, itens, cor){
     rTxt(ctx, `${it.ch ? it.ch+" · " : ""}EP ${it.ep}`, x+cw/2, by+168, { tam:28, peso:600, cor:RC.mut, max: cw+20 });
   }
 }
-async function rMoldura(ctx, n, total){
+async function rMoldura(ctx, n, total, sub){
   const duo = await retroImg(DUO), cy = RT;
   if(duo){ ctx.save(); ctx.beginPath(); ctx.arc(116, cy, 36, 0, Math.PI*2); ctx.clip(); ctx.drawImage(duo, 80, cy-36, 72, 72); ctx.restore();
     ctx.strokeStyle = RC.gd; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(116, cy, 37, 0, Math.PI*2); ctx.stroke(); }
   rTxt(ctx, "MYLENNZY 1v5 HACK", 172, cy-4, { tam:32, al:"left", max:600, esp:1 });
-  rTxt(ctx, `RETROSPECTIVA ${RETRO_ANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
-  rTxt(ctx, `${n}/${total}`, RW-80, cy+10, { tam:28, peso:600, cor:RC.mut, al:"right" });
+  rTxt(ctx, sub || `RETROSPECTIVA ${RETRO_ANO}`, 172, cy+32, { tam:22, peso:600, cor:RC.gd, al:"left", max:600, esp:3 });
+  if(total>1) rTxt(ctx, `${n}/${total}`, RW-80, cy+10, { tam:28, peso:600, cor:RC.mut, al:"right" });
 }
 function rRotulo(ctx, s, y, cor=RC.gd){
   rFont(ctx, 700, 30, "d"); ctx.letterSpacing = "6px"; const w = ctx.measureText(s).width + 56; ctx.letterSpacing = "0px";
@@ -1692,12 +1952,13 @@ async function retroDesenhar(i){
   }
   R.blobs[i] = blob; R.urls[i] = URL.createObjectURL(blob);
 }
-async function abrirRetro(){
+async function abrirRetro(fab, nome, rotulo){
   if(R.aberto) return;
+  fab = typeof fab==="function" ? fab : null; R.nome = nome || `mylennzy-retrospectiva-${RETRO_ANO}`;
   R.aberto = true; R.i = 0; R.urls.forEach(u => URL.revokeObjectURL(u)); R.urls = []; R.blobs = [];
-  const ov = document.createElement("div"); ov.className = "rt"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",`Retrospectiva ${RETRO_ANO}`);
+  const ov = document.createElement("div"); ov.className = "rt"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",rotulo||`Retrospectiva ${RETRO_ANO}`);
   ov.innerHTML = `<div class="rt-box"><div class="rt-prog"></div>
-    <div class="rt-frame"><img class="rt-img" alt=""><div class="rt-load">Montando a retrospectiva…</div>
+    <div class="rt-frame"><img class="rt-img" alt=""><div class="rt-load">Montando as imagens…</div>
       <button type="button" class="rt-nav rt-prev" data-rt="prev" aria-label="Anterior"></button><button type="button" class="rt-nav rt-next" data-rt="next" aria-label="Próxima"></button></div>
     <button type="button" class="rt-x" data-rt="fechar" aria-label="Fechar">✕</button>
     <div class="rt-acts"><button type="button" class="rt-b rt-share" data-rt="share">Compartilhar</button><button type="button" class="rt-b" data-rt="baixar">Baixar esta</button><button type="button" class="rt-b" data-rt="todas">Baixar todas</button></div></div>`;
@@ -1707,7 +1968,8 @@ async function abrirRetro(){
   // espera os dados do banco e as fontes
   for(let k=0; k<40 && !S.fromDb; k++) await new Promise(r => setTimeout(r, 100));
   try{ await Promise.all(["700 60px \"Chakra Petch\"","600 60px \"Chakra Petch\"","600 30px \"Nunito Sans\"","700 30px \"Nunito Sans\""].map(f => document.fonts.load(f))); }catch(_){}
-  R.slides = retroSlides(compute()); R.n = R.slides.length;
+  R.slides = fab ? fab() : retroSlides(compute(retroEps())); R.n = R.slides.length;
+  if(R.n===1){ const t=ov.querySelector('[data-rt="todas"]'); if(t) t.remove(); const bb=ov.querySelector('[data-rt="baixar"]'); if(bb) bb.textContent="Baixar"; }
   ov.querySelector(".rt-prog").innerHTML = R.slides.map(() => "<i><b></b></i>").join("");
   R.el = 0; R.pausa = false; R.last = performance.now(); const ciclo = R.ciclo = (R.ciclo||0)+1; requestAnimationFrame(ts => retroTick(ts, ciclo));
   retroSegurar(ov.querySelector(".rt-frame"));
@@ -1743,11 +2005,11 @@ function retroSegurar(fr){
 }
 function fecharRetro(){
   const ov = document.querySelector(".rt"); if(ov) ov.remove(); R.aberto = false;
-  document.documentElement.classList.remove("pa-trava");
+  if(!document.querySelector(".pa-modal") && !(document.getElementById("champpop")||{hidden:true}).hidden===false) document.documentElement.classList.remove("pa-trava");
   if(location.hash==="#retrospectiva") history.replaceState(null, "", location.pathname + location.search);
   const b = document.querySelector('[data-act="retro"]'); if(b) b.focus({preventScroll:true});
 }
-const retroNome = i => `mylennzy-retrospectiva-${RETRO_ANO}-${i+1}.jpg`;
+const retroNome = i => R.n===1 ? `${R.nome}.jpg` : `${R.nome}-${i+1}.jpg`;
 function retroBaixar(i){ const a = document.createElement("a"); a.href = R.urls[i]; a.download = retroNome(i); document.body.appendChild(a); a.click(); a.remove(); }
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-rt]"); if(!b) return; const a = b.dataset.rt;
@@ -1804,11 +2066,12 @@ document.addEventListener("submit", async e => {
   try{
     let r; try{ r=await fetch("/api/admin-login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({senha})}); }catch(e){ throw {code:"rede"}; }
     let d={}; try{ d=await r.json(); }catch(e){}
-    if(!r.ok || !d.token) throw {code: d.erro || "sem-worker"};
+    if(!r.ok || !d.token) throw {code: d.erro || "sem-worker", restam:d.restam, minutos:d.minutos};
     await firebase.auth().signInWithCustomToken(d.token);
   }
   catch(err){ const c=err?.code||"";
-    mostrarErro( c==="senha" ? "Senha errada."
+    mostrarErro( c==="senha" ? (err.restam===0?"Senha errada. Mais uma errada e o login fica bloqueado por 15 minutos.":"Senha errada.")
+      : c==="bloqueado" ? `Muitas senhas erradas. Tente de novo em ${err.minutos||15} minutos.`
       : c==="sem-senha" ? "Falta o segredo ADMIN_PASSWORD no Cloudflare (ou o site não foi publicado de novo depois de criar)."
       : c==="sem-firebase" ? "Falta o segredo FIREBASE_CHAVE no Cloudflare (ou o site não foi publicado de novo depois de criar)."
       : c==="chave" ? "O segredo FIREBASE_CHAVE no Cloudflare está errado ou incompleto. Cole o arquivo .json inteiro."
@@ -1819,7 +2082,15 @@ document.addEventListener("submit", async e => {
     bt.disabled=false; bt.textContent="Entrar"; const i=document.getElementById("fSenha"); if(i){ i.select(); }
   }
 });
-document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=document.getElementById("champpop"); if(m && !m.hidden){ fecharCampeao(); return; } } });
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=document.getElementById("champpop"); if(m && !m.hidden){ fecharCampeao(); if(convDoHash()) history.replaceState(null,"","#"+abaAtual()); return; } } });
+document.addEventListener("change", async e => {
+  if(e.target.id!=="bkArq" || !e.target.files[0]) return;
+  try{ const j=JSON.parse(await e.target.files[0].text()); const l=Array.isArray(j)?j:(j.episodios||j.eps);
+    if(!epsValidos(l)){ toast("Esse arquivo não parece um backup do Mylennzy."); return; }
+    if(!confirm(`Restaurar ${l.length} episódios desse arquivo? O estado atual fica guardado nas versões.`)) return;
+    if(await saveEps(l.map(normEp),"backup restaurado de arquivo")) render();
+  }catch(err){ toast("Não deu pra ler esse arquivo."); } finally { e.target.value=""; }
+});
 document.addEventListener("keydown", e => { if(e.key==="Escape" && S.modal){ S.edit=null; S.form=null; S.modal=false; render(); } });
 document.addEventListener("input", e => {
   if(e.target.id==="chq"){ S.chQ=e.target.value; atualizarGrade(); return; }
@@ -1837,9 +2108,19 @@ document.addEventListener("click", async e => {
   if(act==="chtab"){ S.chTab=b.dataset.k; atualizarGrade(); return; }
   if(act==="barra"){ abrirPrevBarra(); return; }
   if(act==="retro"){ abrirRetro(); return; }
+  if(act==="convp"){ abrirConvidado(b.dataset.n); return; }
+  if(act==="convlink"){ compartilharConvidado(b.dataset.n); return; }
+  if(act==="storyep"){ const x=S.eps.find(e=>e.ep===S.edit); if(x) abrirRetro(()=>slidesEpisodio(normEp(x)), `mylennzy-ep-${x.ep}`, `Story do EP ${x.ep}`); return; }
+  if(act==="lvadd"){ S.canais=lerCanais(); S.canais.push({nome:"",twitch:"",kick:""}); render(); return; }
+  if(act==="lvrem"){ S.canais=lerCanais(); S.canais.splice(+b.dataset.i,1); render(); return; }
+  if(act==="lvsalvar"){ b.disabled=true; if(await salvarCanais(lerCanais())) render(); else b.disabled=false; return; }
+  if(act==="bkbaixar"){ b.disabled=true; await baixarBackup(); b.disabled=false; return; }
+  if(act==="bkrest"){ const v=(S.hist||[])[+b.dataset.i]; if(!v||!epsValidos(v.eps)) return;
+    if(!confirm(`Voltar os episódios pra como estavam em ${new Date(v.em).toLocaleString("pt-BR")}? (${v.eps.length} episódios) O estado atual fica guardado nas versões.`)) return;
+    if(await saveEps(v.eps.map(normEp),"versão restaurada")) render(); return; }
   if(act==="champ"){ abrirCampeao(b.dataset.n); return; }
-  if(act==="chfechar"){ fecharCampeao(); return; }
-  if(act==="chfundo"){ if(e.target===b) fecharCampeao(); return; }
+  if(act==="chfechar"){ fecharCampeao(); if(convDoHash()) history.replaceState(null,"","#"+abaAtual()); return; }
+  if(act==="chfundo"){ if(e.target===b){ fecharCampeao(); if(convDoHash()) history.replaceState(null,"","#"+abaAtual()); } return; }
   if(act==="pbolho"){ const c=b.parentElement.querySelector("code"); const ver=b.getAttribute("aria-pressed")!=="true"; c.textContent=ver?c.dataset.url:"••••••••••••••••"; b.setAttribute("aria-pressed",String(ver)); b.setAttribute("aria-label",ver?"Esconder endereço":"Mostrar endereço"); b.innerHTML=ver?OLHO_X:OLHO; return; }
   if(act==="pbfechar"){ const m=document.getElementById("prevbarra"); if(m){ m.hidden=true; clearInterval(BR.t); } return; }
   if(act==="pbcopiar"){ const url=location.origin+"/?barra"; let ok=false;
@@ -1902,8 +2183,15 @@ document.addEventListener("click", async e => {
 // a página (e a barra do OBS) aparece na hora com os dados embutidos, sem esperar o Firebase
 render();
 carregarDD().then(ok=>{ if(ok) render(); });
-addEventListener("hashchange",()=>{ if(location.hash==="#retrospectiva"){ if(!NA_ADMIN) abrirRetro(); return; } render(); });
+addEventListener("hashchange",()=>{ if(location.hash==="#retrospectiva"){ if(!NA_ADMIN) abrirRetro(); return; } const cv=convDoHash(); if(cv && !NA_ADMIN){ abrirConvidado(cv,true); return; } render(); });
 if(!NA_ADMIN && location.hash==="#retrospectiva") setTimeout(abrirRetro, 300);
+// link de convidado: abre quando os dados do banco chegarem (ou com os embutidos, se o banco demorar)
+if(!NA_ADMIN && convDoHash()){ const cv=convDoHash(); let feito=false; const tenta=()=>{ if(feito) return; feito=true; abrirConvidado(cv,true) || toast("Convidado não encontrado."); };
+  const t0=Date.now(), espera=setInterval(()=>{ if(S.fromDb || Date.now()-t0>4000){ clearInterval(espera); tenta(); } },150); }
+// selo AO VIVO e voto pelo chat: prontos, mas desligados por enquanto (pra ligar, troque LIVE_LIGADO pra true)
+const LIVE_LIGADO=false;
+if(LIVE_LIGADO && !NA_ADMIN){ setTimeout(buscarAoVivo, 800); setInterval(()=>{ if(!document.hidden) buscarAoVivo(); }, 120e3); }
+if(LIVE_LIGADO && NA_ADMIN){ avisoConexao(); buscarAoVivo(); }
 addEventListener("DOMContentLoaded",()=>{
 if(typeof firebase==="undefined" && NA_ADMIN){ S.user=null; render(); }
 if(typeof firebase!=="undefined"){
@@ -1916,7 +2204,7 @@ if(typeof firebase!=="undefined"){
     if(JSON.stringify(l)===JSON.stringify(S.vot)) return; S.vot=l; redesenha();
   }, err=>console.error(err));
   S.fs.doc(DOC_VOTOS).onSnapshot(s=>{
-    const d=s.exists?s.data():{}; const v={}; Object.keys(d).forEach(k=>{ if(k.startsWith("v_")) v[k.slice(2)]=+d[k]||0; });
+    const d=s.exists?s.data():{}; const v={}; Object.keys(d).forEach(k=>{ if(k.startsWith("v_")) v[k.slice(2)]=+d[k]||0; }); S.votosChat={twitch:+d.chat_twitch||0,kick:+d.chat_kick||0};
     if(JSON.stringify(v)===JSON.stringify(S.votos)) return; S.votos=v; if(NA_ADMIN || jaVotouHoje()) redesenha();
   }, err=>console.error(err));
   S.fs.doc(DOC_PROTOS).onSnapshot(s=>{
@@ -1924,6 +2212,9 @@ if(typeof firebase!=="undefined"){
     if(JSON.stringify(l)===JSON.stringify(S.protos)) return; S.protos=l;
     const ae=document.activeElement; if(!(S.admin && ae && ae.matches("input"))) render();
   }, err=>console.error(err));
+  // canais que ligaram o voto pelo chat (o site mostra o comando !voto quando tem algum)
+  if(LIVE_LIGADO) S.fs.doc(DOC_CHAT).onSnapshot(s=>{ const d=s.exists?s.data():{}; if(JSON.stringify(d)===JSON.stringify(S.chat||{})) return; S.chat=d; redesenha(); }, err=>console.error(err));
+  if(LIVE_LIGADO && NA_ADMIN) S.fs.doc(DOC_CANAIS).onSnapshot(s=>{ const l=s.exists&&Array.isArray(s.data().lista)?s.data().lista:null; if(l && JSON.stringify(l)!==JSON.stringify(S.canais)){ S.canais=l; redesenha(); } }, err=>console.error(err));
   
   // login só é usado na página /admin
   if(NA_ADMIN) firebase.auth().onAuthStateChanged(u=>{
@@ -1931,6 +2222,7 @@ if(typeof firebase!=="undefined"){
     if(u && u.uid!==ADMIN_UID){ firebase.auth().signOut(); return; }
     S.user=u; S.isAdmin=!!u;
     // indicações do público: só o painel lê (as regras do Firestore liberam só pro admin)
+    if(u && !S.histUnsub){ S.histUnsub=S.fs.doc(DOC_HIST).onSnapshot(s=>{ S.hist=s.exists&&Array.isArray(s.data().versoes)?s.data().versoes:[]; if(abaAtual()==="backup") redesenha(); }, err=>{ console.error(err); S.hist=[]; }); }
     if(u && !S.indUnsub){
       S.indUnsub=S.fs.collection("indicacoes").orderBy("criadoEm","desc").limit(300).onSnapshot(q=>{
         S.indicacoes=q.docs.map(d=>{ const x=d.data(); return {id:d.id, nick:String(x.nick||""), insta:String(x.insta||""), campeao:String(x.campeao||""), live:limpaLive(x.live)||"", criadoEm:x.criadoEm&&x.criadoEm.toMillis?x.criadoEm.toMillis():null}; });
