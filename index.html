@@ -829,6 +829,7 @@ button.cgi:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .bk-up{cursor:pointer}
 .pa-g1{grid-template-columns:110px 1fr 170px}
 @media (max-width:640px){.pa-g1{grid-template-columns:100px 1fr}.pa-g1 .pa-dt{grid-column:1/-1}}
+.pa-ord{border-color:rgba(255,179,138,.5);color:#ffb38a}.pa-ord small{opacity:.8;font-weight:600;margin-left:4px}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -1334,6 +1335,14 @@ function faixaRecente(D){
 // a retrospectiva usa só os episódios do ano dela (os sem data entram também)
 function retroEps(){ const l=S.eps.filter(e=>!dataOk(e.data)||e.data.startsWith(String(RETRO_ANO))); return l.length?l:S.eps; }
 
+// renumera pelos dias: os episódios com data ficam em ordem de data; os sem data não saem do lugar
+function ordemPorData(eps){
+  const l=eps.slice().sort((a,b)=>a.ep-b.ep), nums=l.map(e=>e.ep);
+  const dat=l.filter(e=>dataOk(e.data)).sort((a,b)=>a.data.localeCompare(b.data)||a.ep-b.ep);
+  let k=0; return l.map(e=>dataOk(e.data)?dat[k++]:e).map((e,i)=>({...e,ep:nums[i],antes:e.ep}));
+}
+const foraDeOrdem = eps => ordemPorData(eps).filter(e=>e.ep!==e.antes);
+
 /* ---------- gráfico da evolução do placar ---------- */
 function graficoPlacar(EPS){
   const pts=[]; let m=0,c=0;
@@ -1589,7 +1598,7 @@ function viewAdmin(D){
   const cont={episodios:D.EPS.length, protocolos:S.protos.length, indicacoes:nInd, live:Object.keys(S.chat||{}).length||"", backup:(S.hist||[]).length||""};
   h+=`<nav class="abas abas-adm" aria-label="Seções do painel">${ABAS_ADM.map(([k,l])=>`<a href="#${k}" class="aba" data-act="aba" data-k="${k}"${aba===k?' aria-current="page"':""}>${l}${cont[k]!==""&&cont[k]!==undefined?`<small>${cont[k]}</small>`:""}</a>`).join("")}</nav>`;
   if(aba==="episodios"){
-    h+=`<div class="pa-bar"><input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio"><button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
+    h+=`<div class="pa-bar"><input id="paq" type="search" class="pa-busca" placeholder="Buscar por número, título, convidado ou campeão" value="${esc(S.adQ||"")}" aria-label="Buscar episódio">${(()=>{ const n=foraDeOrdem(S.eps).length; return n?`<button class="hbtn pa-ord" data-act="ordenar" title="Renumera os episódios pela data">Ordenar pelas datas <small>${n} fora de ordem</small></button>`:""; })()}<button class="hbtn pa-pri" data-act="novo">+ Adicionar episódio</button></div>
   <div class="pa-fil" role="group" aria-label="Filtrar episódios">${FILTROS_ADM.map(([k,l,fn])=>`<button type="button" data-act="adf" data-k="${k}" aria-pressed="${(S.adF||"todos")===k}">${l}<small>${D.EPS.filter(fn).length}</small></button>`).join("")}</div>
   <div class="pa-eps">${listaAdmin(D)}</div>`;
   } else if(aba==="protocolos"){
@@ -2109,6 +2118,11 @@ document.addEventListener("click", async e => {
   if(act==="barra"){ abrirPrevBarra(); return; }
   if(act==="retro"){ abrirRetro(); return; }
   if(act==="convp"){ abrirConvidado(b.dataset.n); return; }
+  if(act==="ordenar"){ const mud=foraDeOrdem(S.eps); if(!mud.length) return;
+    const ex=mud.slice(0,6).map(e=>`EP ${e.antes} → EP ${e.ep} (${fmtData(e.data)})`).join("\n");
+    if(!confirm(`${mud.length} ${mud.length===1?"episódio muda":"episódios mudam"} de número pra ficar na ordem das datas:\n\n${ex}${mud.length>6?`\n… e mais ${mud.length-6}`:""}\n\nOs episódios sem data continuam no mesmo número. A versão de agora fica guardada no Backup. Continuar?`)) return;
+    b.disabled=true; const nova=ordemPorData(S.eps).map(({antes,...e})=>e);
+    if(await saveEps(nova,`episódios ordenados pelas datas (${mud.length} renumerados)`)) render(); else b.disabled=false; return; }
   if(act==="convlink"){ compartilharConvidado(b.dataset.n); return; }
   if(act==="storyep"){ const x=S.eps.find(e=>e.ep===S.edit); if(x) abrirRetro(()=>slidesEpisodio(normEp(x)), `mylennzy-ep-${x.ep}`, `Story do EP ${x.ep}`); return; }
   if(act==="lvadd"){ S.canais=lerCanais(); S.canais.push({nome:"",twitch:"",kick:""}); render(); return; }
