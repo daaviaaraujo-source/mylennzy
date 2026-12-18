@@ -20,11 +20,12 @@
 <meta name="google-site-verification" content="rU8Sqym4amwPBnREr3LoLfhrlZura9ClQq0wK1G4C6Q">
 <meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mylennzy 1v5 Hack · placar do desafio</title>
+<title>Mylennzy 1v5 Hack · placar do desafio de LoL</title>
+<link rel="canonical" href="https://mylennzy.pages.dev/">
 <meta property="og:image" content="https://mylennzy.pages.dev/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="Placar, ranking e campeões de todos os episódios do Mylennzy 1v5 Hack.">
+<meta property="og:description" content="Placar, ranking e campeões de todos os episódios do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mylennzy.pages.dev/og.jpg?v=2">
 
@@ -35,7 +36,13 @@
 <meta property="og:url" content="https://mylennzy.pages.dev/">
 <meta property="og:locale" content="pt_BR">
 
-<meta name="description" content="Placar do desafio Mylennzy 1v5 Hack: vitórias, tempos, campeões e convidados.">
+<meta name="description" content="Placar do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL: um convidado de hack contra 5 high elo. Vitórias, tempos, dano e todos os episódios.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://mylennzy.pages.dev/#site","url":"https://mylennzy.pages.dev/","name":"Mylennzy 1v5 Hack","alternateName":"Placar do Mylennzy 1v5 Hack","description":"Placar do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL: um convidado de hack contra 5 high elo. Vitórias, tempos, dano e todos os episódios.","inLanguage":"pt-BR","publisher":{"@id":"https://mylennzy.com/#canal"}},
+ {"@type":"Organization","@id":"https://mylennzy.com/#canal","name":"Mylennzy","url":"https://mylennzy.com/","logo":"https://mylennzy.pages.dev/logo180.png","description":"Canal de League of Legends do Mylon e do Kennzy."}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -849,6 +856,12 @@ main > .ult-f, main > .kp, main > .rt-cta-w, main > .pt{margin-top:14px}
 .rt-ano:hover{border-color:rgba(230,185,74,.7);background:rgba(230,185,74,.12)}
 .rt-ano:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:560px){.rt-cta-w{flex-direction:column}.rt-ano{min-height:46px}}
+
+/* texto "sobre" no rodapé (também ajuda o Google a entender o site) */
+.sobre{max-width:760px;margin:56px auto 40px;padding:22px 20px 0;border-top:1px solid var(--ln);text-align:center;color:var(--mut2);font-size:.86rem;line-height:1.6}
+.sobre h2{font-family:var(--display);font-size:.95rem;letter-spacing:.06em;color:var(--ink);margin:0 0 8px}
+.sobre p{margin:0 0 8px}.sobre a{color:var(--mz)}
+html.pg-admin .sobre, html.so-barra .sobre{display:none}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -873,6 +886,11 @@ main > .ult-f, main > .kp, main > .rt-cta-w, main > .pt{margin-top:14px}
     </div>
   </header>
   <main id="app"></main>
+  <footer class="sobre">
+    <h2>Sobre o Mylennzy 1v5 Hack</h2>
+    <p>O Mylennzy 1v5 Hack é o quadro "De hack vs 5 high elo" do canal Mylennzy, do Mylon e do Kennzy: em cada episódio, um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Aqui fica o placar do desafio, com o resultado de todos os episódios, o ranking dos convidados que venceram mais rápido, o maior dano numa partida, os campeões já usados e a votação pra escolher os próximos convidados.</p>
+    <p>Vídeos novos no YouTube às terças e quintas, ao meio-dia · <a href="https://mylennzy.com/" rel="noopener">mylennzy.com</a></p>
+  </footer>
   <div id="adminbar"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
