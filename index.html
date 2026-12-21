@@ -927,8 +927,8 @@ html.pg-admin .sobre, html.so-barra .sobre{display:none}
   </header>
   <main id="app"></main>
   <footer class="sobre">
-    <p>Placar feito por fãs do Mylennzy 1v5 Hack, o quadro "De hack vs 5 high elo" do canal Mylennzy, do Mylon e do Kennzy: em cada episódio, um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Aqui ficam o resultado de todos os episódios, o ranking dos convidados, o maior dano, os campeões usados e a votação dos próximos convidados.</p>
-    <p>Não é um site oficial do canal · <a href="https://www.youtube.com/@Mylennzy" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/mylennzy/" target="_blank" rel="noopener">Instagram</a></p>
+    <p>Placar do Mylennzy 1v5 Hack, o quadro "De hack vs 5 high elo" do canal Mylennzy, do Mylon e do Kennzy: em cada episódio, um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Aqui ficam o resultado de todos os episódios, o ranking dos convidados, o maior dano, os campeões usados e a votação dos próximos convidados.</p>
+    <p>Site feito por fãs, sem ligação oficial com o canal.</p>
   </footer>
   <div id="adminbar"></div>
 </div>
@@ -1095,7 +1095,7 @@ function viewPublic(D){
   let h = `
   <section class="vs" aria-label="Placar geral">
     <div class="vs-l"><span class="vs-who"><img src="${DUO}" alt="">Mylennzy</span><b class="vs-n" data-count="${vM}">${numC(vM)}</b><span class="vs-p">${pct(vM,total)} das partidas</span></div>
-    <div class="vs-mid"><span class="vs-x" aria-label="contra">– x –</span><span class="vs-live"><i></i>${total} partidas</span></div>
+    <div class="vs-mid"><span class="vs-x" aria-label="contra">– x –</span></div>
     <div class="vs-r"><span class="vs-who"><span class="mask">😈</span>Convidados</span><b class="vs-n" data-count="${vC}">${numC(vC)}</b><span class="vs-p">${pct(vC,total)} das partidas</span></div>
     <div class="vs-bar" aria-hidden="true"><i style="--w:${pM}%"></i><span style="--w:${pM}%"></span></div>
     <p class="vs-lead">${lider}</p>
@@ -1187,7 +1187,7 @@ const ORDEM_CANAL = ["youtube","instagram","twitch","tiktok","x"], ORDEM_PESSOA 
 // aceita "@nome", "nome" ou o link inteiro e guarda só o nome
 const limpaRede = s => String(s||"").trim().replace(/^https?:\/\/(www\.)?[^/]+\/+/,"").replace(/^@/,"").replace(/[/?#].*$/,"").slice(0,40);
 const redeOk = h => !h || /^[A-Za-z0-9._-]{1,40}$/.test(h);
-const btnRede=(k,h,cls="")=>{ const r=REDES[k]; return `<a class="mn-b ${cls}" href="${esc(r.url(h))}" target="_blank" rel="noopener noreferrer">${r.ic}<span>${r.nome}</span></a>`; };
+const btnRede=(k,h,cls="")=>{ const r=REDES[k]; return `<a class="mn-b ${cls}" href="${esc(r.url(h))}" target="_blank" rel="noopener noreferrer">${k==="x"?"":r.ic}<span>${r.nome}</span></a>`; };
 const dadosMeninos = () => S.meninos || MENINOS_PADRAO;
 // fotos: ficam guardadas no próprio banco, já cortadas em 320x320 (uns 30 KB cada)
 const fotoOk = f => typeof f==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(f) && f.length<300000;
@@ -1220,8 +1220,6 @@ function abaMeninos(){
       <div class="mn-bs">${ORDEM_CANAL.filter(k=>c[k]).map(k=>btnRede(k,c[k])).join("")}</div>
     </div>
     <div class="mn-g">${(d.lista||[]).map(pessoa).join("")}</div>
-    <div class="mn-q"><b>O quadro</b><p>No "De hack vs 5 high elo", um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Este site acompanha o placar de todos os episódios.</p></div>
-    <p class="mn-fa">Placar feito por fãs. Não é um site oficial do canal Mylennzy.</p>
   </section>`;
 }
 // painel: editar o canal e os perfis
