@@ -895,6 +895,13 @@ html.pg-admin .sobre, html.so-barra .sobre{display:none}
 .mn-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}
 .pa-card textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
 @media (max-width:640px){.mn-g{grid-template-columns:1fr}}
+
+.mn-ft{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.mn-fe{display:flex;align-items:center;gap:14px;margin:8px 0 4px;flex-wrap:wrap}
+.mn-fe-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mn-fe-b small{flex-basis:100%;margin:0}
+.mn-fp{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;overflow:hidden;flex:none;font-family:var(--display);font-weight:700;font-size:1.8rem;color:#0b0c0f;background:linear-gradient(135deg,var(--mz),var(--gold))}
+.mn-fp img{width:100%;height:100%;object-fit:cover}
+.mn-up{cursor:pointer}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -1182,12 +1189,25 @@ const limpaRede = s => String(s||"").trim().replace(/^https?:\/\/(www\.)?[^/]+\/
 const redeOk = h => !h || /^[A-Za-z0-9._-]{1,40}$/.test(h);
 const btnRede=(k,h,cls="")=>{ const r=REDES[k]; return `<a class="mn-b ${cls}" href="${esc(r.url(h))}" target="_blank" rel="noopener noreferrer">${r.ic}<span>${r.nome}</span></a>`; };
 const dadosMeninos = () => S.meninos || MENINOS_PADRAO;
+// fotos: ficam guardadas no próprio banco, já cortadas em 320x320 (uns 30 KB cada)
+const fotoOk = f => typeof f==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(f) && f.length<300000;
+const fotoAtual = (i,m) => (S.mnFotos && i in S.mnFotos) ? S.mnFotos[i] : (m.foto||"");
+const previaFoto = (i,f,nome) => `<span class="mn-fp" id="mnfp${i}">${fotoOk(f)?`<img src="${esc(f)}" alt="Foto de ${esc(nome)}">`:esc((nome||"?")[0])}</span>`;
+async function fotoQuadrada(arq){
+  const url=URL.createObjectURL(arq);
+  try{ const im=await new Promise((ok,erro)=>{ const x=new Image(); x.onload=()=>ok(x); x.onerror=erro; x.src=url; });
+    const lado=Math.min(im.naturalWidth,im.naturalHeight), T=320, cv=document.createElement("canvas"); cv.width=T; cv.height=T;
+    const ctx=cv.getContext("2d"); ctx.imageSmoothingQuality="high";
+    ctx.drawImage(im,(im.naturalWidth-lado)/2,(im.naturalHeight-lado)/2,lado,lado,0,0,T,T);
+    return cv.toDataURL("image/jpeg",.86);
+  } finally { URL.revokeObjectURL(url); }
+}
 function ligarMeninos(){ if(S.mnSub || !S.fs) return; S.mnSub=S.fs.doc(DOC_MENINOS).onSnapshot(s=>{ const d=s.exists?s.data():null; if(d&&d.lista&&JSON.stringify(d)!==JSON.stringify(S.meninos)){ S.meninos=d; const ae=document.activeElement; if(!(S.admin&&ae&&ae.matches("input,textarea"))) render(); } }, err=>console.error(err)); }
 function abaMeninos(){
   ligarMeninos();
   const d=dadosMeninos(), c=d.canal||{};
   const pessoa=m=>{ const l=m.links||{}, info=[m.niver?`aniversário em ${esc(m.niver)}`:"", m.cidade?esc(m.cidade):""].filter(Boolean).join(" · ");
-    return `<article class="mn-p"><span class="mn-av" aria-hidden="true">${esc((m.nome||"?")[0])}</span>
+    return `<article class="mn-p">${fotoOk(m.foto)?`<img class="mn-ft" src="${esc(m.foto)}" alt="Foto de ${esc(m.nome)}" width="112" height="112" loading="lazy">`:`<span class="mn-av" aria-hidden="true">${esc((m.nome||"?")[0])}</span>`}
       <div class="mn-pt"><b>${esc(m.nome)}</b>${m.real||m.apelidos?`<span>${[m.real,m.apelidos?`"${m.apelidos}"`:""].filter(Boolean).map(esc).join(" · ")}</span>`:""}${info?`<small>${info}</small>`:""}</div>
       ${m.resumo?`<p class="mn-r">${esc(m.resumo)}</p>`:""}
       ${(m.destaques||[]).length?`<ul class="mn-d">${m.destaques.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
@@ -1217,19 +1237,21 @@ function adminMeninos(){
   </section>
   ${(d.lista||[]).map((m,i)=>{ const l=m.links||{}; return `<section class="pa-card">
     <span class="pa-k">${esc((m.nome||"").toUpperCase())}</span>
+    <div class="mn-fe">${previaFoto(i, fotoAtual(i,m), m.nome)}<div class="mn-fe-b"><label class="hbtn l mn-up">Escolher foto<input type="file" accept="image/*" data-mnfoto="${i}" hidden></label><button type="button" class="hbtn l" data-act="mnfotorem" data-i="${i}">Tirar foto</button><small class="pa-dica">Use a mesma foto do Instagram. O painel corta num quadrado e diminui sozinho.</small></div></div>
     <div class="mn-ed">${campo(`mn${i}_nome`,"Nome",m.nome)}${campo(`mn${i}_real`,"Nome de verdade",m.real)}${campo(`mn${i}_apelidos`,"Apelidos",m.apelidos)}${campo(`mn${i}_niver`,"Aniversário",m.niver,"Ex.: 8 de novembro")}${campo(`mn${i}_cidade`,"Cidade",m.cidade,"Ex.: Goiânia (GO)")}</div>
     <label class="pa-f"><span>Resumo</span><textarea id="mn${i}_resumo" rows="3" maxlength="400">${esc(m.resumo||"")}</textarea></label>
     <label class="pa-f"><span>Destaques <i>um por linha</i></span><textarea id="mn${i}_destaques" rows="5" maxlength="1200">${esc((m.destaques||[]).join("\n"))}</textarea></label>
     <div class="mn-ed">${ORDEM_PESSOA.map(k=>campo(`mn${i}_l_${k}`,REDES[k].nome,l[k])).join("")}</div>
   </section>`; }).join("")}
-  <div class="pa-acts"><button class="hbtn pa-pri" data-act="mnsalvar">Salvar meninos</button>${S.meninos?"":`<span class="pa-dica">Ainda está com os textos do mylennzy.com. Salve uma vez pra poder editar.</span>`}</div>`;
+  <div class="pa-acts"><button class="hbtn pa-pri" data-act="mnsalvar">Salvar meninos</button></div>`;
 }
 function lerMeninos(){
   const v=id=>{ const el=document.getElementById(id); return el?el.value.trim():""; }, d=dadosMeninos();
   const canal={}; for(const k of ORDEM_CANAL){ const h=limpaRede(v(`mnc_${k}`)); if(!redeOk(h)) throw new Error(`O ${REDES[k].nome} do canal está estranho.`); canal[k]=h; }
   const lista=(d.lista||[]).map((m,i)=>{ const links={}; for(const k of ORDEM_PESSOA){ const h=limpaRede(v(`mn${i}_l_${k}`)); if(!redeOk(h)) throw new Error(`O ${REDES[k].nome} de ${m.nome} está estranho.`); links[k]=h; }
     const nome=v(`mn${i}_nome`).slice(0,30); if(!nome) throw new Error("Todo mundo precisa de um nome.");
-    return { nome, real:v(`mn${i}_real`).slice(0,60), apelidos:v(`mn${i}_apelidos`).slice(0,60), niver:v(`mn${i}_niver`).slice(0,30), cidade:v(`mn${i}_cidade`).slice(0,40),
+    const foto=fotoAtual(i,m);
+    return { nome, foto: fotoOk(foto)?foto:"", real:v(`mn${i}_real`).slice(0,60), apelidos:v(`mn${i}_apelidos`).slice(0,60), niver:v(`mn${i}_niver`).slice(0,30), cidade:v(`mn${i}_cidade`).slice(0,40),
       resumo:v(`mn${i}_resumo`).slice(0,400), destaques:v(`mn${i}_destaques`).split("\n").map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>x.slice(0,140)), links }; });
   return { canal, lista };
 }
@@ -2293,6 +2315,10 @@ document.addEventListener("submit", async e => {
 });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ const m=document.getElementById("champpop"); if(m && !m.hidden){ fecharCampeao(); if(convDoHash()) history.replaceState(null,"","#"+abaAtual()); return; } } });
 document.addEventListener("change", async e => {
+  if(e.target.dataset && e.target.dataset.mnfoto!==undefined && e.target.files[0]){ const i=+e.target.dataset.mnfoto;
+    try{ const f=await fotoQuadrada(e.target.files[0]); if(!fotoOk(f)) throw 0; S.mnFotos=S.mnFotos||{}; S.mnFotos[i]=f;
+      const el=document.getElementById("mnfp"+i); if(el) el.innerHTML=`<img src="${f}" alt="">`; toast("Foto pronta. Clique em Salvar meninos pra colocar no site."); }
+    catch(err){ toast("Não deu pra abrir essa imagem. Tente uma JPG ou PNG."); } finally { e.target.value=""; } return; }
   if(e.target.id!=="bkArq" || !e.target.files[0]) return;
   try{ const j=JSON.parse(await e.target.files[0].text()); const l=Array.isArray(j)?j:(j.episodios||j.eps);
     if(!epsValidos(l)){ toast("Esse arquivo não parece um backup do Mylennzy."); return; }
@@ -2318,8 +2344,9 @@ document.addEventListener("click", async e => {
   if(act==="barra"){ abrirPrevBarra(); return; }
   if(act==="retro"){ abrirRetro(null,null,null,+b.dataset.ano||undefined); return; }
   if(act==="convp"){ abrirConvidado(b.dataset.n); return; }
+  if(act==="mnfotorem"){ const i=+b.dataset.i; S.mnFotos=S.mnFotos||{}; S.mnFotos[i]=""; const el=document.getElementById("mnfp"+i); if(el) el.textContent=((dadosMeninos().lista[i]||{}).nome||"?")[0]; toast("Foto removida. Clique em Salvar meninos pra confirmar."); return; }
   if(act==="mnsalvar"){ let d; try{ d=lerMeninos(); }catch(err){ toast(err.message); return; }
-    b.disabled=true; try{ await S.fs.doc(DOC_MENINOS).set(d); S.meninos=d; toast("Meninos salvos!"); render(); }catch(err){ console.error(err); toast("Não deu pra salvar."); b.disabled=false; } return; }
+    b.disabled=true; try{ await S.fs.doc(DOC_MENINOS).set(d); S.meninos=d; S.mnFotos={}; toast("Meninos salvos!"); render(); }catch(err){ console.error(err); toast("Não deu pra salvar."); b.disabled=false; } return; }
   if(act==="ordenar"){ const mud=foraDeOrdem(S.eps); if(!mud.length) return;
     const ex=mud.slice(0,6).map(e=>`EP ${e.antes} → EP ${e.ep} (${fmtData(e.data)})`).join("\n");
     if(!confirm(`${mud.length} ${mud.length===1?"episódio muda":"episódios mudam"} de número pra ficar na ordem das datas:\n\n${ex}${mud.length>6?`\n… e mais ${mud.length-6}`:""}\n\nOs episódios sem data continuam no mesmo número. A versão de agora fica guardada no Backup. Continuar?`)) return;
