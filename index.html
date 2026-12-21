@@ -39,8 +39,8 @@
 <meta name="description" content="Placar do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL: um convidado de hack contra 5 high elo. Vitórias, tempos, dano e todos os episódios.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://mylennzy.pages.dev/#site","url":"https://mylennzy.pages.dev/","name":"Mylennzy 1v5 Hack","alternateName":"Placar do Mylennzy 1v5 Hack","description":"Placar do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL: um convidado de hack contra 5 high elo. Vitórias, tempos, dano e todos os episódios.","inLanguage":"pt-BR","publisher":{"@id":"https://mylennzy.com/#canal"}},
- {"@type":"Organization","@id":"https://mylennzy.com/#canal","name":"Mylennzy","url":"https://mylennzy.com/","logo":"https://mylennzy.pages.dev/logo180.png","description":"Canal de League of Legends do Mylon e do Kennzy."}
+ {"@type":"WebSite","@id":"https://mylennzy.pages.dev/#site","url":"https://mylennzy.pages.dev/","name":"Mylennzy 1v5 Hack","alternateName":"Placar do Mylennzy 1v5 Hack (feito por fãs)","description":"Placar do Mylennzy 1v5 Hack, o desafio do Mylon e do Kennzy no LoL: um convidado de hack contra 5 high elo. Vitórias, tempos, dano e todos os episódios.","inLanguage":"pt-BR","about":{"@id":"https://mylennzy.com/#canal"}},
+ {"@type":"Organization","@id":"https://mylennzy.com/#canal","name":"Mylennzy","url":"https://mylennzy.com/","description":"Canal de League of Legends do Mylon e do Kennzy.","sameAs":["https://www.youtube.com/@Mylennzy","https://www.instagram.com/mylennzy/"]}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -858,10 +858,43 @@ main > .ult-f, main > .kp, main > .rt-cta-w, main > .pt{margin-top:14px}
 @media (max-width:560px){.rt-cta-w{flex-direction:column}.rt-ano{min-height:46px}}
 
 /* texto "sobre" no rodapé (também ajuda o Google a entender o site) */
-.sobre{max-width:760px;margin:56px auto 40px;padding:22px 20px 0;border-top:1px solid var(--ln);text-align:center;color:var(--mut2);font-size:.86rem;line-height:1.6}
+.sobre{max-width:720px;margin:48px auto 32px;padding:0 20px;text-align:center;color:var(--mut2);font-size:.74rem;line-height:1.55;opacity:.75}
 .sobre h2{font-family:var(--display);font-size:.95rem;letter-spacing:.06em;color:var(--ink);margin:0 0 8px}
 .sobre p{margin:0 0 8px}.sobre a{color:var(--mz)}
 html.pg-admin .sobre, html.so-barra .sobre{display:none}
+
+/* aba Os meninos */
+.mn{display:grid;gap:14px;max-width:760px;margin:0 auto}
+.mn-canal{display:grid;justify-items:center;gap:10px;text-align:center;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:22px 18px}
+.mn-duo{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
+.mn-ct{display:grid;gap:2px}.mn-ct b{font-family:var(--display);font-size:1.4rem;letter-spacing:.02em}.mn-ct span{color:var(--mut2);font-size:.9rem}
+.mn-bs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.mn-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;transition:border-color .2s,background .2s}
+.mn-b svg{width:20px;height:20px;flex:none}
+.mn-b:hover{background:rgba(255,255,255,.08)}
+.mn-b.yt:hover{border-color:rgba(240,70,53,.7)}.mn-b.ig:hover{border-color:rgba(230,185,74,.7)}
+.mn-b:focus-visible{outline:2px solid var(--mz);outline-offset:2px}
+.mn-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mn-p{display:grid;justify-items:center;gap:10px;text-align:center;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:20px 14px}
+.mn-p b{font-family:var(--display);font-size:1.25rem}
+.mn-av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-family:var(--display);font-weight:700;font-size:1.6rem;color:#0b0c0f;background:linear-gradient(135deg,var(--mz),var(--gold))}
+.mn-q{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:16px 18px;text-align:center}
+.mn-q b{font-family:var(--display);letter-spacing:.04em}.mn-q p{margin:6px 0 0;color:var(--mut2);font-size:.92rem;line-height:1.55}
+.mn-fa{margin:0;text-align:center;color:var(--mut2);font-size:.78rem;opacity:.8}
+@media (max-width:330px){.mn-g{grid-template-columns:1fr}}
+@media (max-width:380px){.abas .aba{font-size:.7rem}}
+@media (max-width:560px){.ab-os{display:none}.abas .aba{font-size:.74rem;padding:10px 2px}.mn-p{padding:16px 8px}.mn-b{padding:0 12px;font-size:.84rem}}
+
+.mn-p{justify-items:center;align-content:start}
+.mn-pt{display:grid;gap:3px}.mn-pt span{color:var(--ink);opacity:.8;font-size:.86rem}.mn-pt small{color:var(--mut2);font-size:.78rem}
+.mn-r{margin:0;color:var(--mut2);font-size:.9rem;line-height:1.55}
+.mn-d{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%;text-align:left}
+.mn-d li{position:relative;padding:8px 10px 8px 28px;background:rgba(255,255,255,.035);border:1px solid var(--ln);border-radius:10px;font-size:.84rem;line-height:1.4}
+.mn-d li::before{content:"";position:absolute;left:11px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mn-p .mn-bs .mn-b{min-height:40px;padding:0 12px;font-size:.82rem}
+.mn-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}
+.pa-card textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+@media (max-width:640px){.mn-g{grid-template-columns:1fr}}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script>
@@ -887,9 +920,8 @@ html.pg-admin .sobre, html.so-barra .sobre{display:none}
   </header>
   <main id="app"></main>
   <footer class="sobre">
-    <h2>Sobre o Mylennzy 1v5 Hack</h2>
-    <p>O Mylennzy 1v5 Hack é o quadro "De hack vs 5 high elo" do canal Mylennzy, do Mylon e do Kennzy: em cada episódio, um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Aqui fica o placar do desafio, com o resultado de todos os episódios, o ranking dos convidados que venceram mais rápido, o maior dano numa partida, os campeões já usados e a votação pra escolher os próximos convidados.</p>
-    <p>Vídeos novos no YouTube às terças e quintas, ao meio-dia · <a href="https://mylennzy.com/" rel="noopener">mylennzy.com</a></p>
+    <p>Placar feito por fãs do Mylennzy 1v5 Hack, o quadro "De hack vs 5 high elo" do canal Mylennzy, do Mylon e do Kennzy: em cada episódio, um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Aqui ficam o resultado de todos os episódios, o ranking dos convidados, o maior dano, os campeões usados e a votação dos próximos convidados.</p>
+    <p>Não é um site oficial do canal · <a href="https://www.youtube.com/@Mylennzy" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/mylennzy/" target="_blank" rel="noopener">Instagram</a></p>
   </footer>
   <div id="adminbar"></div>
 </div>
@@ -1078,6 +1110,7 @@ function viewPublic(D){
   if(aba==="ranking") h += abaRanking(D);
   else if(aba==="campeoes") h += abaCampeoes(D);
   else if(aba==="episodios") h += abaEpisodios(D);
+  else if(aba==="meninos") h += abaMeninos();
   else h += abaIndicacao();
   return h;
 }
@@ -1119,6 +1152,87 @@ function abaCampeoes(D){
 
   return h;
 }
+/* ---------- aba "Os meninos": o canal e cada um deles (editável no painel) ---------- */
+const DOC_MENINOS = "torneio/meninos";
+// textos iniciais tirados do mylennzy.com; depois de salvar no painel, vale o que estiver no banco
+const MENINOS_PADRAO = {
+  canal: { youtube:"Mylennzy", instagram:"mylennzy", twitch:"mylennzy", tiktok:"mylennzy", x:"Mylennzy" },
+  lista: [
+    { nome:"Mylon", real:"Matheus Borges", apelidos:"Mylonzete, Mylin", niver:"8 de novembro", cidade:"",
+      resumo:"Ex-top laner. Começou caçando torneios no fim de 2011, virou profissional pela vTi Ignis e encerrou a carreira de jogador em outubro de 2017.",
+      destaques:["Tricampeão brasileiro (vTi Ignis, Keyd Stars e paiN Gaming)","Jogou o Mundial de 2015 pela paiN Gaming","Apresenta o Show do Mylão na Ilha das Lendas","Dublou o vídeo de apresentação da Ambessa (2024)"],
+      links:{ youtube:"Mylonzete", twitch:"mylonzete", kick:"", instagram:"mylonzete", x:"mylonzete" } },
+    { nome:"Kennzy", real:"Marcos Vinícius", apelidos:"Markin", niver:"23 de abril", cidade:"Goiânia (GO)",
+      resumo:"Ficou conhecido em 2020 como one champ de Fiddlesticks.",
+      destaques:["2020: vice do CBOLÃO, 2ª temporada","2022: analista convidado do CBLOL","2023: streamer da RED Canids","2024: co-stream fixo do CBLOL","2025: campeão da 1ª temporada do IDL Kings Lendas"],
+      links:{ youtube:"Kennzy", twitch:"kennzy", kick:"kennzy", instagram:"kennzy", x:"kennzy" } },
+  ],
+};
+const REDES = {
+  youtube:  { nome:"YouTube",   url:h=>`https://www.youtube.com/@${h}`,  ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>' },
+  twitch:   { nome:"Twitch",    url:h=>`https://www.twitch.tv/${h}`,     ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+  kick:     { nome:"Kick",      url:h=>`https://kick.com/${h}`,          ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+  instagram:{ nome:"Instagram", url:h=>`https://www.instagram.com/${h}/`, ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>' },
+  tiktok:   { nome:"TikTok",    url:h=>`https://www.tiktok.com/@${h}`,   ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1 0-6M9 18.5V4.5c1 2.2 3 3.7 5.5 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+  x:        { nome:"X",         url:h=>`https://x.com/${h}`,             ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+};
+const ORDEM_CANAL = ["youtube","instagram","twitch","tiktok","x"], ORDEM_PESSOA = ["youtube","twitch","kick","instagram","x"];
+// aceita "@nome", "nome" ou o link inteiro e guarda só o nome
+const limpaRede = s => String(s||"").trim().replace(/^https?:\/\/(www\.)?[^/]+\/+/,"").replace(/^@/,"").replace(/[/?#].*$/,"").slice(0,40);
+const redeOk = h => !h || /^[A-Za-z0-9._-]{1,40}$/.test(h);
+const btnRede=(k,h,cls="")=>{ const r=REDES[k]; return `<a class="mn-b ${cls}" href="${esc(r.url(h))}" target="_blank" rel="noopener noreferrer">${r.ic}<span>${r.nome}</span></a>`; };
+const dadosMeninos = () => S.meninos || MENINOS_PADRAO;
+function ligarMeninos(){ if(S.mnSub || !S.fs) return; S.mnSub=S.fs.doc(DOC_MENINOS).onSnapshot(s=>{ const d=s.exists?s.data():null; if(d&&d.lista&&JSON.stringify(d)!==JSON.stringify(S.meninos)){ S.meninos=d; const ae=document.activeElement; if(!(S.admin&&ae&&ae.matches("input,textarea"))) render(); } }, err=>console.error(err)); }
+function abaMeninos(){
+  ligarMeninos();
+  const d=dadosMeninos(), c=d.canal||{};
+  const pessoa=m=>{ const l=m.links||{}, info=[m.niver?`aniversário em ${esc(m.niver)}`:"", m.cidade?esc(m.cidade):""].filter(Boolean).join(" · ");
+    return `<article class="mn-p"><span class="mn-av" aria-hidden="true">${esc((m.nome||"?")[0])}</span>
+      <div class="mn-pt"><b>${esc(m.nome)}</b>${m.real||m.apelidos?`<span>${[m.real,m.apelidos?`"${m.apelidos}"`:""].filter(Boolean).map(esc).join(" · ")}</span>`:""}${info?`<small>${info}</small>`:""}</div>
+      ${m.resumo?`<p class="mn-r">${esc(m.resumo)}</p>`:""}
+      ${(m.destaques||[]).length?`<ul class="mn-d">${m.destaques.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      <div class="mn-bs">${ORDEM_PESSOA.filter(k=>l[k]).map(k=>btnRede(k,l[k])).join("")}</div></article>`; };
+  return `<h2 class="sx sx-aba">Os meninos</h2>
+  <section class="mn">
+    <div class="mn-canal">
+      <img class="mn-duo" src="${DUO}" alt="Mylon e Kennzy" width="96" height="96">
+      <div class="mn-ct"><b>Mylennzy</b><span>Canal de League of Legends do Mylon e do Kennzy</span></div>
+      <div class="mn-bs">${ORDEM_CANAL.filter(k=>c[k]).map(k=>btnRede(k,c[k])).join("")}</div>
+    </div>
+    <div class="mn-g">${(d.lista||[]).map(pessoa).join("")}</div>
+    <div class="mn-q"><b>O quadro</b><p>No "De hack vs 5 high elo", um convidado joga de hack contra um time inteiro de jogadores high elo no League of Legends. Este site acompanha o placar de todos os episódios.</p></div>
+    <p class="mn-fa">Placar feito por fãs. Não é um site oficial do canal Mylennzy.</p>
+  </section>`;
+}
+// painel: editar o canal e os perfis
+function adminMeninos(){
+  ligarMeninos();
+  const d=dadosMeninos(), c=d.canal||{};
+  const campo=(id,rot,val,ph="",tipo="text")=>`<label class="pa-f"><span>${rot}</span><input type="${tipo}" id="${id}" value="${esc(val||"")}" placeholder="${esc(ph)}"></label>`;
+  return `<h2 class="sx sx-aba">Meninos</h2>
+  <section class="pa-card">
+    <span class="pa-k">CANAL MYLENNZY</span>
+    <p class="pa-dica">Pode colar o link inteiro ou só o nome (tipo @Mylennzy). Deixe em branco o que não quiser mostrar.</p>
+    <div class="mn-ed">${ORDEM_CANAL.map(k=>campo(`mnc_${k}`,REDES[k].nome,c[k],k==="youtube"?"@Mylennzy":"")).join("")}</div>
+  </section>
+  ${(d.lista||[]).map((m,i)=>{ const l=m.links||{}; return `<section class="pa-card">
+    <span class="pa-k">${esc((m.nome||"").toUpperCase())}</span>
+    <div class="mn-ed">${campo(`mn${i}_nome`,"Nome",m.nome)}${campo(`mn${i}_real`,"Nome de verdade",m.real)}${campo(`mn${i}_apelidos`,"Apelidos",m.apelidos)}${campo(`mn${i}_niver`,"Aniversário",m.niver,"Ex.: 8 de novembro")}${campo(`mn${i}_cidade`,"Cidade",m.cidade,"Ex.: Goiânia (GO)")}</div>
+    <label class="pa-f"><span>Resumo</span><textarea id="mn${i}_resumo" rows="3" maxlength="400">${esc(m.resumo||"")}</textarea></label>
+    <label class="pa-f"><span>Destaques <i>um por linha</i></span><textarea id="mn${i}_destaques" rows="5" maxlength="1200">${esc((m.destaques||[]).join("\n"))}</textarea></label>
+    <div class="mn-ed">${ORDEM_PESSOA.map(k=>campo(`mn${i}_l_${k}`,REDES[k].nome,l[k])).join("")}</div>
+  </section>`; }).join("")}
+  <div class="pa-acts"><button class="hbtn pa-pri" data-act="mnsalvar">Salvar meninos</button>${S.meninos?"":`<span class="pa-dica">Ainda está com os textos do mylennzy.com. Salve uma vez pra poder editar.</span>`}</div>`;
+}
+function lerMeninos(){
+  const v=id=>{ const el=document.getElementById(id); return el?el.value.trim():""; }, d=dadosMeninos();
+  const canal={}; for(const k of ORDEM_CANAL){ const h=limpaRede(v(`mnc_${k}`)); if(!redeOk(h)) throw new Error(`O ${REDES[k].nome} do canal está estranho.`); canal[k]=h; }
+  const lista=(d.lista||[]).map((m,i)=>{ const links={}; for(const k of ORDEM_PESSOA){ const h=limpaRede(v(`mn${i}_l_${k}`)); if(!redeOk(h)) throw new Error(`O ${REDES[k].nome} de ${m.nome} está estranho.`); links[k]=h; }
+    const nome=v(`mn${i}_nome`).slice(0,30); if(!nome) throw new Error("Todo mundo precisa de um nome.");
+    return { nome, real:v(`mn${i}_real`).slice(0,60), apelidos:v(`mn${i}_apelidos`).slice(0,60), niver:v(`mn${i}_niver`).slice(0,30), cidade:v(`mn${i}_cidade`).slice(0,40),
+      resumo:v(`mn${i}_resumo`).slice(0,400), destaques:v(`mn${i}_destaques`).split("\n").map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>x.slice(0,140)), links }; });
+  return { canal, lista };
+}
 function abaEpisodios(D){
   const {EPS}=D; let h="";
   // episódios: os últimos em cartões, o resto abre embaixo
@@ -1132,8 +1246,8 @@ function abaEpisodios(D){
 function abaIndicacao(){
   return `<div class="ind2"><div class="ind2-c">${secaoVotacao()}</div><div class="ind2-c">${formIndicacao()}</div></div>`;
 }
-const ABAS=[["ranking","Ranking"],["campeoes","Campeões"],["episodios","Episódios"],["indicacao","Indicação"]];
-const ABAS_ADM=[["episodios","Episódios"],["protocolos","Protocolos"],["indicacoes","Indicações"],["backup","Backup"]];
+const ABAS=[["ranking","Ranking"],["campeoes","Campeões"],["episodios","Episódios"],["indicacao","Indicação"],["meninos",'<span class="ab-os">Os </span>meninos']];
+const ABAS_ADM=[["episodios","Episódios"],["protocolos","Protocolos"],["indicacoes","Indicações"],["meninos","Meninos"],["backup","Backup"]];
 // no /admin as abas são outras; o endereço guarda a aba (#protocolos etc.)
 function abaAtual(){ const k=decodeURIComponent(location.hash.slice(1)), l=NA_ADMIN?ABAS_ADM:ABAS; if(l.some(a=>a[0]===k)){ S.ultAba=k; return k; } return S.ultAba&&l.some(a=>a[0]===S.ultAba)?S.ultAba:l[0][0]; }
 let SPLASH_IO=null;
@@ -1644,6 +1758,8 @@ function viewAdmin(D){
     h+=adminProtocolos();
   } else if(aba==="live"){
     h+=adminLive();
+  } else if(aba==="meninos"){
+    h+=adminMeninos();
   } else if(aba==="backup"){
     h+=adminBackup();
   } else {
@@ -2202,6 +2318,8 @@ document.addEventListener("click", async e => {
   if(act==="barra"){ abrirPrevBarra(); return; }
   if(act==="retro"){ abrirRetro(null,null,null,+b.dataset.ano||undefined); return; }
   if(act==="convp"){ abrirConvidado(b.dataset.n); return; }
+  if(act==="mnsalvar"){ let d; try{ d=lerMeninos(); }catch(err){ toast(err.message); return; }
+    b.disabled=true; try{ await S.fs.doc(DOC_MENINOS).set(d); S.meninos=d; toast("Meninos salvos!"); render(); }catch(err){ console.error(err); toast("Não deu pra salvar."); b.disabled=false; } return; }
   if(act==="ordenar"){ const mud=foraDeOrdem(S.eps); if(!mud.length) return;
     const ex=mud.slice(0,6).map(e=>`EP ${e.antes} → EP ${e.ep} (${fmtData(e.data)})`).join("\n");
     if(!confirm(`${mud.length} ${mud.length===1?"episódio muda":"episódios mudam"} de número pra ficar na ordem das datas:\n\n${ex}${mud.length>6?`\n… e mais ${mud.length-6}`:""}\n\nOs episódios sem data continuam no mesmo número. A versão de agora fica guardada no Backup. Continuar?`)) return;
